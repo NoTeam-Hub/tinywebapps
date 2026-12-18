@@ -9,14 +9,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiny Web Apps">
 <meta property="og:title" content="Tiny Web Apps: free, private tools that run in your browser">
-<meta property="og:description" content="Clearcut, Verbatim, Stillreel and The Tailorly: background removal, speech to text, photo-to-video and resume tailoring. Free, no sign-up, nothing uploaded.">
+<meta property="og:description" content="Eight free tools that run in your browser: video editor, background remover, speech to text, photo-to-video, resume tailoring, photo enhancer, PDF toolkit and watermark remover. No sign-up, nothing uploaded.">
 <meta property="og:url" content="https://tinywebapps.in/">
 <meta property="og:image" content="https://tinywebapps.in/og-image.png">
 <meta property="og:image:alt" content="Tiny web apps. Nothing uploaded.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tinywebapps.in/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tiny Web Apps","url":"https://tinywebapps.in/","description":"Free, private tools that run in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tiny Web Apps","alternateName":["tinywebapps.in","Tiny Web Apps India"],"url":"https://tinywebapps.in/","description":"Eight free, private tools that run in your browser: video editor, background remover, speech to text, resume tailoring, photo enhancer, PDF toolkit and watermark remover.","inLanguage":"en"}</script>
 <link rel="canonical" href="https://tinywebapps.in/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -226,6 +226,11 @@ dialog li[aria-selected=true] button{background:rgba(236,232,223,.09)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .card{transform:none!important}
 }
+.static-home{max-width:860px;margin:0 auto;padding:120px 24px 40px;line-height:1.6}.static-home h1{font:400 clamp(30px,5vw,48px)/1.1 var(--serif);margin-bottom:16px}.static-home ul{margin-top:18px;padding-left:20px}.static-home li{margin:10px 0}.static-home a{color:var(--acc)}.static-home span{color:var(--mut)}
+.about{max-width:980px;margin:0 auto;padding:30px 24px 10px;color:var(--mut);line-height:1.65}.about h2{font:400 clamp(26px,3.4vw,38px)/1.1 var(--serif);color:var(--ink);margin:34px 0 12px;letter-spacing:-.01em}.about h3{font:600 17px var(--sans);color:var(--ink);margin:20px 0 4px}.about p{max-width:70ch}.about a{color:var(--acc);text-underline-offset:3px}.about ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:10px}.about li{border-top:1px solid var(--line);padding-top:12px}.about li strong{color:var(--ink)}.about li span{font-size:15px}
+@media(max-width:760px){.about ul{grid-template-columns:1fr}}
+.tipbtn.upi{display:none;text-decoration:none;align-items:center;gap:8px;margin-left:8px}
+@media (hover:none) and (pointer:coarse){.tipbtn.upi{display:inline-flex}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Tiny Web Apps", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Upright", "description": "Free vertical video editor with timeline, captions and Auto reel", "url": "https://tinywebapps.in/upright/"}, {"@type": "ListItem", "position": 2, "name": "Clearcut", "description": "Free background remover", "url": "https://tinywebapps.in/clearcut/"}, {"@type": "ListItem", "position": 3, "name": "Verbatim", "description": "Free speech to text with Whisper", "url": "https://tinywebapps.in/verbatim/"}, {"@type": "ListItem", "position": 4, "name": "Stillreel", "description": "Turn photos and words into video", "url": "https://tinywebapps.in/stillreel/"}, {"@type": "ListItem", "position": 5, "name": "The Tailorly", "description": "Tailor your resume to any job", "url": "https://tinywebapps.in/tailorly/"}, {"@type": "ListItem", "position": 6, "name": "Polish", "description": "Free one-drop AI photo enhancer", "url": "https://tinywebapps.in/enhance/"}, {"@type": "ListItem", "position": 7, "name": "Docsmith", "description": "Free PDF and image toolkit with a plain-language command bar", "url": "https://tinywebapps.in/docsmith/"}, {"@type": "ListItem", "position": 8, "name": "Unmark", "description": "Free watermark and object remover that runs in your browser", "url": "https://tinywebapps.in/unmark/"}]}</script>
 </head>
@@ -243,17 +248,29 @@ dialog li[aria-selected=true] button{background:rgba(236,232,223,.09)}
   <button class="kbtn" id="kOpen" type="button" aria-label="Open the quick switcher"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg><span>Jump to…</span><kbd>Ctrl K</kbd></button>
 </header>
 
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1"><section class="static-home"><h1>Tiny Web Apps: free, private tools that run in your browser</h1>
+<p>Tiny Web Apps is a set of eight free online tools for editing video, removing backgrounds and watermarks, transcribing speech, tailoring resumes, enhancing photos and working with PDFs. Every tool runs inside your browser, so your files stay on your device, and there is no sign-up.</p>
+<ul><li><a href="upright/"><strong>Upright</strong>: free vertical video editor for Reels, Shorts and TikTok</a><br><span>Cut a vertical video on a timeline with trim, split, speed ramps, 22 looks, auto captions, voiceover and music, then export. Nothing is uploaded.</span></li><li><a href="clearcut/"><strong>Clearcut</strong>: free AI background remover</a><br><span>Remove the background from a photo and download a transparent PNG, with a precision brush for hair and edges.</span></li><li><a href="verbatim/"><strong>Verbatim</strong>: free speech to text and audio transcription</a><br><span>Turn a recording or video into text with Whisper running in your browser, then copy it or save subtitles.</span></li><li><a href="stillreel/"><strong>Stillreel</strong>: free photo-to-video maker</a><br><span>Turn photos and words into a video with 3D camera moves, captions, music and transitions. No watermark, no length limit.</span></li><li><a href="tailorly/"><strong>The Tailorly</strong>: free resume tailoring and keyword match checker</a><br><span>Paste your resume and a job description to see your match score, missing keywords and stronger bullet points.</span></li><li><a href="enhance/"><strong>Polish</strong>: free AI photo enhancer</a><br><span>Drop a photo and Polish fixes light, colour, noise and detail automatically with a model that runs on your device.</span></li><li><a href="docsmith/"><strong>Docsmith</strong>: free PDF and image toolkit</a><br><span>Merge, split, rotate, delete pages, compress and convert PDFs and images by typing plain instructions.</span></li><li><a href="unmark/"><strong>Unmark</strong>: free watermark and object remover</a><br><span>Paint over a watermark, logo, date stamp or stray object and AI fills the gap on your device.</span></li></ul></section></main>
 
+<section class="about" id="about" aria-label="About Tiny Web Apps">
+<h2>Free online tools that run in your browser</h2>
+<p>Most online editors ask you to upload your files to a server, create an account or pay to remove a watermark. Tiny Web Apps works differently. Each tool is a small web page that does its work on your own device, which keeps your photos, recordings and documents private and makes the tools free to use.</p>
+<h2>The tools</h2>
+<ul><li><a href="upright/"><strong>Upright</strong>: free vertical video editor for Reels, Shorts and TikTok</a><br><span>Cut a vertical video on a timeline with trim, split, speed ramps, 22 looks, auto captions, voiceover and music, then export. Nothing is uploaded.</span></li><li><a href="clearcut/"><strong>Clearcut</strong>: free AI background remover</a><br><span>Remove the background from a photo and download a transparent PNG, with a precision brush for hair and edges.</span></li><li><a href="verbatim/"><strong>Verbatim</strong>: free speech to text and audio transcription</a><br><span>Turn a recording or video into text with Whisper running in your browser, then copy it or save subtitles.</span></li><li><a href="stillreel/"><strong>Stillreel</strong>: free photo-to-video maker</a><br><span>Turn photos and words into a video with 3D camera moves, captions, music and transitions. No watermark, no length limit.</span></li><li><a href="tailorly/"><strong>The Tailorly</strong>: free resume tailoring and keyword match checker</a><br><span>Paste your resume and a job description to see your match score, missing keywords and stronger bullet points.</span></li><li><a href="enhance/"><strong>Polish</strong>: free AI photo enhancer</a><br><span>Drop a photo and Polish fixes light, colour, noise and detail automatically with a model that runs on your device.</span></li><li><a href="docsmith/"><strong>Docsmith</strong>: free PDF and image toolkit</a><br><span>Merge, split, rotate, delete pages, compress and convert PDFs and images by typing plain instructions.</span></li><li><a href="unmark/"><strong>Unmark</strong>: free watermark and object remover</a><br><span>Paint over a watermark, logo, date stamp or stray object and AI fills the gap on your device.</span></li></ul>
+<h2>Why browser-based, privacy-first tools?</h2>
+<p>Because the processing happens on your device, nothing you open is sent to a server, the tools keep working on a slow connection once they have loaded, and there is nothing to log in to. Open a tool, use it, and close the tab.</p>
+<h2>Common questions</h2>
+<h3>Are these tools really free?</h3><p>Yes. There is no trial, no paywall and no watermark added by the tools. A tip is optional and never required.</p><h3>Are my files uploaded anywhere?</h3><p>No. Photos, audio, video, PDFs and resumes are processed by your own browser. The AI tools download their model once and run it on your device, so your files are not sent to a server.</p><h3>Do I need an account?</h3><p>No. Open a tool and start. There is no sign-up, no email and no ads.</p><h3>Which browsers and devices work?</h3><p>Current Chrome, Edge, Safari and Firefox on a laptop or phone. The larger AI tools work best on a recent device with some free memory.</p><h3>Who makes Tiny Web Apps?</h3><p>Tiny Web Apps at tinywebapps.in is an independent project that builds small browser tools. It is not connected to any other company that uses a similar name.</p>
+</section>
 <footer>
-  <details class="keep">
+  <details class="keep" data-nosnippet>
     <summary><span aria-hidden="true">☕</span> Keep tinywebapps.in alive</summary>
     <div class="kb">
       <img src="support-upi.png" width="112" height="112" alt="UPI QR code to support tinywebapps.in" loading="lazy">
       <div>
         <p>These tools are free, with no ads and no sign-up. If one saved you time, a small tip towards the domain and upkeep helps keep them that way. Totally optional.</p>
-        <small>SCAN WITH ANY UPI APP</small>
-        <button class="tipbtn" id="tipDone" type="button"><span aria-hidden="true">♥</span> I've sent a tip</button>
+        <small>SCAN WITH ANY UPI APP, OR TAP THE BUTTON ON A PHONE</small>
+        <a class="tipbtn upi" id="tipUpi" href="upi://pay?pa=ashish.narayan%40superyes&amp;pn=ASHISH%20NARAYAN&amp;cu=INR&amp;tn=Tip%20for%20tinywebapps.in" rel="nofollow"><span aria-hidden="true">&#8599;</span> Pay with UPI app</a><button class="tipbtn" id="tipDone" type="button"><span aria-hidden="true">♥</span> I've sent a tip</button>
       </div>
     </div>
   </details>
@@ -266,9 +283,9 @@ dialog li[aria-selected=true] button{background:rgba(236,232,223,.09)}
   </span>
   <span class="copy">&copy; <span id="yr">2026</span> <a href="./">tinywebapps.in</a>. All rights reserved.</span>
   <span class="tiger"><a href="https://savethetiger.site/" target="_blank" rel="noopener" aria-label="I protect tigers — Save the Tigers" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:#0B130E;border:1px solid #1F3A2A;color:#EAF2EC;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1;text-decoration:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true" style="display:block;flex:none"><g fill="#FF9A1F"><ellipse cx="13" cy="27" rx="5.2" ry="7.2" transform="rotate(-24 13 27)"/><ellipse cx="25" cy="16" rx="5.4" ry="7.8" transform="rotate(-9 25 16)"/><ellipse cx="39" cy="16" rx="5.4" ry="7.8" transform="rotate(9 39 16)"/><ellipse cx="51" cy="27" rx="5.2" ry="7.2" transform="rotate(24 51 27)"/><path d="M32 29 C41 29 49 37 49 46 C49 53 43.5 56.5 38 54.5 C34.5 53.3 29.5 53.3 26 54.5 C20.5 56.5 15 53 15 46 C15 37 23 29 32 29 Z"/></g><path d="M17 41 Q24 43 28 50 M47 41 Q40 43 36 50" stroke="#0B130E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>I PROTECT TIGERS</span></a></span>
-  <nav aria-label="All tools"><a href="upright/">Upright</a> · <a href="clearcut/">Clearcut</a> · <a href="verbatim/">Verbatim</a> · <a href="stillreel/">Stillreel</a> · <a href="tailorly/">The Tailorly</a> · <a href="enhance/">Polish</a> · <a href="docsmith/">Docsmith</a> · <a href="unmark/">Unmark</a></nav>
+  <nav aria-label="All tools"><a href="upright/" title="Upright: free vertical video editor for Reels, Shorts and TikTok">Upright</a> · <a href="clearcut/" title="Clearcut: free AI background remover">Clearcut</a> · <a href="verbatim/" title="Verbatim: free speech to text and audio transcription">Verbatim</a> · <a href="stillreel/" title="Stillreel: free photo-to-video maker">Stillreel</a> · <a href="tailorly/" title="The Tailorly: free resume tailoring and keyword match checker">The Tailorly</a> · <a href="enhance/" title="Polish: free AI photo enhancer">Polish</a> · <a href="docsmith/" title="Docsmith: free PDF and image toolkit">Docsmith</a> · <a href="unmark/" title="Unmark: free watermark and object remover">Unmark</a></nav>
 </footer>
-<dialog class="thx" id="thanks" aria-labelledby="thxT">
+<dialog class="thx" id="thanks" data-nosnippet aria-labelledby="thxT">
   <div class="heart" aria-hidden="true">♥</div>
   <h2 id="thxT">Thank you, truly.</h2>
   <p>Your tip helps keep tinywebapps.in online and the tools free, with no ads and no sign-up. It means a lot.</p>
@@ -462,6 +479,7 @@ function render(){
   const app = $("#app");
   const paint = () => {
     app.innerHTML = t ? detail(t, i) : home();
+    const ab = document.getElementById("about"); if (ab) ab.hidden = !!t;
     markNav(t ? id : "");
     document.title = t ? `${t.name}: ${t.tag} | Tiny Web Apps` : "Tiny Web Apps: free, private tools that run in your browser";
     scrollTo({ top: 0, behavior: "instant" });
