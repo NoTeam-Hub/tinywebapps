@@ -734,7 +734,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
     const rows = [['Name:', 'Jane Doe'], ['Mobile:', '+91 99999 00000'], ['Email:', 'jane.doe@example.com'], ['Aadhaar:', '9999 9999 9999'], ['PAN:', 'ABCPX1234X'],
       ['Card:', '4111 1111 1111 1111'], ['Account No:', '1234567890123'], ['IFSC:', 'ABCD0123456'], ['SSN:', '987-65-4321'], ['Customer ID:', 'XXXXXX0042']];
     rows.forEach((r, i) => { T(r[0], 32, 240 + i * 78, 1); T(r[1], 34, 240 + i * 78, 0, 360); });
-    T('CONFIDENTIAL: do not share outside the bank.', 28, 1130, 1);
+    T('Signature:', 32, 1040, 1); x.strokeStyle = '#1b2a6b'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(300, 1040); x.bezierCurveTo(330, 975, 360, 1085, 400, 1010); x.bezierCurveTo(430, 960, 450, 1070, 500, 1005); x.bezierCurveTo(540, 960, 560, 1060, 640, 1020); x.bezierCurveTo(680, 1000, 700, 1030, 760, 1015); x.stroke();
+    x.fillStyle = '#111'; T('CONFIDENTIAL: do not share outside the bank.', 28, 1150, 1);
     const blob = await new Promise(r => c.toBlob(r, 'image/png'));
     openFile(new File([blob], 'sample-form.png', { type: 'image/png' }));
   }
