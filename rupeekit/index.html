@@ -313,14 +313,14 @@ input.bad{border-color:var(--err)}
             <label class="fl">Paper (cards)<select id="s-paper"><option value="a5">A5 (148 x 210 mm)</option><option value="a4">A4 (210 x 297 mm)</option></select></label>
             <label class="fl">Logo position<select id="s-lpos"><option value="header">In the header</option><option value="center">Centre of the QR</option></select></label>
           </div>
-          <div class="row2"><img class="logo-prev" id="logoPrev" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload shop logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span><button type="button" class="btn sm" id="logoClr" style="width:auto" hidden>Remove logo</button></div>
+          <div class="row2"><img class="logo-prev" id="logoPrev" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload shop logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span><button type="button" class="btn sm" id="logoClr" style="width:auto" hidden>Remove logo</button></div>
           <p class="help" style="margin-top:8px">The logo is used on both tabs and stays on your device.</p>
         </div>
       </div>
       <div class="pv">
         <div class="canvasw"><canvas id="cv" width="900" height="1273" aria-label="Preview of your UPI standee"></canvas></div>
         <div class="pvbar"><button type="button" class="btn pri" id="dlPng">Download PNG (300 dpi)</button><button type="button" class="btn" id="dlPdf">Download PDF</button></div>
-        <p class="help" id="s-help">Test the QR with your own UPI app before you print a batch. App names are shown only to say which apps can scan it; RupeeKit is not affiliated with any of them.</p>
+        <p class="help" id="s-help"><b>Test the QR with your own UPI app before you print a batch.</b> Some apps limit payments from a QR picked from the gallery, or above a set amount, so scan it live with the camera. App names are shown only to say which apps can scan it; RupeeKit is not affiliated with any of them.</p>
       </div>
     </div>
   </section>
@@ -336,7 +336,7 @@ input.bad{border-color:var(--err)}
           <div class="f2"><label class="fl">Phone<input type="tel" id="i-sph"></label><label class="fl">Email<input type="email" id="i-sem"></label></div>
           <div class="f2"><label class="fl">GSTIN (optional)<input type="text" id="i-sgst" maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="15 characters"><span class="help" id="i-sgst-h"></span></label>
           <label class="fl">State<select id="i-sst"></select></label></div>
-          <div class="row2"><img class="logo-prev" id="logoPrev2" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span></div>
+          <div class="row2"><img class="logo-prev" id="logoPrev2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span></div>
         </div>
         <div class="box">
           <h3>Client (buyer)</h3>
@@ -841,13 +841,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
   $('#tab-standee').onclick = () => setTab('standee'); $('#tab-invoice').onclick = () => setTab('invoice');
 
   /* ---------- UPI ---------- */
+  const cleanUpi = v => String(v || '').replace(/\s+/g, '').replace(/[^A-Za-z0-9._@\-]/g, '');
   const UPI_RX = /^[A-Za-z0-9._\-]{2,}@[A-Za-z][A-Za-z0-9.\-]{1,}$/;
   const upiLink = (pa, pn, am, tn) => 'upi://pay?pa=' + pa + '&pn=' + encodeURIComponent(pn) + '&cu=INR' + (am ? '&am=' + am : '') + (tn ? '&tn=' + encodeURIComponent(tn) : '');
   const amtStr = v => { const n = parseFloat(v); return n > 0 ? n.toFixed(2).replace(/\.00$/, '') : ''; };
   function standeeLink() {
-    const pa = $('#s-upi').value.trim(), ok = UPI_RX.test(pa), h = $('#s-upi-h');
+    const raw = $('#s-upi').value, pa = cleanUpi(raw), ok = UPI_RX.test(pa), h = $('#s-upi-h');
     $('#s-upi').classList.toggle('bad', !!pa && !ok); h.classList.toggle('err', !!pa && !ok);
-    h.textContent = !pa ? 'Looks like name@bank, for example shop@examplebank.' : ok ? 'Looks good.' : 'A UPI ID needs one @, for example name@bank.';
+    h.textContent = !pa ? 'Looks like name@bank, for example shop@examplebank.' : ok ? (pa !== raw.trim() ? 'Looks good. Spaces and odd characters were removed from the QR.' : 'Looks good.') : 'A UPI ID needs one @, for example name@bank.';
     if (!ok) return null; return upiLink(pa, $('#s-name').value.trim() || pa, amtStr($('#s-am').value), $('#s-tn').value.trim());
   }
 
@@ -927,7 +928,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
     }
   }
   function standeeState() {
-    return { name: $('#s-name').value.trim() || 'Your business name', upi: $('#s-upi').value.trim(), am: $('#s-am').value, tn: $('#s-tn').value.trim(), sub: $('#s-sub').value.trim() || 'Scan with any UPI app to pay', tmpl: S.tmpl, accent: S.accent, logo: S.logoImg, lpos: $('#s-lpos').value };
+    return { name: $('#s-name').value.trim() || 'Your business name', upi: cleanUpi($('#s-upi').value), am: $('#s-am').value, tn: $('#s-tn').value.trim(), sub: $('#s-sub').value.trim() || 'Scan with any UPI app to pay', tmpl: S.tmpl, accent: S.accent, logo: S.logoImg, lpos: $('#s-lpos').value };
   }
   const pageMM = () => S.tmpl === 'sticker' ? [210, 297] : ($('#s-paper').value === 'a4' ? [210, 297] : [148, 210]);
   function renderStandee() {
@@ -1001,7 +1002,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
     const k = calc(), g = k.gst, sst = $('#i-sst').value, bst = $('#i-bst').value, V = id => $('#' + id).value.trim();
     $('#taxmode').textContent = g ? (k.same ? 'Same state: GST is split into CGST + SGST (half each).' : 'Different states: GST is charged as IGST.') : 'Non-GST invoice: no tax columns are shown.';
     const logo = S.logo ? `<img src="${S.logo}" alt="">` : '';
-    const cols = g ? 8 : 6, upi = V('i-upi'), useQr = $('#i-useqr').checked && UPI_RX.test(upi) && k.total > 0;
+    const cols = g ? 8 : 6, upi = cleanUpi(V('i-upi')), useQr = $('#i-useqr').checked && UPI_RX.test(upi) && k.total > 0;
     const rows = S.rows.map((r, i) => `<tr><td>${i + 1}</td><td>${nl(r.d) || '&nbsp;'}</td>${g ? `<td>${esc(r.h)}</td>` : ''}<td>${esc(+r.q || 0)}</td><td>${fm(Math.round((+r.r || 0) * 100))}</td>${g ? `<td>${fm(k.lines[i].tx)}</td><td>${+r.g || 0}%</td>` : ''}<td>${fm(k.lines[i].tot)}</td></tr>`).join('');
     const head = `<tr><th>#</th><th>Description</th>${g ? '<th>HSN/SAC</th>' : ''}<th>Qty</th><th>Rate</th>${g ? '<th>Taxable</th><th>GST</th>' : ''}<th>Total</th></tr>`;
     const tax = g ? (k.same ? `<div><span>CGST</span><span>${fm(k.cg)}</span></div><div><span>SGST</span><span>${fm(k.sg)}</span></div>` : `<div><span>IGST</span><span>${fm(k.ig)}</span></div>`) : '';
