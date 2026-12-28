@@ -245,7 +245,7 @@ footer.legal{padding:26px clamp(16px,4vw,44px) 30px;max-width:1320px;width:100%;
           <h3>Find sensitive info</h3>
           <div class="cats" id="cats"></div>
           <label class="fld" for="kw">Also black out these words (comma or new line)
-            <textarea id="kw" rows="2" placeholder="Confidential, Acme Corp, Priya Sharma" spellcheck="false"></textarea>
+            <textarea id="kw" rows="2" placeholder="Confidential, Acme Corp, Jane Doe" spellcheck="false"></textarea>
           </label>
           <label class="fld" for="layout">Page layout
             <select id="layout"><option value="3">Document (text in lines and paragraphs)</option><option value="11">Scattered text (ID cards, photos, forms)</option></select>
@@ -729,10 +729,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
     const W = 1000, H = 1250, c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#111'; x.textBaseline = 'alphabetic';
     const T = (t, px, y, b, xx) => { x.font = (b ? 'bold ' : '') + px + 'px Arial, Helvetica, sans-serif'; x.fillText(t, xx || 70, y); };
-    T('SAMPLE BANK LIMITED', 44, 100, 1); T('Account opening form (sample, made-up data)', 26, 145);
+    T('SAMPLE BANK LIMITED', 44, 100, 1); T('Account opening form (sample: all numbers are dummy values)', 26, 145);
     x.fillStyle = '#ccc'; x.fillRect(70, 170, 860, 3); x.fillStyle = '#111';
-    const rows = [['Name:', 'Priya Sharma'], ['Mobile:', '+91 98765 43210'], ['Email:', 'priya.sharma@example.com'], ['Aadhaar:', '2345 6789 0124'], ['PAN:', 'ABCPS1234D'],
-      ['Card:', '4111 1111 1111 1111'], ['Account No:', '50100234567891'], ['IFSC:', 'HDFC0001234'], ['SSN:', '123-45-6789'], ['Date of birth:', '14/03/1991']];
+    const rows = [['Name:', 'Jane Doe'], ['Mobile:', '+91 99999 00000'], ['Email:', 'jane.doe@example.com'], ['Aadhaar:', '9999 9999 9999'], ['PAN:', 'ABCPX1234X'],
+      ['Card:', '4111 1111 1111 1111'], ['Account No:', '1234567890123'], ['IFSC:', 'ABCD0123456'], ['SSN:', '987-65-4321'], ['Customer ID:', 'XXXX-XXXX-0042']];
     rows.forEach((r, i) => { T(r[0], 32, 240 + i * 78, 1); T(r[1], 34, 240 + i * 78, 0, 360); });
     T('CONFIDENTIAL: do not share outside the bank.', 28, 1130, 1);
     const blob = await new Promise(r => c.toBlob(r, 'image/png'));
@@ -1018,7 +1018,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
     aadhaar: /(?<!\d)[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?!\d)/g,
     ssn: /(?<!\d)\d{3}[- ]\d{2}[- ]\d{4}(?!\d)/g,
     pan: /(?<![A-Za-z0-9])[A-Za-z]{3}[PCHFATBLJGpchfatblj][A-Za-z]\d{4}[A-Za-z](?![A-Za-z0-9])/g,
-    ifsc: /(?<![A-Za-z0-9])[A-Za-z]{4}0[A-Za-z0-9]{6}(?![A-Za-z0-9])/g,
+    ifsc: /(?<![A-Za-z0-9])[A-Za-z]{4}[0Oo]{1,2}(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{6}(?![A-Za-z0-9])/g,
     phone: [/(?<![\d+])(?:\+|00)\d{1,3}[ -]?\(?\d{1,4}\)?(?:[ -]?\d{2,5}){2,4}(?!\d)/g, /(?<!\d)(?:(?:\+?91|0)[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)/g, /(?<!\d)\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)/g, /(?<!\d)0\d{2,4}[ -]\d{6,8}(?!\d)/g],
     bank: /(?<!\d)\d{9,18}(?!\d)/g,
     date: /(?<!\d)\d{1,2}[\/.-]\d{1,2}[\/.-](?:\d{4}|\d{2})(?!\d)/g
