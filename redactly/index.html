@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
+<script>try{var t=localStorage.getItem("redactly-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redactly: free document and photo redactor that runs in your browser</title>
+<meta name="description" content="Find and permanently black out phone numbers, emails, Aadhaar, PAN, card numbers and names in PDFs and photos. Free, no sign-up, and your files never leave your device.">
+<link rel="canonical" href="https://tinywebapps.in/redactly/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiny Web Apps">
+<meta property="og:title" content="Redactly: black out sensitive info in PDFs and photos, free and private">
+<meta property="og:description" content="Auto-find phone numbers, emails, Aadhaar, PAN and card numbers, or draw boxes by hand. Redactions are burned into the pixels. Nothing is uploaded.">
+<meta property="og:url" content="https://tinywebapps.in/redactly/">
+<meta property="og:image" content="https://tinywebapps.in/og/redactly.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tinywebapps.in/og/redactly.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"Redactly","url":"https://tinywebapps.in/redactly/","description":"Find and permanently black out sensitive information in PDFs and images, entirely in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","availability":"https://schema.org/InStock"},"browserRequirements":"Requires a current browser with JavaScript and WebAssembly","isAccessibleForFree":true,"inLanguage":"en","featureList":["Automatic detection of phone numbers, emails, card numbers, Aadhaar, PAN and SSN","Custom keyword redaction","Manual box and brush redaction","Permanent flattening of redactions into the pixels","PDF and image support","Works offline once loaded"],"image":"https://tinywebapps.in/og/redactly.png","isPartOf":{"@type":"WebSite","name":"Tiny Web Apps","url":"https://tinywebapps.in/"},"publisher":{"@type":"Organization","name":"Tiny Web Apps","url":"https://tinywebapps.in/"}}</script>
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-i.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(fonts/instrument.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jbmono.woff2) format("woff2")}
+:root{--bg:#0b0c0e;--panel:#121417;--ink:#efeae2;--mut:#a8a399;--dim:#76726a;--line:rgba(239,234,226,.13);--soft:rgba(239,234,226,.05);--acc:#d7f34a;--acc-rgb:215,243,74;--fillA:#d7f34a;--fillB:#a3dd55;--onacc:#10170a;--stage:#16181b;--err:#ff9a86;--glow1:rgba(215,243,74,.13);--glow2:rgba(120,200,120,.08);--ease:cubic-bezier(.2,.7,.2,1);
+--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{--bg:#f6f3ec;--panel:#fff;--ink:#17181b;--mut:#55534d;--dim:#7d7a72;--line:rgba(23,24,27,.15);--soft:rgba(23,24,27,.045);--acc:#506300;--acc-rgb:80,99,0;--fillA:#cdea34;--fillB:#a9d94b;--onacc:#10170a;--stage:#dedacf;--err:#b3341b;--glow1:rgba(190,225,40,.22);--glow2:rgba(120,200,120,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(60% 60% at 25% 30%,var(--glow1),transparent 70%),radial-gradient(50% 55% at 78% 20%,var(--glow2),transparent 70%);pointer-events:none;z-index:-1}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,44px);max-width:1320px;width:100%;margin:0 auto;flex-wrap:wrap}
+.top .lhs,.top .rhs{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.back{font:400 13px var(--mono);color:var(--mut);text-decoration:none;letter-spacing:.02em}
+.back:hover{color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font:500 15px var(--sans)}
+.brand svg{width:26px;height:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--mut);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--dim);display:block}
+.chip[data-state=ready] i{background:#43c079}
+.chip[data-state=loading] i{background:var(--acc);animation:pulse 1s ease-in-out infinite}
+.chip[data-state=error] i{background:#ff5d5d}
+@keyframes pulse{50%{opacity:.35}}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut)}
+.iconbtn:hover:not(:disabled){color:var(--ink);border-color:var(--ink)}
+.iconbtn svg{width:18px;height:18px}
+.sun{display:none}:root[data-theme=light] .sun{display:block}:root[data-theme=light] .moon{display:none}
+main{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 40px}
+.hero{padding:clamp(18px,5vw,56px) 0 22px;text-align:center}
+.kick{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:400 clamp(40px,7.4vw,92px)/.98 var(--serif);letter-spacing:-.025em;margin:16px auto 18px;max-width:16ch;text-wrap:balance;font-variation-settings:"opsz" 144}
+h1 em{color:var(--acc);font-style:italic}
+.redbar{background:var(--ink);color:transparent;border-radius:.08em;padding:0 .06em;user-select:none}
+.sub{color:var(--mut);max-width:60ch;margin:0 auto;font-size:clamp(15px,1.8vw,18px)}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:34px auto 0;max-width:820px;min-height:clamp(220px,34vh,330px);padding:28px;border:1.5px dashed var(--line);border-color:color-mix(in srgb,var(--ink) 30%,transparent);border-radius:28px;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.drop:hover,.drop.over{border-color:var(--acc);background:rgba(var(--acc-rgb),.07)}
+.drop.over{transform:scale(1.015)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--fillA),var(--fillB));color:var(--onacc)}
+.drop .ic svg{width:28px;height:28px}
+.drop b{font:400 clamp(22px,3vw,30px)/1.1 var(--serif)}
+.drop small{color:var(--mut);font-size:14px}
+.drop .fmt{font:400 11px var(--mono);color:var(--dim);letter-spacing:.06em}
+.alt{display:flex;gap:10px 18px;flex-wrap:wrap;justify-content:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.alt button{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(var(--acc-rgb),.7);text-underline-offset:4px}
+.alt button:hover{color:var(--acc)}
+.msg{min-height:22px;margin-top:12px;text-align:center;color:var(--err);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:34px auto 0;max-width:980px;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left}
+.facts div{padding:20px 22px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts h2{font:400 22px/1.1 var(--serif);margin-bottom:6px}
+.facts p{color:var(--mut);font-size:14px}
+.note{max-width:980px;margin:16px auto 0;color:var(--dim);font:400 12px/1.6 var(--mono);text-align:center}
+/* workspace */
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.grp{display:flex;align-items:center;gap:4px}
+.sep{width:1px;height:24px;background:var(--line)}
+.tb{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;border-radius:10px;border:1px solid transparent;color:var(--mut);font-size:14px;white-space:nowrap}
+.tb svg{width:18px;height:18px;flex:none}
+.tb:hover:not(:disabled){color:var(--ink);background:var(--soft)}
+.tb[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:rgba(var(--acc-rgb),.12)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{height:34px;padding:0 12px;font-size:13px;color:var(--mut)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bsize{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.bsize input{width:96px}
+.zoomv{font:400 12px var(--mono);color:var(--mut);min-width:42px;text-align:center}
+.spacer{flex:1}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+.pages{display:flex;flex-direction:column;align-items:center;gap:34px;padding:36px 22px 24px;border:1px solid var(--line);border-radius:22px;background:var(--stage);overflow-x:auto;min-height:260px}
+.pg{position:relative;flex:none;background:#fff;box-shadow:0 6px 28px rgba(0,0,0,.35);line-height:0}
+.pg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pg .ovl{z-index:1}
+.pgn{position:absolute;top:-19px;left:0;font:400 11px/1 var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.pages.draw .pg{touch-action:none;cursor:crosshair}
+.pages.sel .pg{touch-action:pan-x pan-y pinch-zoom;cursor:default}
+.pages.brush .pg{cursor:none}
+.ring{position:fixed;pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.4);transform:translate(-50%,-50%);display:none;z-index:30}
+.panel{display:grid;gap:14px;min-width:0;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:2px}
+.box{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--soft);min-width:0}
+.box h3{font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px;display:flex;justify-content:space-between;gap:8px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.cats label,.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);cursor:pointer}
+.cats input,.chk input{accent-color:var(--acc);width:16px;height:16px;flex:none}
+.fld{display:grid;gap:6px;margin-top:12px;font-size:13px;color:var(--mut)}
+textarea,select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px}
+textarea{resize:vertical;min-height:58px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:14px;font-weight:600;border:1px solid var(--line);transition:transform .15s,background .2s;width:100%}
+.btn.pri{background:linear-gradient(135deg,var(--fillA),var(--fillB));color:var(--onacc);border:0}
+.btn.pri:hover:not(:disabled){transform:translateY(-1px)}
+.btn:not(.pri):hover:not(:disabled){background:var(--soft)}
+.btn svg{width:18px;height:18px}
+.btn.sm{padding:10px 12px;font-weight:500;font-size:14px}
+.btn+.btn,.fld+.btn,.cats+.fld{margin-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat{min-height:20px;margin-top:10px;font-size:13px;color:var(--mut)}
+.stat.err{color:var(--err)}
+.hint{color:var(--dim);font-size:12.5px;line-height:1.5;margin-top:10px}
+.hint b{color:var(--mut);font-weight:500}
+.items{list-style:none;max-height:230px;overflow:auto;display:grid;gap:4px;margin:0 -4px}
+.items li button{display:flex;width:100%;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;text-align:left;font-size:13px;color:var(--ink)}
+.items li button:hover,.items li.on button{background:rgba(var(--acc-rgb),.12)}
+.items .tag{font:400 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);flex:none;min-width:96px}
+.items .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.items .pgl{font:400 11px var(--mono);color:var(--dim);flex:none}
+.items .x{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--dim)}
+.items .x:hover{color:var(--ink);background:var(--soft)}
+.empty{color:var(--dim);font-size:13px}
+.fmt2{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.safe{display:flex;gap:9px;margin-top:12px;font-size:12.5px;color:var(--dim);line-height:1.5}
+.safe svg{width:16px;height:16px;flex:none;color:var(--acc);margin-top:2px}
+.busy{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(4px);padding:18px}
+.busy .card{width:min(440px,100%);padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.busy h2{font:400 24px/1.1 var(--serif);margin-bottom:12px}
+.bar2{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fillA),var(--fillB));transition:width .2s}
+.eta{margin-top:9px;font:400 12px/1.5 var(--mono);color:var(--mut);min-height:18px}
+.cancel{margin-top:10px;font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+footer.legal{padding:26px clamp(16px,4vw,44px) 30px;max-width:1320px;width:100%;margin:20px auto 0}
+.share{display:flex;align-items:center;gap:8px}
+.share .lbl{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:color .2s,border-color .2s}
+.sb:hover{color:var(--acc);border-color:var(--acc)}
+.sb svg{width:17px;height:17px}
+.snote{font:400 12px var(--mono);color:var(--acc);min-width:90px}
+.legal{border-top:1px solid var(--line);margin-top:20px;padding-top:26px}
+.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 30px;margin-bottom:22px}
+.legal h2{font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.legal p{color:var(--dim);font-size:13px;line-height:1.6}
+.legal-base{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:flex-start;padding-top:18px;border-top:1px solid var(--line)}
+.legal-text{flex:1 1 520px;display:grid;gap:8px;min-width:0}
+.legal-grid p,.legal-text p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.legal a{color:var(--mut);text-underline-offset:3px}.legal a:hover{color:var(--ink)}
+.legal .credit{color:var(--mut)}
+.licenses{margin-top:18px;border:1px solid var(--line);border-radius:14px}
+.licenses summary{cursor:pointer;padding:12px 16px;font-size:14px;color:var(--mut)}
+.licenses-body{padding:4px 16px 16px;display:grid;gap:18px}
+.licenses h3{font:500 14px var(--sans);color:var(--ink);margin-bottom:4px}
+.licenses .src{font:400 12px var(--mono);color:var(--dim);margin-bottom:6px}
+.licenses pre{font:400 11.5px/1.5 var(--mono);color:var(--dim);white-space:pre-wrap;max-height:220px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media(max-width:1020px){.work{grid-template-columns:1fr}.panel{position:static;max-height:none}.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}}
+@media(max-width:820px){.legal-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.tb span{display:none}.tb{padding:0 9px}.pages{padding:34px 8px 16px}.bar{gap:6px 8px}.bsize input{width:70px}.sep{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="lhs">
+    <a class="back" href="../">&larr; tinywebapps.in</a>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#d7f34a"/><rect x="7" y="10" width="18" height="4.5" rx="1.2" fill="#10170a"/><rect x="7" y="17.5" width="11" height="4.5" rx="1.2" fill="#10170a"/></svg>Redactly</div>
+  </div>
+  <div class="rhs">
+    <span class="chip" id="eng" data-state="idle" role="status"><i></i><span id="engText">OCR loads when you need it</span></span>
+    <button type="button" class="iconbtn" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="start" class="hero">
+    <p class="kick">Free AI &amp; manual document redactor</p>
+    <h1>Black it out. <em>For good.</em></h1>
+    <p class="sub">Permanently blackout sensitive info in PDFs and photos. Redactly finds phone numbers, emails, Aadhaar, PAN and card numbers for you, or you draw the boxes. It runs in your browser, so your file never leaves your device.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf,.png,.jpg,.jpeg,.webp">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span>
+      <b>Drop a PDF or image here</b>
+      <small>or click to choose &middot; you can also paste with Ctrl+V</small>
+      <span class="fmt">PDF &middot; PNG &middot; JPG &middot; WEBP</span>
+    </label>
+    <div class="alt"><span>No file handy?</span><button type="button" id="sample">Try a sample with made-up data</button></div>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="facts">
+      <div><h2>Finds it for you</h2><p>One click marks phone numbers, emails, card and bank numbers, Aadhaar, PAN, SSN and any words you type.</p></div>
+      <div><h2>Truly removed</h2><p>Black boxes are burned into the pixels. The text underneath is gone, so it can&rsquo;t be selected, copied or recovered.</p></div>
+      <div><h2>Never uploaded</h2><p>No server, no account, no watermark. Everything, including the OCR, runs on your device.</p></div>
+    </div>
+    <p class="note">The first automatic search downloads a small OCR engine (about 7&nbsp;MB) once; your browser keeps it for next time. Drawing boxes by hand needs no download.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="bar" role="toolbar" aria-label="Redaction tools">
+      <div class="grp" role="group" aria-label="Tool">
+        <button type="button" class="tb" data-tool="select" aria-pressed="false" title="Select and move (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg><span>Select</span></button>
+        <button type="button" class="tb" data-tool="box" aria-pressed="true" title="Draw a box (R)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/></svg><span>Box</span></button>
+        <button type="button" class="tb" data-tool="brush" aria-pressed="false" title="Paint with a brush (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 5-1 5-4a3 3 0 00-3-3c-2 0-2 3-4 3 0 2 1 4 2 4z"/><path d="M9 15L20 4a2 2 0 013 3L12 18"/></svg><span>Brush</span></button>
+      </div>
+      <label class="bsize" id="bsizeW" hidden>Size <input type="range" id="bsize" min="1" max="100" value="30" aria-label="Brush size"></label>
+      <span class="sep"></span>
+      <div class="grp">
+        <button type="button" class="tb" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span>Undo</span></button>
+        <button type="button" class="tb" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg><span>Redo</span></button>
+        <button type="button" class="tb" id="del" title="Delete selected box (Delete)" aria-label="Delete selected" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Delete</span></button>
+      </div>
+      <span class="spacer"></span>
+      <div class="seg" role="group" aria-label="Preview">
+        <button type="button" data-view="before" aria-pressed="false" title="The original, without any marks">Before</button>
+        <button type="button" data-view="mark" aria-pressed="true" title="Marks shown in red so you can check them">Marking</button>
+        <button type="button" data-view="after" aria-pressed="false" title="How the downloaded file will look">After</button>
+      </div>
+      <div class="grp">
+        <button type="button" class="tb" id="zout" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <span class="zoomv" id="zv">100%</span>
+        <button type="button" class="tb" id="zin" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+
+    <div class="work">
+      <div class="pages sel" id="pages" aria-label="Document pages"></div>
+      <aside class="panel">
+        <div class="box">
+          <h3>Find sensitive info</h3>
+          <div class="cats" id="cats"></div>
+          <label class="fld" for="kw">Also black out these words (comma or new line)
+            <textarea id="kw" rows="2" placeholder="Confidential, Acme Corp, Priya Sharma" spellcheck="false"></textarea>
+          </label>
+          <label class="fld" for="layout">Page layout
+            <select id="layout"><option value="3">Document (text in lines and paragraphs)</option><option value="11">Scattered text (ID cards, photos, forms)</option></select>
+          </label>
+          <button type="button" class="btn pri" id="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Find &amp; mark</button>
+          <p class="stat" id="stat" role="status" aria-live="polite"></p>
+          <p class="hint"><b>Always check the result.</b> OCR can miss blurry, tiny or handwritten text. Switch to <b>Marking</b> to review, then add boxes by hand where needed.</p>
+        </div>
+        <div class="box">
+          <h3><span>Marked areas</span><span id="count">0</span></h3>
+          <ul class="items" id="items"></ul>
+          <p class="empty" id="none">Nothing marked yet. Press <b>Find &amp; mark</b>, or drag on the page to draw a box.</p>
+          <div class="pair"><button type="button" class="btn sm" id="delSel" disabled>Delete selected</button><button type="button" class="btn sm" id="clear" disabled>Clear all</button></div>
+        </div>
+        <div class="box">
+          <h3>Download</h3>
+          <label class="fmt2" for="fmt"><span id="fmtL">Format</span><select id="fmt"></select></label>
+          <button type="button" class="btn pri" id="dl" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Download redacted file</button>
+          <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="safeT">Black boxes are burned into the image. The text and metadata underneath are not saved.</span></p>
+          <button type="button" class="btn sm" id="other" style="margin-top:12px">Open a different file</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div class="ring" id="ring"></div>
+<div class="busy" id="busy" hidden role="alert"><div class="card"><h2 id="busyT">Working</h2><div class="bar2"><i id="busyBar"></i></div><p class="eta" id="busyD"></p><button type="button" class="cancel" id="stop" hidden>Stop</button></div></div>
+<footer class="legal">
+  <div class="legal-grid">
+    <section><h2>Privacy</h2><p>Files are processed in your browser. They are not uploaded to or stored by this site. The page sets no cookies, runs no ads and has no visitor tracking. The OCR engine is saved in your browser cache so the page starts faster next time. The server that hosts the page may keep standard access logs, such as your IP address.</p></section>
+    <section><h2>Terms of use</h2><p>Use Redactly only on files you own or have the right to edit. Automatic detection uses text recognition, which can miss blurry, small, handwritten or unusual text and can mark things that are not sensitive, so it is a helper and not a guarantee. You must check every page of the result before you share it. Redactly is provided as is, without warranty of any kind, and the maker is not liable for information that is shared because it was missed. Redactly does not make a document legally compliant on its own.</p></section>
+    <section><h2>Credits</h2><p>Text recognition uses Tesseract (Apache-2.0) through Tesseract.js, with the English &ldquo;best&rdquo; model; PDFs are read with PDF.js by Mozilla (Apache-2.0) and written with jsPDF (MIT). Typefaces are Fraunces, Instrument Sans and JetBrains Mono (SIL Open Font License). The sample form contains made-up data. Redactly is an independent project and is not affiliated with or endorsed by any other redaction service.</p></section>
+  </div>
+  <div class="legal-base">
+    <div class="legal-text">
+      <p class="credit">AI did the heavy lifting. <a href="https://www.instagram.com/ashish.narayann/" target="_blank" rel="noopener noreferrer">Ashish Narayan</a> turned the lights on.</p>
+      <p>&copy; 2026 <a href="../">tinywebapps.in</a>. All rights reserved in the original design, text and code of this site. Third-party software, the OCR model and the typefaces remain the property of their respective authors and are used under their own licences, reproduced below under &ldquo;Open-source licences&rdquo;. Photos you process remain yours, and no claim is made over them. No part of this site may be copied or redistributed without permission, except as those licences allow.</p>
+      <div class="tiger" style="margin-top:4px"><a href="https://savethetiger.site/" target="_blank" rel="noopener" aria-label="I protect tigers — Save the Tigers" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:#0B130E;border:1px solid #1F3A2A;color:#EAF2EC;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1;text-decoration:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true" style="display:block;flex:none"><g fill="#FF9A1F"><ellipse cx="13" cy="27" rx="5.2" ry="7.2" transform="rotate(-24 13 27)"/><ellipse cx="25" cy="16" rx="5.4" ry="7.8" transform="rotate(-9 25 16)"/><ellipse cx="39" cy="16" rx="5.4" ry="7.8" transform="rotate(9 39 16)"/><ellipse cx="51" cy="27" rx="5.2" ry="7.2" transform="rotate(24 51 27)"/><path d="M32 29 C41 29 49 37 49 46 C49 53 43.5 56.5 38 54.5 C34.5 53.3 29.5 53.3 26 54.5 C20.5 56.5 15 53 15 46 C15 37 23 29 32 29 Z"/></g><path d="M17 41 Q24 43 28 50 M47 41 Q40 43 36 50" stroke="#0B130E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>I PROTECT TIGERS</span></a></div>
+    </div>
+    <span class="share" role="group" aria-label="Share Redactly"><span class="lbl">Share</span>
+    <a class="sb" id="shWa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.9 9.9 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.52 3.45A11.8 11.8 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.4z"/></svg></a>
+    <a class="sb" id="shX" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)" title="Share on X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zM17.61 20.65h2.04L6.49 3.24H4.3z"/></svg></a>
+    <button class="sb" id="shIg" type="button" aria-label="Share on Instagram" title="Share on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+    <span class="snote" id="shNote" role="status" aria-live="polite"></span>
+  </span>
+  </div>
+  
+<details class="licenses"><summary>Open-source licences</summary><div class="licenses-body">
+<div><h3>Tesseract OCR and Tesseract.js (with the English &ldquo;best&rdquo; model): Apache License 2.0</h3><p class="src">https://github.com/tesseract-ocr/tesseract &middot; https://github.com/naptha/tesseract.js &middot; https://github.com/tesseract-ocr/tessdata_best</p><pre>Copyright (c) Google, Ray Smith and the Tesseract contributors; Copyright (c) the Tesseract.js contributors
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this work except in compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.</pre></div>
+<div><h3>PDF.js: Apache License 2.0</h3><p class="src">https://github.com/mozilla/pdf.js</p><pre>Copyright (c) Mozilla Foundation and contributors
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this work except in compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.</pre></div>
+<div><h3>jsPDF: MIT License</h3><p class="src">https://github.com/parallax/jsPDF</p><pre>MIT License
+
+Copyright (c) 2010-2021 James Hall, https://github.com/MrRio/jsPDF; (c) 2015-2021 yWorks GmbH, https://www.yworks.com/
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></div>
+<div><h3>Fraunces: SIL Open Font License 1.1</h3><p class="src">https://github.com/undercasetype/Fraunces</p><pre>Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
+<div><h3>Instrument Sans: SIL Open Font License 1.1</h3><p class="src">https://github.com/Instrument/instrument-sans</p><pre>Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
+<div><h3>JetBrains Mono: SIL Open Font License 1.1</h3><p class="src">https://github.com/JetBrains/JetBrainsMono</p><pre>Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
+  </div></details>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MAX_PAGES = 150;
+
+  /* ---------- lazy script loader ---------- */
+  const scripts = {};
+  const loadScript = src => scripts[src] || (scripts[src] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src; s.onload = res;
+    s.onerror = () => { delete scripts[src]; rej(new Error('Could not load ' + src + '. Check your connection and try again.')); };
+    document.head.appendChild(s);
+  }));
+  const abs = p => new URL(p, location.href).href;
+  let pdfjs = null;
+
+  /* ---------- state ---------- */
+  const S = { pages: [], kind: 'image', name: 'file', pdf: null, tool: 'box', view: 'mark', zoom: 1, k: 1, sel: null, hist: [], hi: -1, nextId: 1, busy: false, cancel: false, dirty: false };
+  const CATS = [
+    { id: 'email', label: 'Email', on: true }, { id: 'phone', label: 'Phone', on: true },
+    { id: 'card', label: 'Card number', on: true }, { id: 'bank', label: 'Bank a/c, IFSC', on: true },
+    { id: 'aadhaar', label: 'Aadhaar', on: true }, { id: 'pan', label: 'PAN', on: true },
+    { id: 'ssn', label: 'US SSN', on: true }, { id: 'date', label: 'Dates (DOB)', on: false }
+  ];
+  const CATNAME = { email: 'email', phone: 'phone number', card: 'card number', bank: 'bank detail', aadhaar: 'Aadhaar', pan: 'PAN', ssn: 'SSN', date: 'date', keyword: 'keyword' };
+  $('#cats').innerHTML = CATS.map(c => `<label><input type="checkbox" id="cat-${c.id}" ${c.on ? 'checked' : ''}>${esc(c.label)}</label>`).join('');
+
+  /* ---------- small UI helpers ---------- */
+  const pagesEl = $('#pages');
+  function msg(t) { $('#msg').textContent = t || ''; }
+  function stat(t, err) { const e = $('#stat'); e.textContent = t || ''; e.classList.toggle('err', !!err); }
+  function busy(title, detail, frac, canStop) {
+    $('#busy').hidden = false; $('#busyT').textContent = title; $('#busyD').textContent = detail || '';
+    $('#busyBar').style.width = Math.round(Math.max(0, Math.min(1, frac || 0)) * 100) + '%'; $('#stop').hidden = !canStop;
+  }
+  const unbusy = () => { $('#busy').hidden = true; };
+  $('#stop').onclick = () => { S.cancel = true; $('#busyD').textContent = 'Stopping…'; };
+  function chip(state, text) { const c = $('#eng'); c.dataset.state = state; $('#engText').textContent = text; }
+
+  /* theme */
+  $('#theme').onclick = () => {
+    const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    $('meta[name=theme-color]').content = t === 'light' ? '#f6f3ec' : '#0b0c0e';
+    try { localStorage.setItem('redactly-theme', t); } catch (e) { }
+  };
+  if (document.documentElement.dataset.theme === 'light') $('meta[name=theme-color]').content = '#f6f3ec';
+
+  /* ---------- opening files ---------- */
+  const drop = $('#drop');
+  $('#file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); });
+  ['dragenter', 'dragover'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) openFile(f); });
+  addEventListener('dragover', e => e.preventDefault());
+  addEventListener('drop', e => { if (!drop.contains(e.target)) { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) openFile(f); } });
+  addEventListener('paste', e => { const it = [...(e.clipboardData ? e.clipboardData.files : [])][0]; if (it) openFile(it); });
+  $('#sample').onclick = makeSample;
+  $('#other').onclick = () => { if (S.dirty && S.pages.some(p => p.items.length) && !confirm('Close this file? Your marks have not been downloaded.')) return; showStart(); };
+  addEventListener('beforeunload', e => { if (S.dirty && S.pages.some(p => p.items.length)) { e.preventDefault(); e.returnValue = ''; } });
+
+  function showStart() { reset(); $('#app').hidden = true; $('#start').hidden = false; msg(''); scrollTo(0, 0); }
+  function reset() {
+    S.pages.forEach(p => { if (p.bmp && p.bmp.close) p.bmp.close(); });
+    if (S.pdf) { try { S.pdf.destroy(); } catch (e) { } }
+    if (io) io.disconnect();
+    S.pages = []; S.pdf = null; S.sel = null; S.hist = []; S.hi = -1; S.dirty = false; S.view = 'mark'; S.zoom = 1; pagesEl.innerHTML = '';
+  }
+
+  async function openFile(file) {
+    if (S.busy) return;
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    const isImg = /^image\/(png|jpe?g|webp)$/.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
+    if (!isPdf && !isImg) { msg('Please choose a PDF, PNG, JPG or WebP file.'); return; }
+    if (file.size > 200 * 1048576) { msg('That file is over 200 MB, which is too large for a browser to handle comfortably.'); return; }
+    S.busy = true; busy('Opening your file', 'Reading it on your device…', .1);
+    try {
+      reset(); S.name = file.name.replace(/\.[^.]+$/, '') || 'file'; S.kind = isPdf ? 'pdf' : 'image';
+      if (isPdf) await openPdf(file); else await openImage(file);
+      enterApp();
+    } catch (e) {
+      console.error(e); reset();
+      msg(e && e.name === 'PasswordException' ? 'This PDF is password-protected. Remove the password first, then open it again.' : (e && e.message) || 'That file could not be opened.');
+      $('#app').hidden = true; $('#start').hidden = false;
+    } finally { S.busy = false; unbusy(); }
+  }
+  async function openImage(file) {
+    let bmp;
+    try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch (e) {
+      const url = URL.createObjectURL(file);
+      try { const im = new Image(); im.src = url; await im.decode(); bmp = await createImageBitmap(im); } finally { URL.revokeObjectURL(url); }
+    }
+    if (bmp.width * bmp.height > 120e6) throw new Error('That image is too large (over 120 megapixels).');
+    S.pages = [mkPage(0, bmp.width, bmp.height, { bmp })];
+  }
+  async function openPdf(file) {
+    if (!pdfjs) { pdfjs = await import(abs('vendor/pdf.min.js')); pdfjs.GlobalWorkerOptions.workerSrc = abs('vendor/pdf.worker.min.js'); }
+    const data = new Uint8Array(await file.arrayBuffer());
+    S.pdf = await pdfjs.getDocument({ data }).promise;
+    if (S.pdf.numPages > MAX_PAGES) throw new Error('This PDF has ' + S.pdf.numPages + ' pages. Redactly handles up to ' + MAX_PAGES + ' at a time.');
+    for (let i = 1; i <= S.pdf.numPages; i++) {
+      busy('Opening your file', 'Page ' + i + ' of ' + S.pdf.numPages, i / S.pdf.numPages);
+      const pg = await S.pdf.getPage(i), vp = pg.getViewport({ scale: 1 });
+      S.pages.push(mkPage(i - 1, vp.width, vp.height, { pdfPage: pg }));
+    }
+  }
+  function mkPage(i, w, h, extra) {
+    let ds = extra.pdfPage ? 1300 / w : Math.min(1, 1600 / w);
+    ds = Math.min(ds, 8000 / h);
+    return Object.assign({ i, w, h, ds, items: [], rendered: false, rendering: false, ocr: {}, draft: null }, extra);
+  }
+
+  /* ---------- sample document ---------- */
+  async function makeSample() {
+    const W = 1000, H = 1250, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#111'; x.textBaseline = 'alphabetic';
+    const T = (t, px, y, b, xx) => { x.font = (b ? 'bold ' : '') + px + 'px Arial, Helvetica, sans-serif'; x.fillText(t, xx || 70, y); };
+    T('SAMPLE BANK LIMITED', 44, 100, 1); T('Account opening form (sample, made-up data)', 26, 145);
+    x.fillStyle = '#ccc'; x.fillRect(70, 170, 860, 3); x.fillStyle = '#111';
+    const rows = [['Name:', 'Priya Sharma'], ['Mobile:', '+91 98765 43210'], ['Email:', 'priya.sharma@example.com'], ['Aadhaar:', '2345 6789 0124'], ['PAN:', 'ABCPS1234D'],
+      ['Card:', '4111 1111 1111 1111'], ['Account No:', '50100234567891'], ['IFSC:', 'HDFC0001234'], ['SSN:', '123-45-6789'], ['Date of birth:', '14/03/1991']];
+    rows.forEach((r, i) => { T(r[0], 32, 240 + i * 78, 1); T(r[1], 34, 240 + i * 78, 0, 360); });
+    T('CONFIDENTIAL: do not share outside the bank.', 28, 1130, 1);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    openFile(new File([blob], 'sample-form.png', { type: 'image/png' }));
+  }
+
+  /* ---------- workspace ---------- */
+  let io = null;
+  function enterApp() {
+    $('#start').hidden = true; $('#app').hidden = false;
+    const isPdf = S.kind === 'pdf';
+    $('#fmt').innerHTML = isPdf
+      ? '<option value="pdf150">PDF, small (150 dpi)</option><option value="pdf220">PDF, sharp (220 dpi)</option>'
+      : '<option value="png">PNG (lossless)</option><option value="jpg">JPG (smaller)</option>';
+    $('#fmtL').textContent = isPdf ? 'PDF quality' : 'Format';
+    $('#safeT').textContent = isPdf
+      ? 'Every page is rebuilt as a flat picture with the black boxes burned in. The text layer underneath is not saved, so nothing can be selected or copied.'
+      : 'Black boxes are burned into the image. The original pixels and the photo metadata are not saved.';
+    pagesEl.innerHTML = '';
+    S.pages.forEach(p => {
+      const d = document.createElement('div'); d.className = 'pg'; d.dataset.i = p.i;
+      d.innerHTML = '<span class="pgn">' + (S.pages.length > 1 ? 'Page ' + (p.i + 1) + ' of ' + S.pages.length : 'Page') + '</span><canvas class="base"></canvas><canvas class="ovl"></canvas>';
+      p.el = d; p.base = d.children[1]; p.ovl = d.children[2]; pagesEl.appendChild(d);
+    });
+    io = new IntersectionObserver(es => es.forEach(en => {
+      const p = S.pages[+en.target.dataset.i];
+      if (en.isIntersecting) renderPage(p); else releasePage(p);
+    }), { rootMargin: '1400px 0px' });
+    S.pages.forEach(p => io.observe(p.el));
+    S.hist = []; S.hi = -1; commit(); S.dirty = false;
+    setTool(S.kind === 'pdf' ? 'box' : 'box'); setView('mark'); layout(); refreshList(); stat('');
+    scrollTo({ top: $('#app').offsetTop - 10 });
+  }
+  function layout() {
+    if (!S.pages.length) return;
+    const cs = getComputedStyle(pagesEl), avail = pagesEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const maxW = Math.max(...S.pages.map(p => p.w));
+    S.k = Math.min(avail / maxW, 3) * S.zoom;
+    S.pages.forEach(p => { p.el.style.width = p.w * S.k + 'px'; p.el.style.height = p.h * S.k + 'px'; });
+    $('#zv').textContent = Math.round(S.zoom * 100) + '%';
+  }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+  $('#zin').onclick = () => { S.zoom = Math.min(3, +(S.zoom + .25).toFixed(2)); layout(); };
+  $('#zout').onclick = () => { S.zoom = Math.max(.5, +(S.zoom - .25).toFixed(2)); layout(); };
+
+  async function renderPage(p) {
+    if (p.rendered || p.rendering) return; p.rendering = true;
+    try {
+      const b = p.base, o = p.ovl; b.width = o.width = Math.round(p.w * p.ds); b.height = o.height = Math.round(p.h * p.ds);
+      const x = b.getContext('2d');
+      if (p.bmp) { x.imageSmoothingQuality = 'high'; x.drawImage(p.bmp, 0, 0, b.width, b.height); }
+      else { x.fillStyle = '#fff'; x.fillRect(0, 0, b.width, b.height); await p.pdfPage.render({ canvasContext: x, viewport: p.pdfPage.getViewport({ scale: p.ds }) }).promise; }
+      p.rendered = true; draw(p);
+    } catch (e) { console.warn(e); } finally { p.rendering = false; }
+  }
+  function releasePage(p) {
+    if (!p.rendered || p.rendering || p === S.dragPage) return;
+    p.base.width = p.base.height = p.ovl.width = p.ovl.height = 0; p.rendered = false;
+  }
+
+  /* ---------- drawing the marks ---------- */
+  const px = () => { const p = S.pages.find(q => q.rendered); return p ? p.ds / S.k : 1; };
+  function paintItem(c, it, s, final) {
+    if (final) c.fillStyle = c.strokeStyle = '#000'; else { c.fillStyle = 'rgba(255,40,70,.36)'; c.strokeStyle = 'rgba(255,40,70,.36)'; }
+    if (it.k === 'rect') { c.fillRect(it.x * s, it.y * s, it.w * s, it.h * s); }
+    else {
+      c.lineCap = c.lineJoin = 'round'; c.lineWidth = it.r * 2 * s; c.beginPath();
+      it.pts.forEach((q, i) => { if (i) c.lineTo(q[0] * s, q[1] * s); else c.moveTo(q[0] * s, q[1] * s); });
+      if (it.pts.length === 1) c.lineTo(it.pts[0][0] * s + .01, it.pts[0][1] * s);
+      c.stroke();
+    }
+  }
+  function draw(p) {
+    if (!p.rendered) return; const o = p.ovl, c = o.getContext('2d'), s = p.ds, u = p.ds / S.k;
+    c.clearRect(0, 0, o.width, o.height); o.style.display = S.view === 'before' ? 'none' : '';
+    const final = S.view === 'after', list = p.draft ? p.items.concat([p.draft]) : p.items, sel = selItem();
+    list.forEach(it => paintItem(c, it, s, final));
+    if (!final) {
+      list.forEach(it => { if (it.k === 'rect') { c.lineWidth = 2 * u; c.strokeStyle = 'rgba(255,40,70,.95)'; c.strokeRect(it.x * s, it.y * s, it.w * s, it.h * s); } });
+      if (sel && sel.p === p) {
+        const it = sel.it; c.save(); c.setLineDash([6 * u, 4 * u]); c.lineWidth = 2 * u; c.strokeStyle = '#fff'; c.shadowColor = '#000'; c.shadowBlur = 3 * u;
+        const b = bounds(it); c.strokeRect(b.x * s, b.y * s, b.w * s, b.h * s); c.restore();
+        if (it.k === 'rect') corners(it).forEach(q => { const hs = 9 * u; c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 1.5 * u; c.fillRect(q[0] * s - hs / 2, q[1] * s - hs / 2, hs, hs); c.strokeRect(q[0] * s - hs / 2, q[1] * s - hs / 2, hs, hs); });
+      }
+    }
+  }
+  const redrawAll = () => S.pages.forEach(draw);
+  const bounds = it => {
+    if (it.k === 'rect') return { x: it.x, y: it.y, w: it.w, h: it.h };
+    let a = 1e9, b = 1e9, c = -1e9, d = -1e9; it.pts.forEach(q => { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); });
+    return { x: a - it.r, y: b - it.r, w: c - a + 2 * it.r, h: d - b + 2 * it.r };
+  };
+  const corners = it => [[it.x, it.y], [it.x + it.w, it.y], [it.x, it.y + it.h], [it.x + it.w, it.y + it.h]];
+
+  /* ---------- history ---------- */
+  const snap = () => JSON.stringify(S.pages.map(p => p.items));
+  function commit() { S.hist.length = S.hi + 1; S.hist.push(snap()); if (S.hist.length > 120) S.hist.shift(); S.hi = S.hist.length - 1; S.dirty = true; sync(); }
+  function restore(i) {
+    const a = JSON.parse(S.hist[i]); S.pages.forEach((p, j) => { p.items = a[j] || []; p.draft = null; }); S.hi = i; S.dirty = true;
+    if (S.sel && !selItem()) S.sel = null; redrawAll(); refreshList(); sync();
+  }
+  $('#undo').onclick = () => { if (S.hi > 0) restore(S.hi - 1); };
+  $('#redo').onclick = () => { if (S.hi < S.hist.length - 1) restore(S.hi + 1); };
+  function sync() {
+    $('#undo').disabled = S.hi <= 0; $('#redo').disabled = S.hi >= S.hist.length - 1;
+    const has = !!selItem(); $('#del').disabled = !has; $('#delSel').disabled = !has;
+    const n = S.pages.reduce((a, p) => a + p.items.length, 0); $('#clear').disabled = !n;
+  }
+  const selItem = () => { if (!S.sel) return null; const p = S.pages[S.sel.pi]; const it = p && p.items.find(q => q.id === S.sel.id); return it ? { p, it } : null; };
+  function deleteSel() { const s = selItem(); if (!s) return; s.p.items = s.p.items.filter(q => q !== s.it); S.sel = null; commit(); draw(s.p); refreshList(); }
+  $('#del').onclick = $('#delSel').onclick = deleteSel;
+  $('#clear').onclick = () => { if (!S.pages.some(p => p.items.length)) return; S.pages.forEach(p => p.items = []); S.sel = null; commit(); redrawAll(); refreshList(); };
+
+  /* ---------- list of marked areas ---------- */
+  function refreshList() {
+    const rows = []; S.pages.forEach(p => p.items.forEach(it => rows.push({ p, it })));
+    $('#count').textContent = rows.length; $('#none').hidden = rows.length > 0;
+    const multi = S.pages.length > 1, sel = S.sel;
+    $('#items').innerHTML = rows.map(({ p, it }) => {
+      const tag = it.src === 'auto' ? (CATNAME[it.cat] || it.cat) : (it.k === 'rect' ? 'box' : 'brush');
+      return `<li class="${sel && sel.id === it.id ? 'on' : ''}"><button type="button" data-pi="${p.i}" data-id="${it.id}"><span class="tag">${esc(tag)}</span><span class="tx">${it.text ? esc(it.text) : '<i>drawn by hand</i>'}</span>${multi ? `<span class="pgl">p${p.i + 1}</span>` : ''}<span class="x" role="button" aria-label="Remove" data-x="1">&times;</span></button></li>`;
+    }).join('');
+    sync();
+  }
+  $('#items').addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if (!b) return; const pi = +b.dataset.pi, id = +b.dataset.id, p = S.pages[pi], it = p.items.find(q => q.id === id); if (!it) return;
+    if (e.target.closest('[data-x]')) { p.items = p.items.filter(q => q !== it); if (S.sel && S.sel.id === id) S.sel = null; commit(); draw(p); refreshList(); return; }
+    S.sel = { pi, id }; if (S.view !== 'mark') setView('mark'); redrawAll(); refreshList();
+    const bb = bounds(it), top = p.el.getBoundingClientRect().top + scrollY + bb.y * S.k - innerHeight * .35; scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  });
+
+  /* ---------- tools and view ---------- */
+  function setTool(t) {
+    S.tool = t; $$('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t));
+    pagesEl.classList.toggle('draw', t !== 'select'); pagesEl.classList.toggle('sel', t === 'select'); pagesEl.classList.toggle('brush', t === 'brush');
+    $('#bsizeW').hidden = t !== 'brush'; if (t !== 'brush') $('#ring').style.display = 'none';
+  }
+  $$('[data-tool]').forEach(b => b.onclick = () => setTool(b.dataset.tool));
+  function setView(v) { S.view = v; $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); redrawAll(); }
+  $$('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
+  addEventListener('keydown', e => {
+    if ($('#app').hidden || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) && e.target.type !== 'range') return;
+    const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? $('#redo').click() : $('#undo').click(); }
+    else if (mod && k === 'y') { e.preventDefault(); $('#redo').click(); }
+    else if (!mod && (k === 'delete' || k === 'backspace') && selItem()) { e.preventDefault(); deleteSel(); }
+    else if (!mod && k === 'escape') { S.sel = null; redrawAll(); refreshList(); }
+    else if (!mod && k === 'v') setTool('select'); else if (!mod && k === 'r') setTool('box'); else if (!mod && k === 'b') setTool('brush');
+  });
+
+  /* ---------- pointer interaction ---------- */
+  let D = null;
+  const brushR = p => Math.max(1.5, (+$('#bsize').value / 100) * Math.min(p.w, p.h) / 20);
+  function toBase(p, e) { const r = p.el.getBoundingClientRect(); return { x: Math.max(0, Math.min(p.w, (e.clientX - r.left) / r.width * p.w)), y: Math.max(0, Math.min(p.h, (e.clientY - r.top) / r.height * p.h)) }; }
+  function distSeg(px_, py, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; let t = l ? ((px_ - a[0]) * dx + (py - a[1]) * dy) / l : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(px_ - (a[0] + t * dx), py - (a[1] + t * dy)); }
+  function hit(p, pt) {
+    const tol = 6 / S.k;
+    for (let i = p.items.length - 1; i >= 0; i--) {
+      const it = p.items[i];
+      if (it.k === 'rect') { if (pt.x >= it.x - tol && pt.x <= it.x + it.w + tol && pt.y >= it.y - tol && pt.y <= it.y + it.h + tol) return it; }
+      else { const q = it.pts; for (let j = 0; j < q.length; j++) { if (distSeg(pt.x, pt.y, q[j], q[Math.min(j + 1, q.length - 1)]) <= it.r + tol) return it; } }
+    }
+    return null;
+  }
+  pagesEl.addEventListener('pointerdown', e => {
+    const pgEl = e.target.closest('.pg'); if (!pgEl || (e.pointerType === 'mouse' && e.button !== 0) || S.busy) return;
+    const p = S.pages[+pgEl.dataset.i]; if (!p.rendered) return;
+    if (S.view !== 'mark') setView('mark');
+    const pt = toBase(p, e);
+    if (S.tool === 'box') { D = { t: 'box', p, x0: pt.x, y0: pt.y }; p.draft = { k: 'rect', x: pt.x, y: pt.y, w: 0, h: 0, src: 'manual' }; }
+    else if (S.tool === 'brush') { D = { t: 'brush', p }; p.draft = { k: 'stroke', r: brushR(p), pts: [[pt.x, pt.y]], src: 'manual' }; }
+    else {
+      const sel = selItem();
+      if (sel && sel.p === p && sel.it.k === 'rect') {
+        const hs = 12 / S.k, cs = corners(sel.it), idx = cs.findIndex(q => Math.abs(q[0] - pt.x) <= hs && Math.abs(q[1] - pt.y) <= hs);
+        if (idx >= 0) { const opp = cs[3 - idx]; D = { t: 'resize', p, it: sel.it, ax: opp[0], ay: opp[1] }; }
+      }
+      if (!D) {
+        const h = hit(p, pt);
+        if (h) { S.sel = { pi: p.i, id: h.id }; D = { t: 'move', p, it: h, lx: pt.x, ly: pt.y, moved: false }; } else S.sel = null;
+        redrawAll(); refreshList();
+      }
+    }
+    if (D) { S.dragPage = p; try { pagesEl.setPointerCapture(e.pointerId); } catch (_) { } e.preventDefault(); draw(p); }
+  });
+  pagesEl.addEventListener('pointermove', e => {
+    const ring = $('#ring');
+    if (S.tool === 'brush' && e.pointerType === 'mouse' && e.target.closest && e.target.closest('.pg')) {
+      const p = S.pages[+e.target.closest('.pg').dataset.i], d = brushR(p) * 2 * S.k; ring.style.display = 'block'; ring.style.width = ring.style.height = d + 'px'; ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+    } else ring.style.display = 'none';
+    if (!D) return; const p = D.p, pt = toBase(p, e);
+    if (D.t === 'box') { const d = p.draft; d.x = Math.min(D.x0, pt.x); d.y = Math.min(D.y0, pt.y); d.w = Math.abs(pt.x - D.x0); d.h = Math.abs(pt.y - D.y0); }
+    else if (D.t === 'brush') { const q = p.draft.pts, l = q[q.length - 1]; if (Math.hypot(pt.x - l[0], pt.y - l[1]) * S.k > 1.5) q.push([pt.x, pt.y]); }
+    else if (D.t === 'move') {
+      const dx = pt.x - D.lx, dy = pt.y - D.ly; D.lx = pt.x; D.ly = pt.y; if (dx || dy) D.moved = true;
+      if (D.it.k === 'rect') { D.it.x += dx; D.it.y += dy; } else D.it.pts.forEach(q => { q[0] += dx; q[1] += dy; });
+    } else if (D.t === 'resize') { const it = D.it; it.x = Math.min(D.ax, pt.x); it.y = Math.min(D.ay, pt.y); it.w = Math.abs(pt.x - D.ax); it.h = Math.abs(pt.y - D.ay); D.moved = true; }
+    draw(p);
+  });
+  pagesEl.addEventListener('pointerleave', () => { $('#ring').style.display = 'none'; });
+  function endDrag(ok) {
+    if (!D) return; const d = D, p = d.p; D = null; S.dragPage = null; const dr = p.draft; p.draft = null;
+    if (ok) {
+      if (d.t === 'box' && dr && dr.w * S.k >= 4 && dr.h * S.k >= 4) { dr.id = S.nextId++; p.items.push(dr); S.sel = { pi: p.i, id: dr.id }; commit(); refreshList(); }
+      else if (d.t === 'brush' && dr) { dr.id = S.nextId++; p.items.push(dr); commit(); refreshList(); }
+      else if ((d.t === 'move' || d.t === 'resize') && d.moved) { commit(); refreshList(); }
+    } else if (d.t === 'move' || d.t === 'resize') restore(S.hi);
+    draw(p);
+  }
+  pagesEl.addEventListener('pointerup', () => endDrag(true));
+  pagesEl.addEventListener('pointercancel', () => endDrag(false));
+
+  /* ---------- OCR engine ---------- */
+  let worker = null, workerP = null, ocrMode = null, ocrReady = false, stageNote = null;
+  const STAGE = { 'loading tesseract core': [0, .35, 'Loading the OCR engine'], 'initializing tesseract': [.35, .4, 'Starting the OCR engine'], 'loading language traineddata': [.4, .92, 'Loading English text data'], 'initializing api': [.92, 1, 'Almost ready'] };
+  function onLog(m) {
+    if (ocrReady || !m) return; const s = STAGE[m.status]; if (!s) return;
+    const f = s[0] + (s[1] - s[0]) * (m.progress || 0);
+    if (!$('#busy').hidden) busy('Getting ready (first time only)', s[2] + '… everything stays on your device.', f, true);
+  }
+  function ensureOCR() {
+    if (worker) return Promise.resolve(worker);
+    if (workerP) return workerP;
+    chip('loading', 'Loading OCR engine…');
+    workerP = (async () => {
+      await loadScript('vendor/tess/tesseract.min.js');
+      const w = await Tesseract.createWorker('eng', 1, { workerPath: abs('vendor/tess/worker.min.js'), corePath: abs('vendor/tess'), langPath: abs('vendor/tess'), logger: onLog, errorHandler: e => console.warn(e) });
+      worker = w; ocrReady = true; ocrMode = null; chip('ready', 'OCR engine ready'); return w;
+    })().catch(e => { workerP = null; chip('error', 'OCR engine failed'); throw new Error('The OCR engine could not start. ' + (e && e.message ? e.message : '') + ' Check your connection and try again.'); });
+    return workerP;
+  }
+  async function setMode(w, mode) { if (ocrMode !== mode) { await w.setParameters({ tessedit_pageseg_mode: mode }); ocrMode = mode; } }
+
+  /* get text lines with boxes in page units: PDF text layer if there is one, else OCR */
+  async function pageLines(p, mode, n, total) {
+    if (p.pdfPage && !p.noText) {
+      if (!p.textLines) p.textLines = await pdfTextLines(p);
+      if (p.textLines) return p.textLines;
+      p.noText = true;
+    }
+    if (p.ocr[mode]) return p.ocr[mode];
+    busy('Reading page ' + (n + 1) + ' of ' + total, 'Looking for text on your device…', n / total, true);
+    const w = await ensureOCR(); await setMode(w, mode);
+    busy('Reading page ' + (n + 1) + ' of ' + total, 'Looking for text on your device…', n / total, true);
+    const s = p.pdfPage ? Math.min(3.5, 2400 / Math.max(p.w, p.h)) : (Math.max(p.w, p.h) < 2400 ? Math.min(2.5, 2400 / Math.max(p.w, p.h)) : Math.min(1, 3200 / Math.max(p.w, p.h)));
+    const c = document.createElement('canvas'); c.width = Math.round(p.w * s); c.height = Math.round(p.h * s); const x = c.getContext('2d');
+    if (p.bmp) { x.imageSmoothingQuality = 'high'; x.drawImage(p.bmp, 0, 0, c.width, c.height); }
+    else { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await p.pdfPage.render({ canvasContext: x, viewport: p.pdfPage.getViewport({ scale: s }) }).promise; }
+    const r = await w.recognize(c, {}, { blocks: true }); c.width = c.height = 0;
+    const lines = [];
+    ((r.data && r.data.blocks) || []).forEach(b => (b.paragraphs || []).forEach(pa => (pa.lines || []).forEach(l => {
+      const ws = (l.words || []).filter(q => q.text && q.text.trim()).map(q => ({ t: q.text.trim(), x0: q.bbox.x0 / s, y0: q.bbox.y0 / s, x1: q.bbox.x1 / s, y1: q.bbox.y1 / s }));
+      if (ws.length) lines.push(ws);
+    })));
+    return (p.ocr[mode] = lines);
+  }
+  async function pdfTextLines(p) {
+    const tc = await p.pdfPage.getTextContent(), vp = p.pdfPage.getViewport({ scale: 1 }), runs = [], mc = document.createElement('canvas').getContext('2d');
+    let chars = 0;
+    tc.items.forEach(it => {
+      if (!it.str || !it.str.trim()) return; chars += it.str.trim().length;
+      const t = pdfjs.Util.transform(vp.transform, it.transform), h = Math.hypot(t[2], t[3]) || it.height || 10;
+      runs.push({ s: it.str, x: t[4], y: t[5], h, w: it.width || h * .5 * it.str.length, fam: (tc.styles && tc.styles[it.fontName] && tc.styles[it.fontName].fontFamily) || 'sans-serif' });
+    });
+    if (chars < 15) return null;
+    runs.sort((a, b) => a.y - b.y || a.x - b.x); const lines = [];
+    runs.forEach(r => { const l = lines[lines.length - 1]; if (l && Math.abs(l.y - r.y) < .45 * Math.max(l.h, r.h)) l.r.push(r); else lines.push({ y: r.y, h: r.h, r: [r] }); });
+    return lines.map(l => {
+      l.r.sort((a, b) => a.x - b.x); const ws = [];
+      l.r.forEach(r => { mc.font = r.h + 'px ' + r.fam; const tot = mc.measureText(r.s).width || 1, at = n => r.x + r.w * mc.measureText(r.s.slice(0, n)).width / tot, re = /\S+/g; let m; while ((m = re.exec(r.s))) ws.push({ t: m[0], x0: at(m.index), x1: at(m.index + m[0].length), y0: r.y - .85 * r.h, y1: r.y + .24 * r.h }); });
+      return ws;
+    }).filter(l => l.length);
+  }
+
+  /* ---------- pattern matching ---------- */
+  const VD = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+  const VP = [[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+  const verhoeff = s => { let c = 0; const a = s.split('').reverse().map(Number); for (let i = 0; i < a.length; i++) c = VD[c][VP[i % 8][a[i]]]; return c === 0; };
+  const luhn = s => { let t = 0, d = false; for (let i = s.length - 1; i >= 0; i--) { let n = +s[i]; if (d) { n *= 2; if (n > 9) n -= 9; } t += n; d = !d; } return t % 10 === 0; };
+  const RX = {
+    email: /[A-Za-z0-9._%+-]+\s?@\s?[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g,
+    card: /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g,
+    aadhaar: /(?<!\d)[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?!\d)/g,
+    ssn: /(?<!\d)\d{3}[- ]\d{2}[- ]\d{4}(?!\d)/g,
+    pan: /(?<![A-Za-z0-9])[A-Za-z]{3}[PCHFATBLJGpchfatblj][A-Za-z]\d{4}[A-Za-z](?![A-Za-z0-9])/g,
+    ifsc: /(?<![A-Za-z0-9])[A-Za-z]{4}0[A-Za-z0-9]{6}(?![A-Za-z0-9])/g,
+    phone: [/(?<![\d+])(?:\+|00)\d{1,3}[ -]?\(?\d{1,4}\)?(?:[ -]?\d{2,5}){2,4}(?!\d)/g, /(?<!\d)(?:(?:\+?91|0)[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d)/g, /(?<!\d)\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)/g, /(?<!\d)0\d{2,4}[ -]\d{6,8}(?!\d)/g],
+    bank: /(?<!\d)\d{9,18}(?!\d)/g,
+    date: /(?<!\d)\d{1,2}[\/.-]\d{1,2}[\/.-](?:\d{4}|\d{2})(?!\d)/g
+  };
+  function findMatches(text, on, kws) {
+    const used = new Uint8Array(text.length), out = [];
+    const take = (m, cat) => { const s = m.index, e = s + m[0].length; for (let i = s; i < e; i++) if (used[i]) return; for (let i = s; i < e; i++) used[i] = 1; out.push({ s, e, cat, text: m[0] }); };
+    const run = (re, cat, ok) => { re.lastIndex = 0; let m; while ((m = re.exec(text))) { if (!m[0]) { re.lastIndex++; continue; } if (!ok || ok(m[0])) take(m, cat); } };
+    if (on.email) run(RX.email, 'email');
+    if (on.card) run(RX.card, 'card', t => { const d = t.replace(/\D/g, ''); return d.length >= 13 && d.length <= 19 && (luhn(d) || /^\d{4}([ -]\d{4}){3}$/.test(t) || /^\d{4}[ -]\d{6}[ -]\d{5}$/.test(t)); });
+    if (on.aadhaar) run(RX.aadhaar, 'aadhaar', t => /^\d{4}[ -]\d{4}[ -]\d{4}$/.test(t) || verhoeff(t.replace(/\D/g, '')));
+    if (on.ssn) run(RX.ssn, 'ssn');
+    if (on.pan) run(RX.pan, 'pan');
+    if (on.bank) run(RX.ifsc, 'bank');
+    if (on.phone) RX.phone.forEach(re => run(re, 'phone', t => { const n = t.replace(/\D/g, '').length; return n >= 8 && n <= 15; }));
+    if (on.bank) run(RX.bank, 'bank');
+    if (on.date) run(RX.date, 'date');
+    kws.forEach(k => { const re = new RegExp('(?<![\\p{L}\\p{N}])' + k.split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+') + '(?![\\p{L}\\p{N}])', 'giu'); run(re, 'keyword'); });
+    return out;
+  }
+  function matchLines(lines, on, kws) {
+    const items = [];
+    lines.forEach(ws => {
+      let text = '', spans = []; ws.forEach((w, i) => { if (i) text += ' '; spans.push([text.length, text.length + w.t.length]); text += w.t; });
+      findMatches(text, on, kws).forEach(m => {
+        const hit = ws.filter((w, i) => spans[i][0] < m.e && spans[i][1] > m.s); if (!hit.length) return;
+        let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; hit.forEach(w => { x0 = Math.min(x0, w.x0); y0 = Math.min(y0, w.y0); x1 = Math.max(x1, w.x1); y1 = Math.max(y1, w.y1); });
+        const h = y1 - y0, px_ = Math.max(1.5, h * .2), py = Math.max(1.5, h * .22);
+        items.push({ k: 'rect', x: x0 - px_, y: y0 - py, w: x1 - x0 + 2 * px_, h: h + 2 * py, src: 'auto', cat: m.cat, text: m.text });
+      });
+    });
+    return items;
+  }
+  const parseKw = () => [...new Set($('#kw').value.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean))];
+
+  $('#find').onclick = async () => {
+    if (S.busy) return;
+    const on = {}; CATS.forEach(c => { on[c.id] = $('#cat-' + c.id).checked; }); const kws = parseKw();
+    if (!Object.values(on).some(Boolean) && !kws.length) { stat('Tick at least one type, or type a word to black out.', true); return; }
+    S.busy = true; S.cancel = false; stat(''); const mode = $('#layout').value, total = S.pages.length, found = [];
+    busy('Reading your document', 'Starting…', 0, true);
+    try {
+      for (let i = 0; i < total; i++) {
+        if (S.cancel) break; const p = S.pages[i];
+        const lines = await pageLines(p, mode, i, total);
+        found.push(matchLines(lines, on, kws));
+      }
+      if (S.cancel) { stat('Stopped. Nothing was changed.'); }
+      else {
+        let n = 0; const cnt = {};
+        S.pages.forEach((p, i) => { p.items = p.items.filter(it => it.src !== 'auto'); found[i].forEach(it => { it.id = S.nextId++; p.items.push(it); n++; cnt[it.cat] = (cnt[it.cat] || 0) + 1; }); });
+        S.sel = null; commit(); setView('mark'); refreshList();
+        const by = Object.entries(cnt).map(([k, v]) => v + ' ' + CATNAME[k] + (v > 1 ? 's' : '')).join(', ');
+        stat(n ? 'Marked ' + n + (n > 1 ? ' items' : ' item') + ' (' + by + '). Review them, then download.' : 'Nothing matched. Try the "Scattered text" layout, add a word, or draw boxes by hand.');
+        if (n) { const f = S.pages.findIndex(p => p.items.length); if (f > 0) S.pages[f].el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+    } catch (e) { console.error(e); stat(e.message || 'Something went wrong while reading the document.', true); }
+    finally { S.busy = false; unbusy(); }
+  };
+
+  /* ---------- export (flatten) ---------- */
+  function burn(c, items, s, W, H) {
+    c.fillStyle = c.strokeStyle = '#000';
+    items.forEach(it => {
+      if (it.k === 'rect') { const x0 = Math.max(0, Math.floor(it.x * s) - 1), y0 = Math.max(0, Math.floor(it.y * s) - 1), x1 = Math.min(W, Math.ceil((it.x + it.w) * s) + 1), y1 = Math.min(H, Math.ceil((it.y + it.h) * s) + 1); c.fillRect(x0, y0, x1 - x0, y1 - y0); }
+      else {
+        c.lineCap = c.lineJoin = 'round'; c.lineWidth = it.r * 2 * s + 2; c.beginPath();
+        it.pts.forEach((q, i) => { if (i) c.lineTo(q[0] * s, q[1] * s); else c.moveTo(q[0] * s, q[1] * s); });
+        if (it.pts.length === 1) c.lineTo(it.pts[0][0] * s + .01, it.pts[0][1] * s); c.stroke();
+      }
+    });
+  }
+  const blobOf = (c, type, q) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('The browser could not create the file. Try a smaller image.')), type, q));
+  function save(blob, name) { const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); }
+
+  $('#dl').onclick = async () => {
+    if (S.busy) return;
+    const n = S.pages.reduce((a, p) => a + p.items.length, 0);
+    if (!n && !confirm('Nothing is marked, so the file will be saved unchanged. Download anyway?')) return;
+    S.busy = true; S.cancel = false; const fmt = $('#fmt').value;
+    try {
+      if (S.kind === 'image') {
+        busy('Making your file', 'Burning the black boxes into the pixels…', .3);
+        const p = S.pages[0]; let s = 1; const long = Math.max(p.w, p.h); if (long > 12000) s = 12000 / long;
+        const c = document.createElement('canvas'); c.width = Math.round(p.w * s); c.height = Math.round(p.h * s); const x = c.getContext('2d');
+        if (fmt === 'jpg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+        x.imageSmoothingQuality = 'high'; x.drawImage(p.bmp, 0, 0, c.width, c.height); burn(x, p.items, s, c.width, c.height);
+        const b = await blobOf(c, fmt === 'jpg' ? 'image/jpeg' : 'image/png', .95); c.width = c.height = 0;
+        save(b, S.name + '-redacted.' + (fmt === 'jpg' ? 'jpg' : 'png'));
+      } else {
+        await loadScript('vendor/jspdf.umd.min.js');
+        const dpi = fmt === 'pdf220' ? 220 : 150, es = dpi / 72, q = fmt === 'pdf220' ? .95 : .9; let doc = null;
+        for (let i = 0; i < S.pages.length; i++) {
+          if (S.cancel) throw Object.assign(new Error('cancelled'), { cancelled: true });
+          busy('Making your PDF', 'Page ' + (i + 1) + ' of ' + S.pages.length + ': flattening…', i / S.pages.length, true);
+          const p = S.pages[i], c = document.createElement('canvas'); c.width = Math.round(p.w * es); c.height = Math.round(p.h * es); const x = c.getContext('2d');
+          x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+          await p.pdfPage.render({ canvasContext: x, viewport: p.pdfPage.getViewport({ scale: es }) }).promise;
+          burn(x, p.items, es, c.width, c.height);
+          const url = c.toDataURL('image/jpeg', q); c.width = c.height = 0;
+          const o = p.w > p.h ? 'l' : 'p';
+          if (!doc) doc = new jspdf.jsPDF({ unit: 'pt', format: [p.w, p.h], orientation: o, compress: true, putOnlyUsedFonts: true }); else doc.addPage([p.w, p.h], o);
+          doc.addImage(url, 'JPEG', 0, 0, p.w, p.h, undefined, 'FAST');
+          await new Promise(r => setTimeout(r));
+        }
+        doc.setProperties({ title: S.name + ' (redacted)', creator: 'Redactly, tinywebapps.in' });
+        busy('Making your PDF', 'Saving…', 1);
+        save(doc.output('blob'), S.name + '-redacted.pdf');
+      }
+      S.dirty = false; stat('Downloaded. Open the file and check it before you share it.');
+    } catch (e) { if (!e.cancelled) { console.error(e); stat(e.message || 'The file could not be made.', true); } else stat('Stopped.'); }
+    finally { S.busy = false; unbusy(); }
+  };
+
+  /* ---------- share ---------- */
+  (function () {
+    const SITE = 'https://tinywebapps.in/redactly/', web = /^https?:$/.test(location.protocol), url = web ? location.origin + location.pathname : SITE;
+    const text = 'Redactly: black out phone numbers, Aadhaar, PAN and more in PDFs and photos, on your device. Free, no sign-up.';
+    $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+    $('#shX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    const note = $('#shNote'); let t; const flash = m => { note.textContent = m; clearTimeout(t); t = setTimeout(() => { note.textContent = ''; }, 4500); };
+    $('#shIg').addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: 'Redactly', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      try { await navigator.clipboard.writeText(url); flash('Link copied. Paste it on Instagram.'); } catch (e) { flash('Copy this link: ' + url); }
+    });
+  })();
+  window.__redactly = { S, findMatches, matchLines, verhoeff, luhn, openFile };
+})();
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body>
+</html>

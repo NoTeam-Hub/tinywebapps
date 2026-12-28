@@ -15,6 +15,7 @@ Tiny Web Apps is one small website that hosts six tools, plus a hub page that li
 | **The Tailorly** | [/tailorly/](https://tinywebapps.in/tailorly/) | Tailors a resume to a job post. Shows a match score, the missing keywords and stronger bullet points beside your text. |
 | **Polish** | [/enhance/](https://tinywebapps.in/enhance/) | Drop a photo and it is enhanced automatically: light, colour, noise and detail are fixed with no prompts. Then pick one of 12 filters, compare before and after, and download as JPG or PNG. |
 | **Unmark** | [/unmark/](https://tinywebapps.in/unmark/) | Brush or box over a watermark, logo, date stamp or object and it is filled in by the LaMa inpainting model (ONNX Runtime Web, 512 px windows around the marked area, half-precision weights in six parts). Runs on your device; PNG or JPG out. |
+| **Redactly** | [/redactly/](https://tinywebapps.in/redactly/) | Finds phone numbers, emails, card and bank numbers, Aadhaar, PAN, SSN and custom words (text layer of a PDF, or Tesseract OCR on scans and photos), or lets you draw boxes and brush strokes. Export burns the black boxes into the pixels and rebuilds the PDF from flat images, so no text layer survives. pdf.js, Tesseract.js and jsPDF are bundled locally. |
 
 ## How each tool works
 
@@ -53,6 +54,7 @@ stillreel/      Stillreel
 tailorly/       The Tailorly
 enhance/        Polish
 unmark/         Unmark
+redactly/       Redactly
 docsmith/       Docsmith
 upright/        Upright
 CNAME           the custom domain (tinywebapps.in)
