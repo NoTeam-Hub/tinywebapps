@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tinywebapps.in/og/rupeekit.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"RupeeKit","url":"https://tinywebapps.in/rupeekit/","description":"Free UPI QR standee builder and GST invoice maker that runs entirely in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","availability":"https://schema.org/InStock"},"browserRequirements":"Requires a current browser with JavaScript","isAccessibleForFree":true,"inLanguage":"en-IN","featureList":["Printable UPI QR standees in three templates","Standard UPI deep-link QR codes","GST invoices with automatic CGST and SGST or IGST","Indian number formatting and amount in words","Pay QR for the exact total on the invoice","PDF, PNG and print export"],"image":"https://tinywebapps.in/og/rupeekit.png","isPartOf":{"@type":"WebSite","name":"Tiny Web Apps","url":"https://tinywebapps.in/"},"publisher":{"@type":"Organization","name":"Tiny Web Apps","url":"https://tinywebapps.in/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"RupeeKit","url":"https://tinywebapps.in/rupeekit/","description":"Free UPI QR standee builder and GST invoice maker that runs entirely in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","availability":"https://schema.org/InStock"},"browserRequirements":"Requires a current browser with JavaScript","isAccessibleForFree":true,"inLanguage":"en-IN","featureList":["Printable UPI QR standees in three templates","Try-example mode with an empty default form","Composition dealer Bill of Supply and reverse charge line","Item discounts, units and HSN/SAC columns","Standard UPI deep-link QR codes","GST invoices with automatic CGST and SGST or IGST","Indian number formatting and amount in words","Pay QR for the exact total on the invoice","PDF, PNG and print export"],"image":"https://tinywebapps.in/og/rupeekit.png","isPartOf":{"@type":"WebSite","name":"Tiny Web Apps","url":"https://tinywebapps.in/"},"publisher":{"@type":"Organization","name":"Tiny Web Apps","url":"https://tinywebapps.in/"}}</script>
 <style>
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
 @font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-i.woff2) format("woff2")}
@@ -212,10 +212,14 @@ input.bad{border-color:var(--err)}
 .pvbar .btn{width:auto;flex:1 1 150px}
 .nopay{padding:60px 20px;text-align:center;color:#666;font:15px var(--sans);line-height:1.4}
 .items-f{display:grid;gap:10px;margin-top:10px}
-.it{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.it .d{grid-column:1/5}
-.it .rt{grid-column:1/5;font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between}
-.it .rm{grid-row:1;grid-column:5;align-self:start;width:34px;height:34px;border-radius:9px;color:var(--dim);display:grid;place-items:center}
+.it{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.it .d{grid-column:1/4;margin-right:38px}
+.it .rt{grid-column:1/4;font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between}
+.it .rm{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:9px;color:var(--dim);display:grid;place-items:center}
+.it .o-h,.it .o-u,.it .o-x{display:none}
+#rows.sh-h .o-h,#rows.sh-u .o-u,#rows.sh-x .o-x{display:grid}
+#rows.ng .o-g{display:none}
+.dd{display:grid;grid-template-columns:1fr 56px;gap:4px}
 .it .rm:hover{background:var(--soft);color:var(--ink)}
 .it label{display:grid;gap:3px;font-size:11.5px;color:var(--dim)}
 .it input,.it select{padding:7px 8px;font-size:13.5px}
@@ -249,19 +253,52 @@ input.bad{border-color:var(--err)}
 .paper .qr svg{width:128px;height:128px;display:block;margin-bottom:5px}
 .paper .terms{margin-top:20px;font-size:12px;color:#44484f;break-inside:avoid}
 @media(max-width:1020px){.split{grid-template-columns:1fr}.pv{position:static}}
-@media(max-width:560px){.it{grid-template-columns:repeat(2,1fr) auto}.it .d{grid-column:1/3}.it .rt{grid-column:1/3}.it .rm{grid-column:3}.f3{grid-template-columns:1fr 1fr}.tabs button{padding:10px 14px}}
+@media(max-width:560px){.it{grid-template-columns:repeat(2,1fr)}.it .d{grid-column:1/3}.it .rt{grid-column:1/3}.f3{grid-template-columns:1fr 1fr}.tabs button{padding:10px 14px}.exbar{flex-direction:column;align-items:stretch}}
 .faq{max-width:900px;margin:44px auto 0}
 .faq h2{font:400 28px/1.15 var(--serif);margin-bottom:14px}
 .faq h3{font:600 15px var(--sans);margin:16px 0 4px}
 .faq p{color:var(--mut);font-size:14.5px}
 @media print{
   @page{size:A4;margin:0}
-  body{background:#fff!important;display:block}
-  body::before{display:none}
-  body *{visibility:hidden}
-  #paper,#paper *{visibility:visible}
-  #paper{position:absolute;left:0;top:0;transform:none!important;box-shadow:none;width:210mm;min-height:297mm;padding:14mm 15mm}
+  html,body{background:#fff!important}
+  body{display:block!important}
+  body::before{display:none!important}
+  body>*:not(main),main>*:not(#p-invoice),#p-invoice .form,.pvbar,.need,#p-invoice .pv>.help{display:none!important}
+  main,#p-invoice,.split,.pv,.invfit,.invscale{display:block!important;position:static!important;padding:0!important;margin:0!important;border:0!important;background:none!important;width:auto!important;height:auto!important;overflow:visible!important;max-width:none!important}
+  .paper{transform:none!important;box-shadow:none!important;width:210mm!important;min-height:297mm;padding:14mm 15mm!important;margin:0!important}
+  .paper tr{break-inside:avoid}.paper thead{display:table-header-group}.paper .pvtag{display:none}
 }
+.exbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px auto 18px;max-width:1180px}
+.exbar .help{margin:0;flex:1 1 280px}
+.exbtns{display:flex;gap:8px;align-items:center}
+.exbtns .btn{width:auto;padding:8px 14px}
+.req,.optl{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.req{background:rgba(var(--acc-rgb),.16);color:var(--acc)}
+.optl{background:var(--soft);color:var(--dim);border:1px solid var(--line)}
+details.box{padding:0}
+details.opt>summary,details.in-opt>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
+details.opt>summary{padding:15px 18px}
+details.opt>summary::-webkit-details-marker,details.in-opt>summary::-webkit-details-marker{display:none}
+details.opt>summary:before,details.in-opt>summary:before{content:"+";flex:none;width:16px;color:var(--acc);font:600 18px/1 var(--mono)}
+details.opt[open]>summary:before,details.in-opt[open]>summary:before{content:"\2212"}
+details.opt>.in{padding:0 18px 18px}
+details.in-opt{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+details.in-opt>summary{font-size:13.5px;color:var(--mut)}
+.lab2{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 0}
+.lab2:first-child{margin-top:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.help.need{color:var(--err);font-weight:600}
+.lnk{color:var(--acc);text-decoration:underline;font:inherit;padding:0}
+.paper{position:relative}
+.paper .pvtag{position:absolute;left:50px;top:14px;font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#a0a4ab}
+.paper .copy{text-align:right;font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8a8f98;margin:-22px 0 12px}
+.paper .ph,.paper tr.ph td{color:#b4b8bf}
+.paper table{font-size:12.5px}.paper th{padding:8px 6px;font-size:10.5px}.paper td{padding:9px 6px}
+.paper .decl{margin-top:12px;padding:10px 12px;border:1px solid #d9dce0;border-radius:8px;font-weight:600;font-size:12px}
+.paper .sigblk{margin:22px 0 0 auto;width:240px;text-align:center;font-size:12px;break-inside:avoid}
+.paper .sigblk img{display:block;margin:6px auto;max-height:58px;max-width:200px;object-fit:contain}
+.paper .csgen{margin-top:22px;text-align:right;font-size:11.5px;color:#5c6068;font-style:italic;break-inside:avoid}
+
 </style>
 </head>
 <body>
@@ -287,40 +324,56 @@ input.bad{border-color:var(--err)}
     <button type="button" role="tab" id="tab-invoice" aria-selected="false" aria-controls="p-invoice">GST invoice</button>
   </div>
 
+  <div class="exbar">
+    <p class="help" id="exnote">The form starts empty. Nothing is saved on this device unless you press Save business profile.</p>
+    <div class="exbtns"><span class="chip" id="exchip" hidden>Example data</span><button type="button" class="btn sm" id="exTry">Try example</button><button type="button" class="btn sm" id="exClr" hidden>Clear</button></div>
+  </div>
+
   <!-- STANDEE -->
   <section id="p-standee" role="tabpanel" aria-labelledby="tab-standee">
     <div class="split">
       <div class="form">
         <div class="box">
-          <h3>Payee</h3>
-          <label class="fl">Business, shop or payee name<input type="text" id="s-name" maxlength="40" autocomplete="off"></label>
+          <h3><span>Payee</span><span class="req">Required</span></h3>
+          <label class="fl">Business, shop or payee name<input type="text" id="s-name" maxlength="40" autocomplete="off" placeholder="e.g. Sharma Traders"></label>
           <label class="fl">UPI ID<input type="text" id="s-upi" autocomplete="off" spellcheck="false" placeholder="yourname@bank"><span class="help" id="s-upi-h">Looks like name@bank, for example shop@examplebank.</span></label>
-          <div class="f2">
-            <label class="fl">Fixed amount (optional)<input type="number" id="s-am" min="0" step="0.01" inputmode="decimal" placeholder="Leave empty for any amount"></label>
-            <label class="fl">Payment note (optional)<input type="text" id="s-tn" maxlength="40" placeholder="Table 4, Consultation"></label>
-          </div>
-          <label class="fl">Line under the QR<input type="text" id="s-sub" maxlength="60"></label>
         </div>
+        <details class="box opt">
+          <summary>Amount, note and line under the QR <span class="optl">Optional</span></summary>
+          <div class="in">
+            <div class="f2" style="margin-top:0">
+              <label class="fl">Fixed amount<input type="number" id="s-am" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="Leave empty for any amount"><span class="help" id="s-am-h"></span></label>
+              <label class="fl">Payment note<input type="text" id="s-tn" maxlength="40" placeholder="e.g. Table 4"></label>
+            </div>
+            <label class="fl">Line under the QR<input type="text" id="s-sub" maxlength="60" placeholder="Scan with any UPI app to pay"></label>
+          </div>
+        </details>
         <div class="box">
-          <h3>Look</h3>
+          <h3><span>Look</span></h3>
           <div class="tmpls" id="tmpls" role="group" aria-label="Template">
             <button type="button" data-t="desk" aria-pressed="true"><b>Desk card</b><br>minimal</button>
             <button type="button" data-t="counter" aria-pressed="false"><b>Counter standee</b><br>with app pills</button>
             <button type="button" data-t="sticker" aria-pressed="false"><b>Sticker sheet</b><br>4 per A4</button>
           </div>
           <div class="sw" id="sw" role="group" aria-label="Accent colour"></div>
-          <div class="f2">
-            <label class="fl">Paper (cards)<select id="s-paper"><option value="a5">A5 (148 x 210 mm)</option><option value="a4">A4 (210 x 297 mm)</option></select></label>
-            <label class="fl">Logo position<select id="s-lpos"><option value="header">In the header</option><option value="center">Centre of the QR</option></select></label>
-          </div>
-          <div class="row2"><img class="logo-prev" id="logoPrev" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload shop logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span><button type="button" class="btn sm" id="logoClr" style="width:auto" hidden>Remove logo</button></div>
-          <p class="help" style="margin-top:8px">The logo is used on both tabs and stays on your device.</p>
         </div>
+        <details class="box opt">
+          <summary>Logo and paper size <span class="optl">Optional</span></summary>
+          <div class="in">
+            <div class="f2" style="margin-top:0">
+              <label class="fl">Paper (cards)<select id="s-paper"><option value="a5">A5 (148 x 210 mm)</option><option value="a4">A4 (210 x 297 mm)</option></select></label>
+              <label class="fl">Logo position<select id="s-lpos"><option value="header">In the header</option><option value="center">Centre of the QR</option></select></label>
+            </div>
+            <div class="row2"><img class="logo-prev" id="logoPrev" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload shop logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span><button type="button" class="btn sm" id="logoClr" style="width:auto" hidden>Remove logo</button></div>
+            <p class="help" style="margin-top:8px">The logo is used on both tabs and stays on your device. A logo in the centre of the QR uses the highest error correction, so scan a test print.</p>
+          </div>
+        </details>
       </div>
       <div class="pv">
         <div class="canvasw"><canvas id="cv" width="900" height="1273" aria-label="Preview of your UPI standee"></canvas></div>
         <div class="pvbar"><button type="button" class="btn pri" id="dlPng">Download PNG (300 dpi)</button><button type="button" class="btn" id="dlPdf">Download PDF</button></div>
-        <p class="help" id="s-help"><b>Test the QR with your own UPI app before you print a batch.</b> Some apps limit payments from a QR picked from the gallery, or above a set amount, so scan it live with the camera. App names are shown only to say which apps can scan it; RupeeKit is not affiliated with any of them.</p>
+        <p class="help need" id="s-need" hidden></p>
+        <p class="help" id="s-help"><b>Test the QR with your own UPI app before you print a batch.</b> Some apps limit payments from a QR picked from the gallery, or above a set amount, so scan it live with the camera. Print at 100% (actual size). Most home printers cannot print to the paper edge, so the coloured bands may be trimmed; choose a print shop for full bleed. App names are shown only to say which apps can scan it; RupeeKit is not affiliated with any of them.</p>
       </div>
     </div>
   </section>
@@ -330,48 +383,84 @@ input.bad{border-color:var(--err)}
     <div class="split">
       <div class="form">
         <div class="box">
-          <h3>Your business (seller)</h3>
-          <label class="fl">Business name<input type="text" id="i-sname" autocomplete="off"></label>
-          <label class="fl">Address<textarea id="i-saddr" rows="2"></textarea></label>
-          <div class="f2"><label class="fl">Phone<input type="tel" id="i-sph"></label><label class="fl">Email<input type="email" id="i-sem"></label></div>
-          <div class="f2"><label class="fl">GSTIN (optional)<input type="text" id="i-sgst" maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="15 characters"><span class="help" id="i-sgst-h"></span></label>
+          <h3><span>Your business (seller)</span><span class="req">Required</span></h3>
+          <div class="f2" style="margin-top:0"><label class="fl">Business name<input type="text" id="i-sname" autocomplete="off" placeholder="e.g. Kaveri Print &amp; Stationery"></label>
           <label class="fl">State<select id="i-sst"></select></label></div>
-          <div class="row2"><img class="logo-prev" id="logoPrev2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span></div>
+          <details class="in-opt">
+            <summary>More seller details <span class="optl">Optional</span></summary>
+            <label class="fl">GSTIN<input type="text" id="i-sgst" maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="15 characters, if you are GST-registered"><span class="help" id="i-sgst-h"></span></label>
+            <label class="fl">Address<textarea id="i-saddr" rows="2" placeholder="Shop or office address"></textarea></label>
+            <div class="f2"><label class="fl">Phone<input type="tel" id="i-sph" placeholder="+91 ..."></label><label class="fl">Email<input type="email" id="i-sem" placeholder="accounts@yourshop.in"></label></div>
+            <div class="row2"><img class="logo-prev" id="logoPrev2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden><span class="btn sm filebtn" style="width:auto">Upload logo<input type="file" accept="image/png,image/jpeg,image/webp" data-logo></span></div>
+          </details>
         </div>
         <div class="box">
-          <h3>Client (buyer)</h3>
-          <label class="fl">Client name<input type="text" id="i-bname" autocomplete="off"></label>
-          <label class="fl">Billing address<textarea id="i-baddr" rows="2"></textarea></label>
-          <div class="f2"><label class="fl">Client GSTIN (optional)<input type="text" id="i-bgst" maxlength="15" autocapitalize="characters" spellcheck="false"><span class="help" id="i-bgst-h"></span></label>
-          <label class="fl">State (place of supply)<select id="i-bst"></select></label></div>
-          <div class="toggles"><label class="chk"><input type="checkbox" id="nogst"> Non-GST / simple invoice (no tax columns)</label></div>
-          <p class="help" id="taxmode" style="margin-top:8px"></p>
+          <h3><span>Client (buyer)</span><span class="req">Required</span></h3>
+          <div class="f2" style="margin-top:0"><label class="fl">Client name<input type="text" id="i-bname" autocomplete="off" placeholder="e.g. Aarav Design Studio"></label>
+          <label class="fl">Place of supply (state)<select id="i-bst"></select></label></div>
+          <details class="in-opt">
+            <summary>More client details <span class="optl">Optional</span></summary>
+            <label class="fl">Client GSTIN<input type="text" id="i-bgst" maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="15 characters, for B2B invoices"><span class="help" id="i-bgst-h"></span></label>
+            <label class="fl">Billing address<textarea id="i-baddr" rows="2" placeholder="Client address"></textarea></label>
+          </details>
+          <p class="help" id="taxmode" style="margin-top:10px"></p>
         </div>
         <div class="box">
-          <h3>Invoice</h3>
-          <div class="f3"><label class="fl">Number<input type="text" id="i-no"></label><label class="fl">Date<input type="date" id="i-date"></label><label class="fl">Due date<input type="date" id="i-due"></label></div>
+          <h3><span>Invoice and items</span><span class="req">Required</span></h3>
+          <div class="f2" style="margin-top:0"><label class="fl">Invoice number<input type="text" id="i-no" placeholder="e.g. INV-2026-001"></label><label class="fl">Invoice date<input type="date" id="i-date"></label></div>
           <div class="items-f" id="rows"></div>
           <button type="button" class="btn sm" id="addRow" style="margin-top:10px">+ Add item</button>
+          <details class="in-opt">
+            <summary>Due date, PO and e-way bill <span class="optl">Optional</span></summary>
+            <div class="f3"><label class="fl">Due date<input type="date" id="i-due"></label><label class="fl">PO / reference no.<input type="text" id="i-po" placeholder="e.g. PO-4471"></label><label class="fl">E-way bill no.<input type="text" id="i-ew" inputmode="numeric" maxlength="12" placeholder="12 digits"></label></div>
+          </details>
         </div>
-        <div class="box">
-          <h3>Payment and notes</h3>
-          <div class="toggles" style="margin-top:0">
-            <label class="chk"><input type="checkbox" id="roundoff" checked> Round off the total to the nearest rupee</label>
-            <label class="chk"><input type="checkbox" id="i-useqr" checked> Include UPI pay QR for the exact total</label>
+        <details class="box opt">
+          <summary>Payment details and notes <span class="optl">Optional</span></summary>
+          <div class="in">
+            <div class="toggles" style="margin-top:0"><label class="chk"><input type="checkbox" id="i-useqr" checked> Include UPI pay QR for the exact total</label></div>
+            <label class="fl">UPI ID for the QR<input type="text" id="i-upi" autocomplete="off" spellcheck="false" placeholder="yourname@bank"></label>
+            <div class="f2"><label class="fl">Account name<input type="text" id="i-bk-n" placeholder="As on the bank account"></label><label class="fl">Bank name<input type="text" id="i-bk-b"></label></div>
+            <div class="f2"><label class="fl">Account number<input type="text" id="i-bk-a" inputmode="numeric"></label><label class="fl">IFSC<input type="text" id="i-bk-i" maxlength="11" autocapitalize="characters"></label></div>
+            <label class="fl">Terms and notes<textarea id="i-terms" rows="3" placeholder="e.g. Payment due within 15 days."></textarea></label>
           </div>
-          <label class="fl">UPI ID for the QR<input type="text" id="i-upi" autocomplete="off" spellcheck="false"></label>
-          <div class="f2"><label class="fl">Account name<input type="text" id="i-bk-n"></label><label class="fl">Bank name<input type="text" id="i-bk-b"></label></div>
-          <div class="f2"><label class="fl">Account number<input type="text" id="i-bk-a" inputmode="numeric"></label><label class="fl">IFSC<input type="text" id="i-bk-i" maxlength="11" autocapitalize="characters"></label></div>
-          <label class="fl">Terms and notes<textarea id="i-terms" rows="3"></textarea></label>
-        </div>
+        </details>
+        <details class="box opt" id="d-adv">
+          <summary>Additional Indian invoice options <span class="optl">Optional</span></summary>
+          <div class="in">
+            <div class="lab2">Tax type</div>
+            <div class="toggles" style="margin-top:6px">
+              <label class="chk"><input type="checkbox" id="nogst"> Non-GST / simple invoice (no tax columns)</label>
+              <label class="chk"><input type="checkbox" id="comp"> Composition scheme dealer (Bill of Supply, no tax charged)</label>
+              <label class="chk"><input type="checkbox" id="rcm"> Tax is payable on reverse charge</label>
+            </div>
+            <div class="lab2">Item columns</div>
+            <div class="toggles" style="margin-top:6px">
+              <label class="chk"><input type="checkbox" id="showH"> HSN / SAC code</label>
+              <label class="chk"><input type="checkbox" id="showU"> Unit (Nos, Pcs, Hrs, Kg...)</label>
+              <label class="chk"><input type="checkbox" id="showD"> Discount per item (% or &#8377;) before GST</label>
+            </div>
+            <div class="lab2">Layout</div>
+            <div class="toggles" style="margin-top:6px">
+              <label class="chk"><input type="checkbox" id="i-words" checked> Show the total in words (lakhs and crores)</label>
+              <label class="chk"><input type="checkbox" id="roundoff" checked> Round off the total to the nearest rupee</label>
+            </div>
+            <label class="fl">Copy label at the top<select id="i-copy"><option value="">None</option><option>Original for Recipient</option><option>Duplicate for Transporter</option><option>Triplicate for Supplier</option></select></label>
+            <div class="lab2">Authorised signatory</div>
+            <div class="row2"><img class="logo-prev" id="signPrev" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden style="border-radius:8px;width:64px;height:38px;object-fit:contain"><span class="btn sm filebtn" style="width:auto">Upload signature or stamp<input type="file" accept="image/png,image/jpeg,image/webp" id="signFile"></span><button type="button" class="btn sm" id="signClr" style="width:auto" hidden>Remove</button></div>
+            <div class="toggles"><label class="chk"><input type="checkbox" id="csgen"> Computer-generated invoice, no signature required</label></div>
+            <p class="help" style="margin-top:8px">A transparent PNG works best. The signature is kept on this device only if you save your business profile.</p>
+          </div>
+        </details>
         <div class="box">
-          <h3>This device</h3>
+          <h3><span>This device</span></h3>
           <div class="pair"><button type="button" class="btn sm" id="saveProf">Save business profile to browser</button><button type="button" class="btn sm" id="clrProf">Clear saved data</button></div>
-          <p class="help" style="margin-top:8px" id="profHelp">Saves your business details, UPI ID, bank details and logo in this browser only. Do not save on a shared computer; use Clear saved data if you did.</p>
+          <p class="help" style="margin-top:8px" id="profHelp">Saves your business details, UPI ID, bank details, logo and signature in this browser only. Client details and items are never saved. Do not save on a shared computer; use Clear saved data if you did.</p>
         </div>
       </div>
       <div class="pv">
         <div class="pvbar"><button type="button" class="btn pri" id="dlInv">Download invoice PDF</button><button type="button" class="btn" id="prInv">Print invoice</button></div>
+        <p class="help need" id="inv-need" hidden></p>
         <div class="invfit" id="invfit"><div class="invscale" id="invscale"><div class="paper" id="paper"></div></div></div>
         <p class="help">Check the GST rates, HSN/SAC codes and legal requirements for your business before you issue an invoice.</p>
       </div>
@@ -383,12 +472,13 @@ input.bad{border-color:var(--err)}
     <h3>How does the UPI QR work?</h3>
     <p>The QR holds a standard UPI link: <code>upi://pay?pa=your-upi-id&amp;pn=Your%20Name&amp;cu=INR</code>, with <code>am</code> for a fixed amount and <code>tn</code> for a note when you fill them in. Any UPI app can scan it. It is built on your device and nothing is sent anywhere, so please scan it with your own app before you print a batch.</p>
     <h3>How are CGST, SGST and IGST chosen?</h3>
-    <p>If your state and the client&rsquo;s state (place of supply) are the same, each line&rsquo;s GST is split equally into CGST and SGST. If they differ, the whole amount is IGST. Pick the two states and the invoice updates. A valid GSTIN also picks its state from the first two digits. Turn on Non-GST for a simple invoice with no tax.</p>
+    <p>If your state and the client&rsquo;s state (place of supply) are the same, each line&rsquo;s GST is split equally into CGST and SGST. If they differ, the whole amount is IGST. Pick the two states and the invoice updates. A valid GSTIN also picks its state from the first two digits. Discounts are taken off before GST is worked out. Turn on Non-GST for a simple invoice with no tax.</p>
     <h3>Where is my data kept?</h3>
-    <p>Only in this page while it is open. If you press Save business profile, your own details are kept in this browser&rsquo;s local storage so you do not retype them. Clear saved data removes them. No server receives your bank details, UPI ID, client GSTINs or invoices.</p>
+    <p>Only in this page while it is open. If you press Save business profile, your own details (not your client&rsquo;s, and not the items) are kept in this browser&rsquo;s local storage so you do not retype them. Trying the example never changes a saved profile. Clear saved data removes it. No server receives your bank details, UPI ID, client GSTINs or invoices.</p>
     <h3>Is the invoice legally compliant?</h3>
-    <p>It follows the usual layout of an Indian tax invoice, but rules differ by business (for example e-invoicing above the turnover limit, or composition dealers). RupeeKit is a convenience tool and not tax advice. Please confirm with your accountant.</p>
+    <p>It follows the usual layout of an Indian tax invoice, with the reverse-charge line, amount in words and, for composition dealers, a Bill of Supply. Rules differ by business (for example e-invoicing above the turnover limit), and GST rates changed on 22 September 2025, when the 12% and 28% slabs were replaced by 5%, 18% and 40%. RupeeKit is a convenience tool and not tax advice. Please confirm with your accountant.</p>
   </section>
+
 </main>
 <footer class="legal">
   <div class="legal-grid">
@@ -768,70 +858,110 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
   const INR = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fm = p => INR.format(p / 100);
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  const rnd = x => Math.round(x + 1e-9);
 
   const STATES = [['01', 'Jammu & Kashmir'], ['02', 'Himachal Pradesh'], ['03', 'Punjab'], ['04', 'Chandigarh'], ['05', 'Uttarakhand'], ['06', 'Haryana'], ['07', 'Delhi'], ['08', 'Rajasthan'], ['09', 'Uttar Pradesh'], ['10', 'Bihar'], ['11', 'Sikkim'], ['12', 'Arunachal Pradesh'], ['13', 'Nagaland'], ['14', 'Manipur'], ['15', 'Mizoram'], ['16', 'Tripura'], ['17', 'Meghalaya'], ['18', 'Assam'], ['19', 'West Bengal'], ['20', 'Jharkhand'], ['21', 'Odisha'], ['22', 'Chhattisgarh'], ['23', 'Madhya Pradesh'], ['24', 'Gujarat'], ['26', 'Dadra & Nagar Haveli and Daman & Diu'], ['27', 'Maharashtra'], ['29', 'Karnataka'], ['30', 'Goa'], ['31', 'Lakshadweep'], ['32', 'Kerala'], ['33', 'Tamil Nadu'], ['34', 'Puducherry'], ['35', 'Andaman & Nicobar Islands'], ['36', 'Telangana'], ['37', 'Andhra Pradesh'], ['38', 'Ladakh'], ['97', 'Other Territory']];
-  const stOpts = STATES.map(s => `<option value="${s[0]}">${s[0]} - ${esc(s[1])}</option>`).join('');
+  const stOpts = '<option value="">Select state</option>' + STATES.map(s => `<option value="${s[0]}">${s[0]} - ${esc(s[1])}</option>`).join('');
   $('#i-sst').innerHTML = $('#i-bst').innerHTML = stOpts;
   const stName = c => { const s = STATES.find(x => x[0] === c); return s ? s[1] : ''; };
 
   const COLORS = [['Indigo', '#4F46E5'], ['Emerald', '#059669'], ['Saffron', '#F97316'], ['Slate black', '#1F2937'], ['Royal blue', '#1D4ED8'], ['Crimson', '#DC2626']];
-  const S = { tmpl: 'desk', accent: '#4F46E5', logo: null, logoImg: null, rows: [], tab: 'standee', upiTouched: false };
+  const newRow = () => ({ d: '', h: '', q: '', r: '', g: 18, u: '', x: '', xt: 'p' });
+  const S = { tmpl: 'desk', accent: '#4F46E5', logo: null, logoImg: null, sign: null, rows: [newRow()], tab: 'standee', upiTouched: false, nameTouched: false, example: false };
   $('#sw').innerHTML = COLORS.map((c, i) => `<button type="button" style="background:${c[1]}" data-c="${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i === 0}"></button>`).join('');
+  const RATES = [0, 0.25, 3, 5, 18, 40], OLD_RATES = [12, 28];
+  const UNITS = ['Nos', 'Pcs', 'Hrs', 'Days', 'Kg', 'Mtr', 'Set'];
 
   /* ---------- theme ---------- */
   $('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = t; $('meta[name=theme-color]').content = t === 'light' ? '#f6f3ec' : '#0b0c0e'; store.set('rupeekit-theme', t); };
   if (document.documentElement.dataset.theme === 'light') $('meta[name=theme-color]').content = '#f6f3ec';
 
-  /* ---------- sample data and profile ---------- */
-  const today = new Date(), iso = d => d.toISOString().slice(0, 10), plus = n => { const d = new Date(today); d.setDate(d.getDate() + n); return d; };
-  const SAMPLE = {
-    sname: 'Sharma Traders', upi: 'sharmatraders@examplebank', sub: 'Scan with any UPI app to pay', tmpl: 'desk', accent: '#4F46E5', paper: 'a5', lpos: 'header',
-    saddr: '12, Sample Market Road\nAndheri East, Mumbai 400069', sph: '+91 99999 00000', sem: 'accounts@example.com', sgst: '27AAAAA0000A1Z5', sst: '27',
-    bk_n: 'Sharma Traders', bk_b: 'Example Bank', bk_a: '1234567890123', bk_i: 'ABCD0123456', terms: 'Payment due within 15 days. Goods once sold will not be taken back.'
-  };
+  /* ---------- GSTIN helpers ---------- */
+  const GSTIN_RX = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/;
+  const CS36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function gstCheck(first14) { let s = 0; for (let i = 0; i < 14; i++) { const v = CS36.indexOf(first14[i]) * (i % 2 ? 2 : 1); s += Math.floor(v / 36) + v % 36; } return CS36[(36 - s % 36) % 36]; }
+  const gstSumOk = g => g.length === 15 && gstCheck(g.slice(0, 14)) === g[14];
+  const withCheck = f => f + gstCheck(f);
+
+  /* ---------- profile, example, clear ---------- */
+  const iso = d => { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
   const FIELDS = { 's-name': 'sname', 's-upi': 'upi', 's-sub': 'sub', 's-paper': 'paper', 's-lpos': 'lpos', 'i-sname': 'sname', 'i-saddr': 'saddr', 'i-sph': 'sph', 'i-sem': 'sem', 'i-sgst': 'sgst', 'i-sst': 'sst', 'i-upi': 'upi', 'i-bk-n': 'bk_n', 'i-bk-b': 'bk_b', 'i-bk-a': 'bk_a', 'i-bk-i': 'bk_i', 'i-terms': 'terms' };
   function applyProfile(p) {
-    // s-name and i-sname both map to sname; set each id from the matching key
     Object.entries(FIELDS).forEach(([id, k]) => { if (p[k] != null) $('#' + id).value = p[k]; });
+    if (p.csgen != null) $('#csgen').checked = !!p.csgen; if (p.comp != null) $('#comp').checked = !!p.comp;
     if (p.tmpl) setTmpl(p.tmpl); if (p.accent) setAccent(p.accent);
-    if (p.logo) setLogo(p.logo);
+    if (p.logo) setLogo(p.logo); if (p.sign) setSign(p.sign);
   }
   function collect() {
-    const p = { tmpl: S.tmpl, accent: S.accent, logo: S.logo };
+    const p = { tmpl: S.tmpl, accent: S.accent, logo: S.logo, sign: S.sign, csgen: $('#csgen').checked, comp: $('#comp').checked };
     p.sname = $('#i-sname').value || $('#s-name').value;
     Object.entries(FIELDS).forEach(([id, k]) => { if (k !== 'sname') p[k] = $('#' + id).value; });
     return p;
   }
+  function resetForm() {
+    $$('main input, main textarea, main select').forEach(el => {
+      if (el.type === 'file') return;
+      if (el.type === 'checkbox') el.checked = el.defaultChecked; else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue;
+    });
+    $('#i-date').value = iso(new Date());
+    S.rows = [newRow()]; S.nameTouched = S.upiTouched = S.example = false;
+    setLogo(null); setSign(null); setTmpl('desk'); setAccent(COLORS[0][1]);
+    $$('details.opt, details.in-opt').forEach(d => d.open = false);
+    ['i-sgst', 'i-bgst'].forEach(id => gstHint(id, id + '-h', id === 'i-sgst' ? 'i-sst' : 'i-bst'));
+    renderRows(); syncUI(); renderAll();
+  }
+  function openFilled() {
+    $$('details.opt, details.in-opt').forEach(d => {
+      const used = $$('input,textarea,select', d).some(el => el.type === 'file' ? false : el.type === 'checkbox' ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+      if (used) d.open = true;
+    });
+    $$('details.in-opt').forEach(d => { if (d.open) { const o = d.closest('details.opt'); if (o) o.open = true; } });
+  }
+  function loadExample() {
+    resetForm();
+    const set = (id, v) => { $('#' + id).value = v; };
+    const sg = withCheck('27AAAAA0000A1Z'), bg = withCheck('27BBBBB1111B1Z');
+    set('s-name', 'Kaveri Print & Stationery'); set('i-sname', 'Kaveri Print & Stationery'); set('s-upi', 'kaveriprint@examplebank'); set('i-upi', 'kaveriprint@examplebank'); set('s-sub', 'Scan with any UPI app to pay');
+    set('s-tn', 'Order payment');
+    set('i-saddr', '12, Sample Market Road\nShivajinagar, Pune 411005'); set('i-sph', '+91 99999 00000'); set('i-sem', 'accounts@example.com'); set('i-sgst', sg); set('i-sst', '27');
+    set('i-bname', 'Aarav Design Studio'); set('i-baddr', '45, Sample Lane, Koregaon Park\nPune 411001'); set('i-bgst', bg); set('i-bst', '27');
+    set('i-no', 'INV-' + new Date().getFullYear() + '-001'); set('i-due', iso(new Date(Date.now() + 15 * 864e5))); set('i-po', 'PO-4471');
+    set('i-bk-n', 'Kaveri Print & Stationery'); set('i-bk-b', 'Example Bank'); set('i-bk-a', '1234567890123'); set('i-bk-i', 'ABCD0123456'); set('i-terms', 'Payment due within 15 days. Goods once sold will not be taken back.');
+    ['showH', 'showU', 'showD'].forEach(id => { $('#' + id).checked = true; }); $('#i-copy').selectedIndex = 1; $('#csgen').checked = true;
+    S.rows = [{ d: 'Brand brochure design', h: '998391', q: 1, r: 12000, g: 18, u: 'Nos', x: 10, xt: 'p' }, { d: 'Visiting cards, box of 500', h: '4911', q: 4, r: 650, g: 18, u: 'Set', x: '', xt: 'p' }, { d: 'Website hosting, 1 year', h: '998315', q: 1, r: 3500, g: 18, u: 'Nos', x: 500, xt: 'a' }];
+    S.nameTouched = true; S.upiTouched = true; S.example = true;
+    ['i-sgst', 'i-bgst'].forEach(id => gstHint(id, id + '-h', id === 'i-sgst' ? 'i-sst' : 'i-bst'));
+    openFilled(); renderRows(); syncUI(); renderAll();
+  }
+  $('#exTry').onclick = loadExample;
+  $('#exClr').onclick = () => { resetForm(); };
+
   const saved = (() => { try { return JSON.parse(store.get('rupeekit-profile') || 'null'); } catch (e) { return null; } })();
-  applyProfile(Object.assign({}, SAMPLE, saved || {}));
-  if (saved) $('#saved').hidden = false;
-  $('#s-name').value = $('#i-sname').value;
-  $('#i-bname').value = 'Aarav Design Studio'; $('#i-baddr').value = '45, Sample Layout, Indiranagar\nBengaluru 560038'; $('#i-bgst').value = '29BBBBB1111B1Z5'; $('#i-bst').value = '29';
-  $('#i-no').value = 'INV-' + today.getFullYear() + '-001'; $('#i-date').value = iso(today); $('#i-due').value = iso(plus(15));
-  S.rows = [{ d: 'Website design (5 pages)', h: '998314', q: 1, r: 25000, g: 18 }, { d: 'Logo and brand kit', h: '998314', q: 1, r: 8000, g: 18 }, { d: 'Printed visiting cards (box of 500)', h: '4911', q: 2, r: 450, g: 12 }];
-  $('#taxmode').textContent = '';
-  $('#s-am').value = ''; $('#s-tn').value = '';
+  $('#i-date').value = iso(new Date());
+  if (saved) { applyProfile(saved); $('#saved').hidden = false; $('#s-name').value = $('#i-sname').value = saved.sname || ''; }
 
   /* keep the two name fields and UPI fields in sync */
   $('#s-name').addEventListener('input', () => { if (!S.nameTouched) $('#i-sname').value = $('#s-name').value; });
-  $('#i-sname').addEventListener('input', () => { S.nameTouched = true; });
+  $('#i-sname').addEventListener('input', () => { S.nameTouched = true; if ($('#s-name').value === '' || S.sSync) { $('#s-name').value = $('#i-sname').value; S.sSync = true; } });
   $('#s-upi').addEventListener('input', () => { if (!S.upiTouched) $('#i-upi').value = $('#s-upi').value; });
   $('#i-upi').addEventListener('input', () => { S.upiTouched = true; });
 
-  /* ---------- logo ---------- */
+  /* ---------- logo and signature ---------- */
   function setLogo(url) {
     S.logo = url || null; S.logoImg = null;
     ['#logoPrev', '#logoPrev2'].forEach(s => { const e = $(s); e.hidden = !url; if (url) e.src = url; }); $('#logoClr').hidden = !url;
     if (url) { const im = new Image(); im.onload = () => { S.logoImg = im; renderAll(); }; im.src = url; } else renderAll();
   }
-  $$('[data-logo]').forEach(inp => inp.addEventListener('change', e => {
-    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  function setSign(url) { S.sign = url || null; const e = $('#signPrev'); e.hidden = !url; if (url) e.src = url; $('#signClr').hidden = !url; renderAll(); }
+  function readImg(file, max, cb) {
     const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => {
-      const m = 320, k = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); setLogo(c.toDataURL('image/png'));
-    }; im.src = fr.result; }; fr.readAsDataURL(f);
-  }));
-  $('#logoClr').onclick = () => setLogo(null);
+      const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/png'));
+    }; im.src = fr.result; }; fr.readAsDataURL(file);
+  }
+  $$('[data-logo]').forEach(inp => inp.addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) readImg(f, 320, setLogo); }));
+  $('#signFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) readImg(f, 420, setSign); });
+  $('#logoClr').onclick = () => setLogo(null); $('#signClr').onclick = () => setSign(null);
 
   /* ---------- tabs ---------- */
   function setTab(t) {
@@ -843,12 +973,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
   /* ---------- UPI ---------- */
   const cleanUpi = v => String(v || '').replace(/\s+/g, '').replace(/[^A-Za-z0-9._@\-]/g, '');
   const UPI_RX = /^[A-Za-z0-9._\-]{2,}@[A-Za-z][A-Za-z0-9.\-]{1,}$/;
-  const upiLink = (pa, pn, am, tn) => 'upi://pay?pa=' + pa + '&pn=' + encodeURIComponent(pn) + '&cu=INR' + (am ? '&am=' + am : '') + (tn ? '&tn=' + encodeURIComponent(tn) : '');
-  const amtStr = v => { const n = parseFloat(v); return n > 0 ? n.toFixed(2).replace(/\.00$/, '') : ''; };
+  const ctl = s => String(s || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const upiLink = (pa, pn, am, tn) => 'upi://pay?pa=' + pa + '&pn=' + encodeURIComponent(ctl(pn).slice(0, 50)) + '&cu=INR' + (am ? '&am=' + am : '') + (ctl(tn) ? '&tn=' + encodeURIComponent(ctl(tn).slice(0, 50)) : '');
+  const amtStr = v => { const n = parseFloat(v); return n > 0 && n <= 1e7 ? n.toFixed(2).replace(/\.00$/, '') : ''; };
   function standeeLink() {
     const raw = $('#s-upi').value, pa = cleanUpi(raw), ok = UPI_RX.test(pa), h = $('#s-upi-h');
     $('#s-upi').classList.toggle('bad', !!pa && !ok); h.classList.toggle('err', !!pa && !ok);
     h.textContent = !pa ? 'Looks like name@bank, for example shop@examplebank.' : ok ? (pa !== raw.trim() ? 'Looks good. Spaces and odd characters were removed from the QR.' : 'Looks good.') : 'A UPI ID needs one @, for example name@bank.';
+    const a = parseFloat($('#s-am').value), ah = $('#s-am-h'); ah.textContent = a > 1e7 ? 'Too large. The QR will not include an amount.' : a > 1e5 ? 'Most UPI apps limit one payment to about ₹1 lakh.' : ''; ah.classList.toggle('err', a > 1e7);
     if (!ok) return null; return upiLink(pa, $('#s-name').value.trim() || pa, amtStr($('#s-am').value), $('#s-tn').value.trim());
   }
 
@@ -863,7 +995,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
   function qrSvg(text) {
     const q = qrModel(text, 'M'), n = q.getModuleCount(); let d = '';
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) d += 'M' + k + ' ' + r + 'h1v1h-1z';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 ${n + 8} ${n + 8}" shape-rendering="crispEdges"><rect x="-4" y="-4" width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${d}"/></svg>`;
   }
   function drawCircleImg(c, im, cx, cy, r) {
     c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip(); const k = Math.max(2 * r / im.width, 2 * r / im.height), w = im.width * k, h = im.height * k; c.drawImage(im, cx - w / 2, cy - h / 2, w, h); c.restore();
@@ -878,9 +1010,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
     c.fillStyle = o.color || '#111'; c.textAlign = o.align || 'center'; c.textBaseline = 'alphabetic'; c.fillText(t, x, y);
   }
   function lines(c, t, maxW, size, o) { c.font = (o.w || 500) + ' ' + size + 'px ' + (o.f || SANS); const out = []; let cur = ''; t.split(/\s+/).forEach(w => { const nx = cur ? cur + ' ' + w : w; if (c.measureText(nx).width > maxW && cur) { out.push(cur); cur = w; } else cur = nx; }); if (cur) out.push(cur); return out; }
+  function drawEmpty(c, W, H) {
+    const m = W * .09; c.save(); c.setLineDash([2.5, 2.5]); c.lineWidth = .5; c.strokeStyle = '#c4c7cc'; rr(c, m, m, W - 2 * m, H - 2 * m, 6); c.stroke(); c.restore();
+    const q = W * .42, x = W / 2 - q / 2, y = H * .3; c.fillStyle = '#eceef1'; [[0, 0], [1, 0], [0, 1]].forEach(([a, b]) => { const s = q * .3; rr(c, x + a * (q - s), y + b * (q - s), s, s, 2); c.fill(); c.fillStyle = '#fff'; rr(c, x + a * (q - s) + s * .22, y + b * (q - s) + s * .22, s * .56, s * .56, 1); c.fill(); c.fillStyle = '#eceef1'; });
+    txt(c, 'Your UPI QR appears here', W / 2, y + q + 16, W * .05, { f: SERIF, w: 600, color: '#8a8f98', max: W * .78 });
+    txt(c, 'Add your shop name and UPI ID', W / 2, y + q + 16 + W * .06, W * .034, { color: '#a0a4ab', max: W * .78 });
+  }
   function drawStandee(cv, W, H, s, link, st) {
     const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.save(); c.scale(s, s);
-    if (!link) { txt(c, 'Enter a valid UPI ID', W / 2, H / 2, 7, { color: '#666' }); c.restore(); return; }
+    if (!link) { drawEmpty(c, W, H); c.restore(); return; }
     if (st.tmpl === 'sticker') drawSticker(c, W, H, link, st); else { const k = W / 148; c.scale(k, k); st.tmpl === 'desk' ? drawDesk(c, link, st) : drawCounter(c, link, st); }
     c.restore();
   }
@@ -933,8 +1071,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
   const pageMM = () => S.tmpl === 'sticker' ? [210, 297] : ($('#s-paper').value === 'a4' ? [210, 297] : [148, 210]);
   function renderStandee() {
     const cv = $('#cv'), [W, H] = pageMM(), pw = 900; cv.width = pw; cv.height = Math.round(pw * H / W);
-    drawStandee(cv, W, H, pw / W, standeeLink(), standeeState());
-    const ok = !!standeeLink(); $('#dlPng').disabled = $('#dlPdf').disabled = !ok;
+    const link = standeeLink(); drawStandee(cv, W, H, pw / W, link, standeeState());
+    const need = []; if (!$('#s-name').value.trim()) need.push('your shop name'); if (!link) need.push('a valid UPI ID');
+    $('#dlPng').disabled = $('#dlPdf').disabled = need.length > 0;
+    const n = $('#s-need'); n.hidden = !need.length; n.textContent = need.length ? 'To download, add ' + need.join(' and ') + '.' : '';
     $('#s-paper').disabled = S.tmpl === 'sticker';
   }
   async function renderStandeeFile(dpi) {
@@ -966,61 +1106,110 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
   function rupeesWords(paise) { const r = Math.floor(paise / 100), p = paise % 100; return 'Rupees ' + wordsInt(r) + (p ? ' and ' + two(p) + ' Paise' : '') + ' Only'; }
 
   /* ---------- invoice ---------- */
-  const GSTIN_RX = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/;
   function gstHint(id, hid, stId) {
-    const el = $('#' + id), v = el.value.trim().toUpperCase(), h = $('#' + hid); el.value = v;
+    const el = $('#' + id), v = el.value.trim().toUpperCase(), h = $('#' + hid); if (el.value !== v && document.activeElement !== el) el.value = v; else if (el.value !== v) el.value = v;
     if (!v) { h.textContent = ''; h.classList.remove('err'); el.classList.remove('bad'); return; }
-    const ok = GSTIN_RX.test(v); h.textContent = ok ? 'Format looks right.' : v.length < 15 ? v.length + ' of 15 characters.' : 'This does not match the usual GSTIN format.'; h.classList.toggle('err', !ok && v.length >= 15); el.classList.toggle('bad', !ok && v.length >= 15);
+    const ok = GSTIN_RX.test(v), sum = ok && gstSumOk(v);
+    h.textContent = ok ? (sum ? 'Format and check digit look right.' : 'Format looks right, but the check digit does not match. Please re-check it.') : v.length < 15 ? v.length + ' of 15 characters.' : 'This does not match the usual GSTIN format.';
+    h.classList.toggle('err', (!ok && v.length >= 15) || (ok && !sum)); el.classList.toggle('bad', !ok && v.length >= 15);
     if (ok && STATES.some(s => s[0] === v.slice(0, 2))) $('#' + stId).value = v.slice(0, 2);
+  }
+  const rowActive = r => !!(String(r.d).trim() || +r.q || +r.r), rowOk = r => !!(String(r.d).trim() && +r.q > 0 && +r.r > 0);
+  const flag = id => $('#' + id).checked;
+  function rateOpts(g) {
+    const o = n => `<option value="${n}"${+g === n ? ' selected' : ''}>${n}%</option>`;
+    return RATES.map(o).join('') + `<optgroup label="Before 22 Sep 2025">${OLD_RATES.map(o).join('')}</optgroup>`;
   }
   function renderRows() {
     $('#rows').innerHTML = S.rows.map((r, i) => `<div class="it" data-i="${i}">
-      <label class="d">Description<input type="text" data-k="d" value="${esc(r.d)}"></label>
+      <label class="d">Item description<input type="text" data-k="d" value="${esc(r.d)}" placeholder="e.g. Website design"></label>
       <button type="button" class="rm" data-rm="${i}" aria-label="Remove item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <label>HSN/SAC<input type="text" data-k="h" value="${esc(r.h)}" inputmode="numeric"></label>
-      <label>Qty<input type="number" data-k="q" value="${esc(r.q)}" min="0" step="any" inputmode="decimal"></label>
-      <label>Rate (₹)<input type="number" data-k="r" value="${esc(r.r)}" min="0" step="0.01" inputmode="decimal"></label>
-      <label>GST<select data-k="g">${[0, 5, 12, 18, 28].map(g => `<option value="${g}"${+r.g === g ? ' selected' : ''}>${g}%</option>`).join('')}</select></label>
-      <div class="rt"><span>Row total (with GST)</span><b data-rt>-</b></div></div>`).join('');
-    updateRowTotals();
+      <label>Qty<input type="number" data-k="q" value="${esc(r.q)}" min="0" step="any" inputmode="decimal" placeholder="1"></label>
+      <label>Rate (₹)<input type="number" data-k="r" value="${esc(r.r)}" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+      <label class="o-g">GST<select data-k="g">${rateOpts(r.g)}</select></label>
+      <label class="o-h">HSN/SAC<input type="text" data-k="h" value="${esc(r.h)}" inputmode="numeric" placeholder="optional"></label>
+      <label class="o-u">Unit<select data-k="u"><option value="">-</option>${UNITS.map(u => `<option${r.u === u ? ' selected' : ''}>${u}</option>`).join('')}</select></label>
+      <label class="o-x">Discount<span class="dd"><input type="number" data-k="x" value="${esc(r.x)}" min="0" step="any" inputmode="decimal" placeholder="0"><select data-k="xt" aria-label="Discount type"><option value="p"${r.xt !== 'a' ? ' selected' : ''}>%</option><option value="a"${r.xt === 'a' ? ' selected' : ''}>₹</option></select></span></label>
+      <div class="rt"><span>Row total</span><b data-rt>-</b></div></div>`).join('');
+    syncUI(); updateRowTotals();
   }
+  function syncUI() {
+    const r = $('#rows'); r.classList.toggle('sh-h', flag('showH')); r.classList.toggle('sh-u', flag('showU')); r.classList.toggle('sh-x', flag('showD')); r.classList.toggle('ng', !gstOn());
+    $('#nogst').disabled = flag('comp'); $('#exchip').hidden = !S.example; $('#exClr').hidden = !S.example; $('#exnote').textContent = S.example ? 'Example data is loaded for you to try. It is not saved, and your saved profile (if any) is untouched.' : 'The form starts empty. Nothing is saved on this device unless you press Save business profile.';
+  }
+  const gstOn = () => !flag('nogst') && !flag('comp');
   function calc() {
-    const gst = !$('#nogst').checked, same = $('#i-sst').value === $('#i-bst').value; let sub = 0, cg = 0, sg = 0, ig = 0;
+    const gst = gstOn(), ss = $('#i-sst').value, bs = $('#i-bst').value, same = !(ss && bs) || ss === bs; let sub = 0, cg = 0, sg = 0, ig = 0, disc = 0;
     const lines = S.rows.map(r => {
-      const tx = Math.round((+r.q || 0) * (+r.r || 0) * 100), t = gst ? Math.round(tx * (+r.g || 0) / 100) : 0; let c = 0, s = 0, i = 0;
-      if (gst) { if (same) { c = Math.round(t / 2); s = t - c; } else i = t; } sub += tx; cg += c; sg += s; ig += i; return { tx, t, tot: tx + t };
+      const gross = Math.max(0, rnd((+r.q || 0) * (+r.r || 0) * 100)), dv = Math.max(0, +r.x || 0);
+      const d = Math.min(gross, r.xt === 'a' ? rnd(dv * 100) : rnd(gross * Math.min(dv, 100) / 100)), tx = gross - d, g = +r.g || 0; let c = 0, s = 0, i = 0;
+      if (gst) { if (same) { c = s = rnd(tx * g / 200); } else i = rnd(tx * g / 100); }
+      const t = c + s + i; sub += tx; disc += d; cg += c; sg += s; ig += i; return { gross, d, tx, t, tot: tx + t };
     });
-    let total = sub + cg + sg + ig, round = 0; if ($('#roundoff').checked) { const x = Math.round(total / 100) * 100; round = x - total; total = x; }
-    return { gst, same, lines, sub, cg, sg, ig, round, total };
+    let total = sub + cg + sg + ig, round = 0; if (flag('roundoff')) { const x = Math.round(total / 100) * 100; round = x - total; total = x; }
+    return { gst, same, lines, sub, disc, cg, sg, ig, round, total };
   }
   function updateRowTotals() { const k = calc(); $$('#rows .it').forEach((el, i) => { $('[data-rt]', el).textContent = fm(k.lines[i].tot); }); }
   $('#rows').addEventListener('input', e => { const el = e.target.closest('[data-k]'); if (!el) return; S.rows[+el.closest('.it').dataset.i][el.dataset.k] = el.value; updateRowTotals(); renderAll(); });
-  $('#rows').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; S.rows.splice(+b.dataset.rm, 1); renderRows(); renderAll(); });
-  $('#addRow').onclick = () => { S.rows.push({ d: '', h: '', q: 1, r: 0, g: 18 }); renderRows(); renderAll(); const l = $$('#rows .it').pop(); if (l) $('input', l).focus(); };
+  $('#rows').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; S.rows.splice(+b.dataset.rm, 1); if (!S.rows.length) S.rows.push(newRow()); renderRows(); renderAll(); });
+  $('#addRow').onclick = () => { S.rows.push(newRow()); renderRows(); renderAll(); const l = $$('#rows .it').pop(); if (l) $('input', l).focus(); };
 
-  function invoiceHTML() {
-    const k = calc(), g = k.gst, sst = $('#i-sst').value, bst = $('#i-bst').value, V = id => $('#' + id).value.trim();
-    $('#taxmode').textContent = g ? (k.same ? 'Same state: GST is split into CGST + SGST (half each).' : 'Different states: GST is charged as IGST.') : 'Non-GST invoice: no tax columns are shown.';
+  const V = id => $('#' + id).value.trim();
+  function invMissing() {
+    const m = [], gOk = v => !v || GSTIN_RX.test(v.toUpperCase());
+    if (!V('i-sname')) m.push('your business name'); if (!$('#i-sst').value) m.push('your state');
+    if (!V('i-bname')) m.push('the client name'); if (!$('#i-bst').value) m.push('the place of supply');
+    if (!V('i-no')) m.push('an invoice number'); if (!$('#i-date').value) m.push('the invoice date');
+    const act = S.rows.filter(rowActive); if (!act.length) m.push('one item'); else if (!act.every(rowOk)) m.push('a description, quantity and rate for every item');
+    if (gstOn() && (!gOk(V('i-sgst')) || !gOk(V('i-bgst')))) m.push('a valid GSTIN, or leave it empty');
+    return m;
+  }
+  function invoiceHTML(k, missing) {
+    const g = k.gst, comp = flag('comp'), sst = $('#i-sst').value, bst = $('#i-bst').value;
+    const hint = $('#taxmode'); let tm;
+    if (comp) tm = 'Composition dealer: a Bill of Supply is made, with no tax charged or shown.';
+    else if (!g) tm = 'Non-GST invoice: no tax columns are shown.';
+    else if (!(sst && bst)) tm = 'Choose both states to decide between CGST + SGST and IGST.';
+    else tm = k.same ? 'Same state: GST is split into CGST + SGST (half each).' : 'Different states: GST is charged as IGST.';
+    hint.textContent = tm;
+    if (g && !V('i-sgst') && (V('i-sname') || S.rows.some(rowActive))) { hint.append(' No seller GSTIN is entered. A tax invoice needs one. If you are not GST-registered, '); const b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.id = 'sugNg'; b.textContent = 'switch to a Non-GST invoice'; hint.append(b, '.'); }
     const logo = S.logo ? `<img src="${S.logo}" alt="">` : '';
-    const cols = g ? 8 : 6, upi = cleanUpi(V('i-upi')), useQr = $('#i-useqr').checked && UPI_RX.test(upi) && k.total > 0;
-    const rows = S.rows.map((r, i) => `<tr><td>${i + 1}</td><td>${nl(r.d) || '&nbsp;'}</td>${g ? `<td>${esc(r.h)}</td>` : ''}<td>${esc(+r.q || 0)}</td><td>${fm(Math.round((+r.r || 0) * 100))}</td>${g ? `<td>${fm(k.lines[i].tx)}</td><td>${+r.g || 0}%</td>` : ''}<td>${fm(k.lines[i].tot)}</td></tr>`).join('');
-    const head = `<tr><th>#</th><th>Description</th>${g ? '<th>HSN/SAC</th>' : ''}<th>Qty</th><th>Rate</th>${g ? '<th>Taxable</th><th>GST</th>' : ''}<th>Total</th></tr>`;
+    const act = S.rows.map((r, i) => [r, i]).filter(x => rowActive(x[0])), none = !act.length;
+    const showH = g && flag('showH'), showU = flag('showU'), showD = flag('showD') && k.disc > 0;
+    const upi = cleanUpi(V('i-upi')), useQr = flag('i-useqr') && UPI_RX.test(upi) && k.total > 0 && !missing.length;
+    const qtyCell = r => esc(+r.q || 0) + (showU && r.u ? ' ' + esc(r.u) : '');
+    const rows = (none ? [[{ d: '', h: '', q: '', r: '', g: 18, u: '', x: '', xt: 'p' }, -1]] : act).map(([r, i], n) => {
+      const L = i < 0 ? { gross: 0, d: 0, tx: 0, tot: 0 } : k.lines[i], ph = none ? ' class="ph"' : '';
+      return `<tr${ph}><td>${n + 1}</td><td>${none ? 'Item description' : (nl(r.d) || '&nbsp;')}</td>${showH ? `<td>${esc(r.h)}</td>` : ''}<td>${none ? '-' : qtyCell(r)}</td><td>${none ? '-' : fm(+r.q ? Math.round(L.gross / (+r.q)) : L.gross)}</td>${showD ? `<td>${L.d ? '-' + fm(L.d) : '-'}</td>` : ''}${g ? `<td>${fm(L.tx)}</td><td>${none ? '-' : (+r.g || 0) + '%'}</td>` : ''}<td>${fm(L.tot)}</td></tr>`;
+    }).join('');
+    const head = `<tr><th>#</th><th>Description</th>${showH ? '<th>HSN/SAC</th>' : ''}<th>Qty</th><th>Rate</th>${showD ? '<th>Discount</th>' : ''}${g ? '<th>Taxable</th><th>GST</th>' : ''}<th>Total</th></tr>`;
     const tax = g ? (k.same ? `<div><span>CGST</span><span>${fm(k.cg)}</span></div><div><span>SGST</span><span>${fm(k.sg)}</span></div>` : `<div><span>IGST</span><span>${fm(k.ig)}</span></div>`) : '';
     const bank = [['Account name', V('i-bk-n')], ['Bank', V('i-bk-b')], ['Account no.', V('i-bk-a')], ['IFSC', V('i-bk-i').toUpperCase()]].filter(x => x[1]);
     const qr = useQr ? `<div class="qr">${qrSvg(upiLink(upi, V('i-sname') || upi, (k.total / 100).toFixed(2), 'Invoice ' + V('i-no')))}Scan to pay ${fm(k.total)}<br>with any UPI app</div>` : '';
     const contact = [V('i-sph'), V('i-sem')].filter(Boolean).join(' · ');
-    return `<div class="hd"><div class="sel">${logo}<div><div class="sn">${esc(V('i-sname')) || 'Your business'}</div><div class="mut">${nl(V('i-saddr'))}</div>${contact ? `<div class="mut">${esc(contact)}</div>` : ''}${g && V('i-sgst') ? `<div><b>GSTIN:</b> ${esc(V('i-sgst'))}</div>` : ''}</div></div>
-      <div><h2>${g ? 'Tax invoice' : 'Invoice'}</h2><div class="meta"><div><b>Invoice no.</b> ${esc(V('i-no'))}</div><div><b>Date</b> ${fmtDate(V('i-date'))}</div>${V('i-due') ? `<div><b>Due date</b> ${fmtDate(V('i-due'))}</div>` : ''}</div></div></div>
-      <div class="bill"><div><div class="lab">Bill to</div><div class="sn" style="font-size:15px">${esc(V('i-bname')) || 'Client name'}</div><div class="mut">${nl(V('i-baddr'))}</div>${g && V('i-bgst') ? `<div><b>GSTIN:</b> ${esc(V('i-bgst'))}</div>` : ''}</div>
-      <div>${g ? `<div class="lab">Place of supply</div><div>${esc(bst + ' - ' + stName(bst))}</div><div class="lab" style="margin-top:10px">Supplier state</div><div>${esc(sst + ' - ' + stName(sst))}</div>` : ''}</div></div>
+    const title = comp ? 'Bill of supply' : (g && V('i-sgst')) ? 'Tax invoice' : 'Invoice', copy = $('#i-copy').value;
+    const meta = [['Invoice no.', V('i-no')], ['Date', fmtDate(V('i-date'))], ['Due date', fmtDate(V('i-due'))], ['PO / ref.', V('i-po')], ['E-way bill', V('i-ew')], g ? ['Reverse charge', flag('rcm') ? 'Yes' : 'No'] : null].filter(x => x && x[1]).map(x => `<div><b>${x[0]}</b> ${esc(x[1])}</div>`).join('');
+    const sign = flag('csgen') ? `<div class="csgen">Computer-generated invoice, no signature required.</div>` : S.sign ? `<div class="sigblk"><div class="mut">For ${esc(V('i-sname')) || 'your business'}</div><img src="${S.sign}" alt=""><div class="mut">Authorised signatory</div></div>` : '';
+    return `${missing.length ? '<div class="pvtag">Preview. Add the details on the left to finish.</div>' : ''}${copy ? `<div class="copy">${esc(copy)}</div>` : ''}<div class="hd"><div class="sel">${logo}<div><div class="sn${V('i-sname') ? '' : ' ph'}">${esc(V('i-sname')) || 'Your business'}</div><div class="mut">${nl(V('i-saddr'))}</div>${contact ? `<div class="mut">${esc(contact)}</div>` : ''}${g && V('i-sgst') ? `<div><b>GSTIN:</b> ${esc(V('i-sgst'))}</div>` : ''}</div></div>
+      <div><h2>${title}</h2><div class="meta">${meta}</div></div></div>
+      <div class="bill"><div><div class="lab">Bill to</div><div class="sn${V('i-bname') ? '' : ' ph'}" style="font-size:15px">${esc(V('i-bname')) || 'Client name'}</div><div class="mut">${nl(V('i-baddr'))}</div>${g && V('i-bgst') ? `<div><b>GSTIN:</b> ${esc(V('i-bgst'))}</div>` : ''}</div>
+      <div>${g ? `<div class="lab">Place of supply</div><div>${bst ? esc(bst + ' - ' + stName(bst)) : '-'}</div><div class="lab" style="margin-top:10px">Supplier state</div><div>${sst ? esc(sst + ' - ' + stName(sst)) : '-'}</div>` : ''}</div></div>
       <table><thead>${head}</thead><tbody>${rows}</tbody></table>
-      <div class="tot"><div><span>Subtotal</span><span>${fm(k.sub)}</span></div>${tax}${k.round ? `<div><span>Round off</span><span>${(k.round < 0 ? '-' : '') + fm(Math.abs(k.round))}</span></div>` : ''}<div class="g"><span>Total</span><span>${fm(k.total)}</span></div></div>
-      <div class="words">${esc(rupeesWords(k.total))}</div>
+      <div class="tot"><div><span>${k.disc > 0 ? 'Subtotal (after discount)' : 'Subtotal'}</span><span>${fm(k.sub)}</span></div>${tax}${k.round ? `<div><span>Round off</span><span>${(k.round < 0 ? '-' : '') + fm(Math.abs(k.round))}</span></div>` : ''}<div class="g"><span>Total</span><span>${fm(k.total)}</span></div></div>
+      ${flag('i-words') && k.total > 0 ? `<div class="words">${esc(rupeesWords(k.total))}</div>` : ''}
+      ${comp ? '<div class="decl">Composition taxable person, not eligible to collect tax on supplies.</div>' : ''}
       ${bank.length || qr ? `<div class="ft"><div class="col">${bank.length ? `<div class="lab">Bank details</div>${bank.map(b => `<div><span class="mut">${b[0]}:</span> ${esc(b[1])}</div>`).join('')}` : ''}</div>${qr}</div>` : ''}
-      ${V('i-terms') ? `<div class="terms"><div class="lab">Terms and notes</div>${nl(V('i-terms'))}</div>` : ''}`;
+      ${V('i-terms') ? `<div class="terms"><div class="lab">Terms and notes</div>${nl(V('i-terms'))}</div>` : ''}
+      ${sign}`;
   }
   const fmtDate = v => { if (!v) return ''; const [y, m, d] = v.split('-'); return d + '/' + m + '/' + y; };
-  function renderInvoice() { $('#paper').innerHTML = invoiceHTML(); fitPaper(); }
+  function renderInvoice() {
+    const missing = invMissing(), k = calc(); $('#paper').innerHTML = invoiceHTML(k, missing);
+    $('#dlInv').disabled = $('#prInv').disabled = missing.length > 0;
+    const n = $('#inv-need'); n.hidden = !missing.length; n.textContent = missing.length ? 'To download, add ' + missing.join(', ') + '.' : '';
+    fitPaper();
+  }
+  $('#taxmode').addEventListener('click', e => { if (e.target.id === 'sugNg') { $('#nogst').checked = true; syncUI(); renderAll(); } });
   function fitPaper() {
     const box = $('#invscale'), p = $('#paper'), avail = $('#invfit').clientWidth - 28; if (avail <= 0) return;
     const k = Math.min(1, avail / 794); p.style.transform = 'scale(' + k + ')'; box.style.height = p.offsetHeight * k + 'px'; box.style.width = 794 * k + 'px'; box.style.margin = '0 auto';
@@ -1030,29 +1219,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
   async function invoiceCanvas() {
     await loadScript('vendor/html2canvas.min.js'); await document.fonts.ready;
     const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px'; const cl = $('#paper').cloneNode(true); cl.removeAttribute('id'); cl.style.transform = 'none'; cl.style.boxShadow = 'none'; host.appendChild(cl); document.body.appendChild(host);
-    try { return await html2canvas(cl, { scale: 2.5, backgroundColor: '#fff', useCORS: true, logging: false }); } finally { host.remove(); }
+    try {
+      const H = cl.offsetHeight, top = cl.getBoundingClientRect().top, scale = Math.max(1.2, Math.min(2.5, 14000 / H));
+      const bounds = $$('.hd,.bill,thead,tbody tr,.tot,.words,.decl,.ft,.terms,.sigblk,.csgen', cl).map(e => e.getBoundingClientRect().bottom - top);
+      const cv = await html2canvas(cl, { scale, backgroundColor: '#fff', useCORS: true, logging: false });
+      return { cv, scale, bounds, H };
+    } finally { host.remove(); }
+  }
+  /* split the tall canvas into A4 pages, cutting only between rows and blocks */
+  function pageBreaks(H, bounds) {
+    const P = 1123, padT = 36, padB = 34, pages = []; let y = 0;
+    while (y < H - 1) {
+      const top = pages.length ? padT : 0; let end;
+      if (H - y <= P - top) end = H; else { end = y + P - top - padB; const cand = bounds.filter(v => v > y + 150 && v <= end).sort((a, b) => b - a)[0]; if (cand) end = cand; }
+      pages.push([y, end, top]); y = end;
+    }
+    return pages;
   }
   $('#dlInv').onclick = async () => {
     const b = $('#dlInv'); b.disabled = true; const t = b.textContent; b.textContent = 'Making PDF…';
     try {
-      await loadScript('vendor/jspdf.umd.min.js'); const cv = await invoiceCanvas(), doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pageH = Math.floor(cv.width * 297 / 210), n = Math.max(1, Math.ceil(cv.height / pageH));
-      for (let i = 0; i < n; i++) {
-        const sl = document.createElement('canvas'), h = Math.min(pageH, cv.height - i * pageH); sl.width = cv.width; sl.height = pageH; const x = sl.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, sl.width, sl.height); x.drawImage(cv, 0, i * pageH, cv.width, h, 0, 0, cv.width, h);
+      await loadScript('vendor/jspdf.umd.min.js'); const { cv, scale, bounds, H } = await invoiceCanvas(), doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }), pages = pageBreaks(H, bounds), pw = cv.width, ph = Math.round(1123 * scale);
+      pages.forEach(([y0, y1, top], i) => {
+        const sl = document.createElement('canvas'); sl.width = pw; sl.height = ph; const x = sl.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, pw, ph);
+        const sy = Math.round(y0 * scale), sh = Math.min(Math.round((y1 - y0) * scale), cv.height - sy); if (sh > 0) x.drawImage(cv, 0, sy, pw, sh, 0, Math.round(top * scale), pw, sh);
         if (i) doc.addPage('a4'); doc.addImage(sl.toDataURL('image/jpeg', .95), 'JPEG', 0, 0, 210, 297);
-      }
+      });
       doc.setProperties({ title: 'Invoice ' + $('#i-no').value, creator: 'RupeeKit, tinywebapps.in' }); save(doc.output('blob'), ('invoice-' + ($('#i-no').value || 'draft')).replace(/[^\w.-]+/g, '-') + '.pdf');
-    } catch (e) { alert(e.message || 'The PDF could not be made.'); } finally { b.disabled = false; b.textContent = t; }
+    } catch (e) { alert(e.message || 'The PDF could not be made.'); } finally { b.textContent = t; renderInvoice(); }
   };
   $('#prInv').onclick = () => { fitPaper(); window.print(); };
 
   /* profile buttons */
-  $('#saveProf').onclick = () => { const ok = store.set('rupeekit-profile', JSON.stringify(collect())); $('#saved').hidden = !ok; $('#profHelp').textContent = ok ? 'Saved in this browser. Next time your details load automatically.' : 'This browser blocked saving (private mode or storage turned off).'; };
-  $('#clrProf').onclick = () => { store.del('rupeekit-profile'); $('#saved').hidden = true; $('#profHelp').textContent = 'Saved data removed from this browser. The form still shows what you typed; reload the page to start fresh.'; };
+  $('#saveProf').onclick = () => {
+    if (S.example && !confirm('This form still holds the example data. Save it as your business profile anyway?')) return;
+    const ok = store.set('rupeekit-profile', JSON.stringify(collect())); $('#saved').hidden = !ok; $('#profHelp').textContent = ok ? 'Saved in this browser. Next time your details load automatically.' : 'This browser blocked saving (private mode or storage turned off).';
+  };
+  $('#clrProf').onclick = () => { store.del('rupeekit-profile'); $('#saved').hidden = true; $('#profHelp').textContent = 'Saved data removed from this browser. The form still shows what you typed; press Clear or reload the page to start fresh.'; };
 
   /* ---------- wiring ---------- */
   function renderAll() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (S.tab === 'standee') { document.fonts.ready.then(renderStandee); renderStandee(); } else renderInvoice(); }); }
-  $$('input:not([data-logo]):not([type=file]),textarea,select').forEach(el => { if (el.closest('#rows')) return; el.addEventListener('input', () => { if (el.id === 'i-sgst') gstHint('i-sgst', 'i-sgst-h', 'i-sst'); if (el.id === 'i-bgst') gstHint('i-bgst', 'i-bgst-h', 'i-bst'); renderAll(); updateRowTotals(); }); el.addEventListener('change', () => { renderAll(); updateRowTotals(); }); });
-  gstHint('i-sgst', 'i-sgst-h', 'i-sst'); gstHint('i-bgst', 'i-bgst-h', 'i-bst'); setAccent(S.accent); renderRows();
+  $$('input:not([data-logo]):not([type=file]),textarea,select').forEach(el => { if (el.closest('#rows')) return; el.addEventListener('input', () => { if (el.id === 'i-sgst') gstHint('i-sgst', 'i-sgst-h', 'i-sst'); if (el.id === 'i-bgst') gstHint('i-bgst', 'i-bgst-h', 'i-bst'); syncUI(); renderAll(); updateRowTotals(); }); el.addEventListener('change', () => { syncUI(); renderAll(); updateRowTotals(); }); });
+  gstHint('i-sgst', 'i-sgst-h', 'i-sst'); gstHint('i-bgst', 'i-bgst-h', 'i-bst'); setAccent(S.accent); renderRows(); openFilled();
   document.fonts.ready.then(renderAll);
   setTab(location.hash === '#invoice' ? 'invoice' : 'standee');
 
@@ -1068,7 +1276,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
       try { await navigator.clipboard.writeText(url); flash('Link copied. Paste it on Instagram.'); } catch (e) { flash('Copy this link: ' + url); }
     });
   })();
-  window.__rk = { rupeesWords, calc, S, upiLink, UPI_RX };
+  window.__rk = { rupeesWords, calc, S, upiLink, UPI_RX, loadExample, resetForm, invMissing, pageBreaks, gstSumOk, gstCheck, withCheck, GSTIN_RX };
 })();
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
