@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
+<script>try{var t=localStorage.getItem("enhance-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -164,6 +165,28 @@ footer.legal{padding:26px clamp(16px,4vw,44px) 30px;max-width:1240px;width:100%;
 @media(max-width:820px){.legal-grid{grid-template-columns:1fr}}
 @media(max-width:980px){.work{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* theme switch */
+.iconbtn{width:36px;height:36px;padding:0;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--mut,var(--muted));cursor:pointer}
+.iconbtn:hover{color:var(--ink,var(--fg));border-color:var(--ink,var(--fg))}
+.iconbtn svg{width:18px;height:18px}
+.sun{display:none}:root[data-theme=light] .sun{display:block}:root[data-theme=light] .moon{display:none}
+:root[data-theme=light]{--bg:#f6f3ec;--panel:#fff;--ink:#17181b;--mut:#55534d;--dim:#7d7a72;--line:rgba(23,24,27,.15);--acc:#b8480f;color-scheme:light}
+:root[data-theme=light] body::before{background:radial-gradient(60% 60% at 25% 30%,rgba(255,138,91,.26),transparent 70%),radial-gradient(50% 55% at 78% 20%,rgba(255,196,107,.26),transparent 70%)}
+:root[data-theme=light] .drop{border-color:rgba(23,24,27,.3);background:rgba(23,24,27,.025)}
+:root[data-theme=light] .hq{border-color:rgba(23,24,27,.2)}
+:root[data-theme=light] .msg,:root[data-theme=light] .msg2{color:#b3341b}
+:root[data-theme=light] .stage{background:#e4e0d5}
+:root[data-theme=light] .cmp .tag{background:rgba(255,255,255,.85)}
+:root[data-theme=light] .busy{background:rgba(246,243,236,.78)}
+:root[data-theme=light] .busy .card{background:rgba(255,255,255,.96)}
+:root[data-theme=light] .bar2{background:rgba(23,24,27,.1)}
+:root[data-theme=light] .box{background:rgba(23,24,27,.03)}
+:root[data-theme=light] input[type=range].sl{background:rgba(23,24,27,.18)}
+:root[data-theme=light] .btn:not(.pri):hover{background:rgba(23,24,27,.06)}
+:root[data-theme=light] .btn.pri,:root[data-theme=light] .drop .ic{background:linear-gradient(135deg,#ff8a5b,#ffc46b);color:#1a0f08}
+:root[data-theme=light] .mini.strong{background:#ff8a5b;border-color:#ff8a5b;color:#1a0f08}
+
 </style>
 <meta name="twitter:image" content="https://tinywebapps.in/og/enhance.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -179,7 +202,7 @@ footer.legal{padding:26px clamp(16px,4vw,44px) 30px;max-width:1240px;width:100%;
     <span class="chip" id="model" data-state="idle" role="status"><i></i><span id="modelText">AI engine not loaded</span></span>
     <button type="button" class="mini strong" id="modelRetry" hidden>Retry</button>
     <button type="button" class="mini" id="modelDetails">Details</button>
-  </div>
+  <button type="button" class="iconbtn" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 </header>
 <section class="report" id="report" hidden aria-label="Model report">
   <div class="rh"><strong>Model report</strong><div>
@@ -909,5 +932,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
 })();
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<script>(function(){var b=document.getElementById('theme');if(!b)return;var K='enhance-theme',C={dark:'#0b0c0e',light:'#f6f3ec'};function mc(t){var m=document.querySelectorAll('meta[name=theme-color]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].setAttribute('content',C[t]);}}mc(document.documentElement.dataset.theme);b.addEventListener('click',function(){var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;mc(t);try{localStorage.setItem(K,t)}catch(e){}window.dispatchEvent(new Event('rk-theme'))});})();</script>
 </body>
 </html>

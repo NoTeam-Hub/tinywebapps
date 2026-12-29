@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="dark"><head>
+<script>try{var t=localStorage.getItem("docsmith-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -189,9 +190,30 @@ footer.legal{padding:26px clamp(16px,4vw,44px) 30px;max-width:1240px;width:100%;
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips:empty{display:none}.chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:6px 6px 6px 12px;border:1px solid var(--line,#2a2c33);border-radius:999px;font-size:13px;background:rgba(255,255,255,.04)}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}.chip em{font-style:normal;opacity:.6;font-size:12px}.chip button{border:0;border-radius:999px;width:26px;height:26px;cursor:pointer;background:rgba(255,255,255,.1);color:inherit;font-size:16px;line-height:1}
 
 .tabs .home{margin-left:auto}
+
+/* theme switch */
+.iconbtn{width:36px;height:36px;padding:0;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--mut,var(--muted));cursor:pointer}
+.iconbtn:hover{color:var(--ink,var(--fg));border-color:var(--ink,var(--fg))}
+.iconbtn svg{width:18px;height:18px}
+.sun{display:none}:root[data-theme=light] .sun{display:block}:root[data-theme=light] .moon{display:none}
+:root[data-theme=light]{--bg:#f6f3ec;--fg:#17181b;--mu:#55534d;--ac:#6b5bf0;--cd:#fff;--bd:rgba(23,24,27,.15);--dim:#7d7a72;color-scheme:light}
+:root[data-theme=light] body::before{background:radial-gradient(60% 60% at 25% 30%,rgba(107,91,240,.18),transparent 70%),radial-gradient(50% 55% at 78% 20%,rgba(80,140,255,.16),transparent 70%)}
+:root[data-theme=light] .drop{border-color:rgba(23,24,27,.3);background:linear-gradient(180deg,rgba(107,91,240,.07),transparent)}
+:root[data-theme=light] input,:root[data-theme=light] select,:root[data-theme=light] textarea{background:#fff}
+:root[data-theme=light] .mrow,:root[data-theme=light] .cmdbar input{background:#fff}
+:root[data-theme=light] .pbar{background:#e4e0d5}
+:root[data-theme=light] .pg .th,:root[data-theme=light] .ir .it,:root[data-theme=light] .lk img{background:#e9e6df}
+:root[data-theme=light] .toast{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+:root[data-theme=light] .tb,:root[data-theme=light] .blk{background:#2a2d34;color:#ECE8DF}
+:root[data-theme=light] .p,:root[data-theme=light] .mtabs button[aria-selected=true],:root[data-theme=light] .tabs button[aria-selected=true],:root[data-theme=light] .hnd:not(.hDel){color:#fff!important}
+:root[data-theme=light] .mini.strong{background:var(--ac);border-color:var(--ac);color:#fff}
+:root[data-theme=light] .chips button.on,:root[data-theme=light] .ol.on{background:rgba(107,91,240,.14)}
+:root[data-theme=light] .restore{background:rgba(107,91,240,.08)}
+:root[data-theme=light] .hnd.hDel{color:#17181b}
+
 </style>
 </head><body>
-<header class="top"><div class="lhs"><a class="back" href="../">&larr; tinywebapps.in</a><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#dg)"/><path d="M10 6.5h8l5 5V25a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 019 25V8A1.5 1.5 0 0110 6.5z" stroke="#12102a" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.5 17h7M12.5 21h4.5" stroke="#12102a" stroke-width="1.7" stroke-linecap="round"/><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b7cff"/><stop offset="1" stop-color="#6eaaff"/></linearGradient></defs></svg>Docsmith</div></div><div class="modelbar"><span class="chip" data-state="ready" role="status"><i></i><span>Ready on your device</span></span></div></header>
+<header class="top"><div class="lhs"><a class="back" href="../">&larr; tinywebapps.in</a><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#dg)"/><path d="M10 6.5h8l5 5V25a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 019 25V8A1.5 1.5 0 0110 6.5z" stroke="#12102a" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.5 17h7M12.5 21h4.5" stroke="#12102a" stroke-width="1.7" stroke-linecap="round"/><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b7cff"/><stop offset="1" stop-color="#6eaaff"/></linearGradient></defs></svg>Docsmith</div></div><div class="modelbar"><span class="chip" data-state="ready" role="status"><i></i><span>Ready on your device</span></span><button type="button" class="iconbtn" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
 <section class="intro" id="intro"><div class="eyebrow">PDF &amp; image toolkit</div><h1>Type what you want. <i>Docsmith does it.</i></h1>
 <p class="lead">Merge, split, rotate, delete, compress and convert PDFs and images by typing plain instructions, like &ldquo;delete pages 2-4&rdquo; or &ldquo;compress to 500 KB&rdquo;. It all runs on your device, and nothing is uploaded.</p>
 <label class="drop" id="drop" tabindex="0"><input id="f1" type="file" accept="application/pdf,.pdf,image/*" multiple><b>Drop PDFs or images here</b>or click to choose. You can also paste images from the clipboard.<span>PDF · JPG · PNG · WEBP · GIF · AVIF</span></label>
@@ -778,4 +800,5 @@ const note=$('shNote');let t;const flash=m=>{note.textContent=m;clearTimeout(t);
 $('shIg').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Docsmith',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(url);flash('Link copied. Paste it on Instagram.')}catch(e){flash('Copy this link: '+url)}});})();
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>(function(){var b=document.getElementById('theme');if(!b)return;var K='docsmith-theme',C={dark:'#0b0c0e',light:'#f6f3ec'};function mc(t){var m=document.querySelectorAll('meta[name=theme-color]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].setAttribute('content',C[t]);}}mc(document.documentElement.dataset.theme);b.addEventListener('click',function(){var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;mc(t);try{localStorage.setItem(K,t)}catch(e){}window.dispatchEvent(new Event('rk-theme'))});})();</script>
 </body></html>
