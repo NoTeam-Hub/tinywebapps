@@ -4,13 +4,14 @@
 <script>try{var t=localStorage.getItem("tinywebapps-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tiny Web Apps: free, private tools that run in your browser</title>
-<meta name="description" content="Tiny Web Apps (tinywebapps.in): Upright, Clearcut, Verbatim, Stillreel, The Tailorly, Polish, Docsmith, Unmark, Redactly and RupeeKit: ten free tools for reels, images, speech, video, resumes, photos, PDFs, redaction, UPI QR cards and GST invoices. They run in your browser, with no sign-up and nothing uploaded.">
+<title>Tiny Web Apps: free private browser tools, no sign-up, no upload</title>
+<meta name="keywords" content="tiny web apps, free online tools, browser based tools, client side web apps, privacy first online tools, free online tools without signup, private browser tools no upload, offline capable web tools, free AI tools running in browser, no watermark online editors">
+<meta name="description" content="Free online tools without signup that run in your browser: vertical video editor, background remover, speech to text, PDF toolkit, redactor, UPI QR and GST invoice maker. Nothing is uploaded.">
 <meta name="theme-color" content="#07080A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiny Web Apps">
-<meta property="og:title" content="Tiny Web Apps: free, private tools that run in your browser">
-<meta property="og:description" content="Ten free tools that run in your browser: video editor, background remover, speech to text, photo-to-video, resume tailoring, photo enhancer, PDF toolkit, watermark remover, document redactor and UPI QR and GST invoice maker. No sign-up, nothing uploaded.">
+<meta property="og:title" content="Tiny Web Apps: free private browser tools, no sign-up, no upload">
+<meta property="og:description" content="Free online tools without signup that run in your browser: vertical video editor, background remover, speech to text, PDF toolkit, redactor, UPI QR and GST invoice maker. Nothing is uploaded.">
 <meta property="og:url" content="https://tinywebapps.in/">
 <meta property="og:image" content="https://tinywebapps.in/og-image.png">
 <meta property="og:image:alt" content="Tiny web apps. Nothing uploaded.">
@@ -528,7 +529,7 @@ function render(){
     app.innerHTML = t ? detail(t, i) : home();
     const ab = document.getElementById("about"); if (ab) ab.hidden = !!t;
     markNav(t ? id : "");
-    document.title = t ? `${t.name}: ${t.tag} | Tiny Web Apps` : "Tiny Web Apps: free, private tools that run in your browser";
+    document.title = t ? `${t.name}: ${t.tag} | Tiny Web Apps` : "Tiny Web Apps: free private browser tools, no sign-up, no upload";
     scrollTo({ top: 0, behavior: "instant" });
     app.focus({ preventScroll: true });
     bindTilt();
