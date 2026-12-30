@@ -402,7 +402,7 @@ details.opt>.in{padding:0 18px 18px}
   <div class="legal-grid">
     <section><h2>Privacy</h2><p>Your screen, webcam and microphone are used only inside this browser tab. Recordings are made and kept in memory on your device, are never uploaded, and are gone when you close or reload the page. The page sets no cookies, runs no ads and has no visitor tracking. The only thing stored on your device is your light or dark theme choice. The server that hosts the page may keep standard access logs, such as your IP address.</p></section>
     <section><h2>Terms of use</h2><p>FrameDrop is provided as is, without warranty of any kind. You are responsible for what you record: make sure you have the right to capture the screen, people, voices and content in your video, and do not share passwords or private information by accident. Recordings can be lost if a browser tab crashes, so do a short test before an important take. The maker is not liable for lost recordings or for any use of the videos you make.</p></section>
-    <section><h2>Credits</h2><p>AI did the heavy lifting. Ashish Narayan turned the lights on. &copy; 2026 tinywebapps.in. Typefaces are Fraunces, Instrument Sans and JetBrains Mono (SIL Open Font License). Everything else is built on standard browser features.</p></section>
+    <section><h2>Credits</h2><p>Typefaces are Fraunces, Instrument Sans and JetBrains Mono (SIL Open Font License). Recording, framing and zoom use standard browser features: screen capture, canvas, Web Audio and MediaRecorder. No third-party code is bundled.</p></section>
   </div>
   <div class="legal-base">
     <div class="legal-text">
@@ -1001,6 +1001,36 @@ const FMTS=[];
  const hasMp4=FMTS.some(f=>f.m.startsWith('video/mp4'));
  $('fmtNote').textContent=hasMp4?'MP4 plays almost everywhere and is the default here. WebM is smaller and good for the web.':'This browser can only record WebM. For an MP4, use Chrome, Edge or Safari, or convert the WebM after downloading.';
 })();
+/* ---------- WebM duration header (Chrome writes none, so players show an endless length) ---------- */
+async function fixWebm(blob,sec){
+ try{
+  if(!blob.type.includes('webm')||!(sec>0))return blob;
+  const head=new Uint8Array(await blob.slice(0,65536).arrayBuffer());
+  const vint=(p)=>{let b=head[p],l=1,m=0x80;while(l<=8&&!(b&m)){l++;m>>=1}let v=b&(m-1);for(let i=1;i<l;i++)v=v*256+head[p+i];return{l,v,unk:v===Math.pow(2,7*l)-1}};
+  let p=0;const e=vint(p+0);// EBML header id is 4 bytes
+  if(head[0]!==0x1A||head[1]!==0x45||head[2]!==0xDF||head[3]!==0xA3)return blob;
+  p=4;const hs=vint(p);p+=hs.l+hs.v;
+  if(head[p]!==0x18||head[p+1]!==0x53||head[p+2]!==0x80||head[p+3]!==0x67)return blob;
+  p+=4;const ss=vint(p);p+=ss.l;
+  let q=p,info=-1;
+  while(q<head.length-12){const id=(head[q]<<24|head[q+1]<<16|head[q+2]<<8|head[q+3])>>>0;
+   if(id===0x114D9B74)return blob; // has a seek index: offsets would shift, leave as is
+   if(id===0x1549A966){info=q;break}
+   if(id===0x1F43B675)break;
+   let il=4;const sz=vint(q+il);if(sz.unk)return blob;q+=il+sz.l+sz.v}
+  if(info<0)return blob;
+  const isz=vint(info+4),istart=info+4+isz.l,iend=istart+isz.v;
+  let scale=1e6;
+  for(let c=istart;c<iend;){let idl=1,bb=head[c],mm=0x80;while(!(bb&mm)){idl++;mm>>=1}let id=0;for(let i=0;i<idl;i++)id=id*256+head[c+i];
+   const cs=vint(c+idl);if(id===0x4489)return blob; // duration already there
+   if(id===0x2AD7B1){scale=0;for(let i=0;i<cs.v;i++)scale=scale*256+head[c+idl+cs.l+i]}
+   c+=idl+cs.l+cs.v}
+  const dur=new Uint8Array(11);dur[0]=0x44;dur[1]=0x89;dur[2]=0x88;new DataView(dur.buffer).setFloat64(3,sec*1e9/scale,false);
+  const newLen=isz.v+11;const sizeBytes=new Uint8Array([0x01,0,0,0,0,0,0,0]);let v=newLen;for(let i=7;i>=1;i--){sizeBytes[i]=v%256;v=Math.floor(v/256)}
+  const out=new Blob([head.slice(0,info+4),sizeBytes,head.slice(istart,iend),dur,blob.slice(iend)],{type:blob.type});
+  return out;
+ }catch(err){return blob}
+}
 /* ---------- recording ---------- */
 function fmtT(s){s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function fmtT1(s){s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+(s%60).toFixed(1).padStart(4,'0')}
@@ -1039,8 +1069,8 @@ function stopRec(){
  S.rec.stop();
 }
 $('bStop').addEventListener('click',stopRec);
-function finish(type){
- S.blob=new Blob(S.chunks,{type:type.split(';')[0]});S.blobType=S.blob.type;S.rec=null;S.chunks=[];
+async function finish(type){
+ S.blob=await fixWebm(new Blob(S.chunks,{type:type.split(';')[0]}),S.dur);S.blobType=S.blob.type;S.rec=null;S.chunks=[];
  if(S.pip)S.pip.close();
  setMode(srcEl()?'ready':'idle');
  showResult();
@@ -1102,7 +1132,7 @@ function exportTrim(s,e){
    try{node=ac.createMediaElementSource(tv);node.connect(adest);out.addTrack(adest.stream.getAudioTracks()[0])}catch(x){}
    const type=S.blobType;let mr;try{mr=new MediaRecorder(out,{mimeType:type,videoBitsPerSecond:S.quality==='720'?5e6:9e6})}catch(x){mr=new MediaRecorder(out)}
    const ch=[];mr.ondataavailable=ev=>{if(ev.data.size)ch.push(ev.data)};
-   mr.onstop=()=>{if(cancel.x)return done(null);done(new Blob(ch,{type:type}))};
+   mr.onstop=async()=>{if(cancel.x)return done(null);done(await fixWebm(new Blob(ch,{type:type}),e-s))};
    const finishUp=()=>{if(mr.state!=='inactive'){tv.pause();mr.stop()}};
    tv.ontimeupdate=()=>{const p=clamp((tv.currentTime-s)/(e-s),0,1);$('progBar').style.width=(p*100)+'%';$('progTxt').textContent='Saving the trimmed clip… '+Math.round(p*100)+'%';if(cancel.x||tv.currentTime>=e-.03)finishUp()};
    tv.onended=finishUp;
