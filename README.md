@@ -17,6 +17,7 @@ Tiny Web Apps is one small website that hosts six tools, plus a hub page that li
 | **Unmark** | [/unmark/](https://tinywebapps.in/unmark/) | Brush or box over a watermark, logo, date stamp or object and it is filled in by the LaMa inpainting model (ONNX Runtime Web, 512 px windows around the marked area, half-precision weights in six parts). Runs on your device; PNG or JPG out. |
 | **Redactly** | [/redactly/](https://tinywebapps.in/redactly/) | Finds phone numbers, emails, card and bank numbers, Aadhaar, PAN, SSN and custom words (text layer of a PDF, or Tesseract OCR on scans and photos), or lets you draw boxes and brush strokes. Export burns the black boxes into the pixels and rebuilds the PDF from flat images, so no text layer survives. pdf.js, Tesseract.js and jsPDF are bundled locally. |
 | **RupeeKit** | [/rupeekit/](https://tinywebapps.in/rupeekit/) | Printable UPI QR cards (three templates, standard `upi://pay` links) and GST invoices with automatic CGST/SGST or IGST, rupees in words and a pay QR for the exact total. qrcode-generator, jsPDF and html2canvas are bundled locally; business profile is optional and stored only in localStorage. |
+| **FrameDrop** | [/framedrop/](https://tinywebapps.in/framedrop/) | Screen and webcam recorder with framed backgrounds, a webcam bubble, click-to-zoom, trim and MP4/WebM download. Runs in the browser, nothing is uploaded. |
 
 ## How each tool works
 
@@ -57,6 +58,7 @@ enhance/        Polish
 unmark/         Unmark
 redactly/       Redactly
 rupeekit/       RupeeKit
+framedrop/      FrameDrop
 docsmith/       Docsmith
 upright/        Upright
 CNAME           the custom domain (tinywebapps.in)

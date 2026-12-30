@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
+<script>try{var t=localStorage.getItem("framedrop-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameDrop: free screen recorder with webcam and click-zoom, no watermark</title>
+<meta name="description" content="Free browser screen and webcam recorder with studio framing and smooth click-zoom. No sign-up, no upload and no watermark. Record in 16:9, 9:16 or 1:1 and download MP4 or WebM.">
+<meta name="keywords" content="free screen recorder, screen recorder with webcam, online screen recorder no watermark, screen recorder with zoom, record screen in browser, vertical screen recorder">
+<link rel="canonical" href="https://tinywebapps.in/framedrop/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiny Web Apps">
+<meta property="og:title" content="FrameDrop: free screen and webcam recorder with click-zoom">
+<meta property="og:description" content="Record your screen and webcam with studio framing and smooth zoom. Private, no sign-up, no watermark. Nothing is uploaded.">
+<meta property="og:url" content="https://tinywebapps.in/framedrop/">
+<meta property="og:image" content="https://tinywebapps.in/og/framedrop.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tinywebapps.in/og/framedrop.png">
+<meta name="twitter:title" content="FrameDrop: free screen and webcam recorder with click-zoom">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"FrameDrop","url":"https://tinywebapps.in/framedrop/","description":"Free browser screen and webcam recorder with studio framing and smooth click-zoom. No sign-up, no upload, no watermark.","applicationCategory":"MultimediaApplication","operatingSystem":"Any (desktop web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","availability":"https://schema.org/InStock"},"isAccessibleForFree":true,"inLanguage":"en","featureList":["Screen, window and tab recording","Webcam bubble in circle, squircle or pill shapes","Microphone and system audio mixing","16:9, 9:16, 1:1 and auto aspect ratios","Eight backgrounds, padding, rounded corners and shadow","Smooth click-to-zoom with spotlight","Trim and download without a watermark"],"image":"https://tinywebapps.in/og/framedrop.png","isPartOf":{"@type":"WebSite","name":"Tiny Web Apps","url":"https://tinywebapps.in/"},"publisher":{"@type":"Organization","name":"Tiny Web Apps","url":"https://tinywebapps.in/"}}</script>
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-i.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(fonts/instrument.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jbmono.woff2) format("woff2")}
+:root{--bg:#0b0c0e;--panel:#121417;--ink:#efeae2;--mut:#a8a399;--dim:#76726a;--line:rgba(239,234,226,.13);--soft:rgba(239,234,226,.05);--acc:#34d3ee;--acc-rgb:52,211,238;--fillA:#5fe0f4;--fillB:#2bb8d6;--onacc:#05242b;--stage:#16181b;--err:#ff9a86;--glow1:rgba(52,211,238,.14);--glow2:rgba(90,120,255,.08);--ease:cubic-bezier(.2,.7,.2,1);
+--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{--bg:#f6f3ec;--panel:#fff;--ink:#17181b;--mut:#55534d;--dim:#7d7a72;--line:rgba(23,24,27,.15);--soft:rgba(23,24,27,.045);--acc:#0a6a80;--acc-rgb:10,106,128;--fillA:#7fe6f7;--fillB:#4cd0ea;--onacc:#05242b;--stage:#dedacf;--err:#b3341b;--glow1:rgba(52,211,238,.24);--glow2:rgba(90,120,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(60% 60% at 25% 30%,var(--glow1),transparent 70%),radial-gradient(50% 55% at 78% 20%,var(--glow2),transparent 70%);pointer-events:none;z-index:-1}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,44px);max-width:1320px;width:100%;margin:0 auto;flex-wrap:wrap}
+.top .lhs,.top .rhs{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.back{font:400 13px var(--mono);color:var(--mut);text-decoration:none;letter-spacing:.02em}
+.back:hover{color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font:500 15px var(--sans)}
+.brand svg{width:26px;height:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--mut);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--dim);display:block}
+.chip[data-state=ready] i{background:#43c079}
+.chip[data-state=loading] i{background:var(--acc);animation:pulse 1s ease-in-out infinite}
+.chip[data-state=error] i{background:#ff5d5d}
+@keyframes pulse{50%{opacity:.35}}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut)}
+.iconbtn:hover:not(:disabled){color:var(--ink);border-color:var(--ink)}
+.iconbtn svg{width:18px;height:18px}
+.sun{display:none}:root[data-theme=light] .sun{display:block}:root[data-theme=light] .moon{display:none}
+main{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 40px}
+.hero{padding:clamp(18px,5vw,56px) 0 22px;text-align:center}
+.kick{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:400 clamp(40px,7.4vw,92px)/.98 var(--serif);letter-spacing:-.025em;margin:16px auto 18px;max-width:16ch;text-wrap:balance;font-variation-settings:"opsz" 144}
+h1 em{color:var(--acc);font-style:italic}
+.redbar{background:var(--ink);color:transparent;border-radius:.08em;padding:0 .06em;user-select:none}
+.sub{color:var(--mut);max-width:60ch;margin:0 auto;font-size:clamp(15px,1.8vw,18px)}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:34px auto 0;max-width:820px;min-height:clamp(220px,34vh,330px);padding:28px;border:1.5px dashed var(--line);border-color:color-mix(in srgb,var(--ink) 30%,transparent);border-radius:28px;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.drop:hover,.drop.over{border-color:var(--acc);background:rgba(var(--acc-rgb),.07)}
+.drop.over{transform:scale(1.015)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--fillA),var(--fillB));color:var(--onacc)}
+.drop .ic svg{width:28px;height:28px}
+.drop b{font:400 clamp(22px,3vw,30px)/1.1 var(--serif)}
+.drop small{color:var(--mut);font-size:14px}
+.drop .fmt{font:400 11px var(--mono);color:var(--dim);letter-spacing:.06em}
+.alt{display:flex;gap:10px 18px;flex-wrap:wrap;justify-content:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.alt button{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(var(--acc-rgb),.7);text-underline-offset:4px}
+.alt button:hover{color:var(--acc)}
+.msg{min-height:22px;margin-top:12px;text-align:center;color:var(--err);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:34px auto 0;max-width:980px;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left}
+.facts div{padding:20px 22px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts h2{font:400 22px/1.1 var(--serif);margin-bottom:6px}
+.facts p{color:var(--mut);font-size:14px}
+.note{max-width:980px;margin:16px auto 0;color:var(--dim);font:400 12px/1.6 var(--mono);text-align:center}
+/* workspace */
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.grp{display:flex;align-items:center;gap:4px}
+.sep{width:1px;height:24px;background:var(--line)}
+.tb{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;border-radius:10px;border:1px solid transparent;color:var(--mut);font-size:14px;white-space:nowrap}
+.tb svg{width:18px;height:18px;flex:none}
+.tb:hover:not(:disabled){color:var(--ink);background:var(--soft)}
+.tb[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:rgba(var(--acc-rgb),.12)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{height:34px;padding:0 12px;font-size:13px;color:var(--mut)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bsize{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.bsize input{width:96px}
+.zoomv{font:400 12px var(--mono);color:var(--mut);min-width:42px;text-align:center}
+.spacer{flex:1}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+.pages{display:flex;flex-direction:column;align-items:center;gap:34px;padding:36px 22px 24px;border:1px solid var(--line);border-radius:22px;background:var(--stage);overflow-x:auto;min-height:260px}
+.pg{position:relative;flex:none;background:#fff;box-shadow:0 6px 28px rgba(0,0,0,.35);line-height:0}
+.pg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pg .ovl{z-index:1}
+.pgn{position:absolute;top:-19px;left:0;font:400 11px/1 var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.pages.draw .pg{touch-action:none;cursor:crosshair}
+.pages.sel .pg{touch-action:pan-x pan-y pinch-zoom;cursor:default}
+.pages.brush .pg{cursor:none}
+.ring{position:fixed;pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.4);transform:translate(-50%,-50%);display:none;z-index:30}
+.panel{display:grid;gap:14px;min-width:0;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:2px}
+.box{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--soft);min-width:0}
+.box h3{font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px;display:flex;justify-content:space-between;gap:8px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.cats label,.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);cursor:pointer}
+.cats input,.chk input{accent-color:var(--acc);width:16px;height:16px;flex:none}
+.fld{display:grid;gap:6px;margin-top:12px;font-size:13px;color:var(--mut)}
+textarea,select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px}
+textarea{resize:vertical;min-height:58px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:14px;font-weight:600;border:1px solid var(--line);transition:transform .15s,background .2s;width:100%}
+.btn.pri{background:linear-gradient(135deg,var(--fillA),var(--fillB));color:var(--onacc);border:0}
+.btn.pri:hover:not(:disabled){transform:translateY(-1px)}
+.btn:not(.pri):hover:not(:disabled){background:var(--soft)}
+.btn svg{width:18px;height:18px}
+.btn.sm{padding:10px 12px;font-weight:500;font-size:14px}
+.btn+.btn,.fld+.btn,.cats+.fld{margin-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat{min-height:20px;margin-top:10px;font-size:13px;color:var(--mut)}
+.stat.err{color:var(--err)}
+.hint{color:var(--dim);font-size:12.5px;line-height:1.5;margin-top:10px}
+.hint b{color:var(--mut);font-weight:500}
+.items{list-style:none;max-height:230px;overflow:auto;display:grid;gap:4px;margin:0 -4px}
+.items li button{display:flex;width:100%;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;text-align:left;font-size:13px;color:var(--ink)}
+.items li button:hover,.items li.on button{background:rgba(var(--acc-rgb),.12)}
+.items .tag{font:400 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);flex:none;min-width:96px}
+.items .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.items .pgl{font:400 11px var(--mono);color:var(--dim);flex:none}
+.items .x{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--dim)}
+.items .x:hover{color:var(--ink);background:var(--soft)}
+.empty{color:var(--dim);font-size:13px}
+.fmt2{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.safe{display:flex;gap:9px;margin-top:12px;font-size:12.5px;color:var(--dim);line-height:1.5}
+.safe svg{width:16px;height:16px;flex:none;color:var(--acc);margin-top:2px}
+.busy{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(4px);padding:18px}
+.busy .card{width:min(440px,100%);padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.busy h2{font:400 24px/1.1 var(--serif);margin-bottom:12px}
+.bar2{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fillA),var(--fillB));transition:width .2s}
+.eta{margin-top:9px;font:400 12px/1.5 var(--mono);color:var(--mut);min-height:18px}
+.cancel{margin-top:10px;font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+footer.legal{padding:26px clamp(16px,4vw,44px) 30px;max-width:1320px;width:100%;margin:20px auto 0}
+.share{display:flex;align-items:center;gap:8px}
+.share .lbl{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:color .2s,border-color .2s}
+.sb:hover{color:var(--acc);border-color:var(--acc)}
+.sb svg{width:17px;height:17px}
+.snote{font:400 12px var(--mono);color:var(--acc);min-width:90px}
+.legal{border-top:1px solid var(--line);margin-top:20px;padding-top:26px}
+.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 30px;margin-bottom:22px}
+.legal h2{font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.legal p{color:var(--dim);font-size:13px;line-height:1.6}
+.legal-base{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:flex-start;padding-top:18px;border-top:1px solid var(--line)}
+.legal-text{flex:1 1 520px;display:grid;gap:8px;min-width:0}
+.legal-grid p,.legal-text p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.legal a{color:var(--mut);text-underline-offset:3px}.legal a:hover{color:var(--ink)}
+.legal .credit{color:var(--mut)}
+.licenses{margin-top:18px;border:1px solid var(--line);border-radius:14px}
+.licenses summary{cursor:pointer;padding:12px 16px;font-size:14px;color:var(--mut)}
+.licenses-body{padding:4px 16px 16px;display:grid;gap:18px}
+.licenses h3{font:500 14px var(--sans);color:var(--ink);margin-bottom:4px}
+.licenses .src{font:400 12px var(--mono);color:var(--dim);margin-bottom:6px}
+.licenses pre{font:400 11.5px/1.5 var(--mono);color:var(--dim);white-space:pre-wrap;max-height:220px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media(max-width:1020px){.work{grid-template-columns:1fr}.panel{position:static;max-height:none}.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}}
+@media(max-width:820px){.legal-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.tb span{display:none}.tb{padding:0 9px}.pages{padding:34px 8px 16px}.bar{gap:6px 8px}.bsize input{width:70px}.sep{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- FrameDrop ---- */
+.intro{padding:6px 0 18px;text-align:center}
+.intro h1{font-size:clamp(34px,5.4vw,64px);margin:12px auto 12px;max-width:20ch}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:22px;align-items:start}
+.stagecol{display:grid;gap:12px;min-width:0;position:sticky;top:14px}
+.form{display:grid;gap:14px;min-width:0}
+.stagew{position:relative;background:var(--stage,var(--soft));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;place-items:center;min-height:200px;padding:10px}
+.stagew canvas{max-width:100%;max-height:66vh;width:auto;height:auto;display:block;border-radius:10px;cursor:zoom-in;touch-action:none}
+.stagew canvas.drag{cursor:grabbing}
+.empty{position:absolute;inset:10px;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;background:rgba(var(--bgrgb,0,0,0),.0);color:var(--mut);pointer-events:none;border-radius:10px}
+.empty .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(var(--acc-rgb),.14);color:var(--acc)}
+.empty .ic svg{width:28px;height:28px}
+.empty b{color:var(--ink);font-size:16px}
+.empty small{font-size:13px;color:var(--dim);max-width:30ch}
+.empty[hidden]{display:none}
+.hud{position:absolute;left:18px;top:18px;display:flex;gap:6px;pointer-events:none}
+.badge{font:500 11px var(--mono);letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:rgba(10,10,12,.66);color:#eee;backdrop-filter:blur(6px)}
+.badge.rec{background:#d63a3a;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.badge.rec i{width:7px;height:7px;border-radius:50%;background:#fff;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.zhud{position:absolute;right:18px;top:18px;font:500 11px var(--mono);padding:4px 9px;border-radius:999px;background:rgba(var(--acc-rgb),.9);color:var(--onacc);pointer-events:none}
+.count{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);z-index:3}
+.count span{font:600 clamp(80px,16vw,160px)/1 var(--serif);color:#fff;animation:pop 1s infinite}
+@keyframes pop{0%{transform:scale(1.25);opacity:0}25%{opacity:1}100%{transform:scale(.9);opacity:.6}}
+.count[hidden]{display:none}
+.ctlwrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:2px;border-radius:14px}
+.ctl .btn,.ctlwrap>.btn{width:auto}
+.ctl [hidden],.ctlwrap [hidden]{display:none!important}
+.btn.rec{background:#d63a3a;color:#fff;border:0}
+.btn.rec:hover{background:#e04a4a!important}
+.timer{font:500 18px var(--mono);min-width:64px;padding:0 6px}
+.msgline{min-height:18px}
+.msgline.err{color:var(--err)}
+.banner{max-width:900px;margin:0 auto 18px;padding:12px 16px;border:1px solid var(--err);border-radius:14px;font-size:14px;background:rgba(255,90,90,.08);color:var(--ink)}
+.banner[hidden]{display:none}
+.lnk{color:var(--acc);text-decoration:underline;font:inherit;padding:0}
+.seg{flex-wrap:wrap}
+.seg button{flex:1 1 auto;white-space:nowrap}
+.bgs button{width:38px;height:38px;border-radius:12px;position:relative;overflow:hidden}
+.bgs label.cust{width:38px;height:38px;border-radius:12px;box-shadow:0 0 0 1px var(--line);background:conic-gradient(#f66,#fd6,#6d8,#6bf,#c6f,#f66);position:relative;cursor:pointer;border:3px solid transparent}
+.bgs label.cust.on{border-color:var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.bgs label.cust input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.bgs button[aria-pressed=true]{border-radius:12px}
+.fl output{float:right;font-size:12px;color:var(--mut)}
+.fl{display:block}
+input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
+kbd{font:500 11px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--mut)}
+.meter{display:flex;gap:10px;align-items:center;margin-top:10px}
+.meterbar{flex:1;height:8px;border-radius:6px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meterbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#43c079,#e6d84a,#e5484d)}
+.meter[hidden]{display:none}
+.result{padding:16px 18px}
+.result h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.result video{width:100%;max-height:60vh;border-radius:12px;background:#000;margin:12px 0 4px;display:block}
+.trim{display:grid;gap:8px;margin:10px 0}
+.trimrow{display:grid;grid-template-columns:44px 1fr 64px auto;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.trimrow input{margin:0}
+.trimrow .btn.sm{padding:6px 10px;font-size:12px}
+.prog{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.prog>div{flex:1 1 160px;height:8px;border-radius:6px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.prog>div i{display:block;height:100%;width:0;background:linear-gradient(135deg,var(--fillA),var(--fillB))}
+.prog[hidden],.result[hidden]{display:none}
+@media(max-width:1020px){.studio{grid-template-columns:1fr}.stagecol{position:static}.stagew canvas{max-height:60vh}}
+@media(max-width:560px){.trimrow{grid-template-columns:38px 1fr 58px}.trimrow .btn{grid-column:1/4}}
+.faq{max-width:900px;margin:44px auto 0}
+.faq h2{font:400 28px/1.15 var(--serif);margin-bottom:14px}
+.faq h3{font:600 15px var(--sans);margin:16px 0 4px}
+.faq p{color:var(--mut);font-size:14.5px}
+.req,.optl{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.optl{background:var(--soft);color:var(--dim);border:1px solid var(--line)}
+details.box{padding:0}
+details.opt>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;padding:15px 18px}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary:before{content:"+";flex:none;width:16px;color:var(--acc);font:600 18px/1 var(--mono)}
+details.opt[open]>summary:before{content:"\2212"}
+details.opt>.in{padding:0 18px 18px}
+.lab2{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.lab2:first-child{margin-top:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toggles{display:grid;gap:8px;margin-top:12px}
+.pvbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pvbar .btn{width:auto;flex:1 1 140px}
+.bgs label.cust{display:block;flex:none}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="lhs">
+    <a class="back" href="../">&larr; tinywebapps.in</a>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#34d3ee"/><rect x="8" y="9.5" width="16" height="13" rx="3.5" fill="none" stroke="#05242b" stroke-width="2.4"/><circle cx="16" cy="16" r="3" fill="#05242b"/></svg>FrameDrop</div>
+  </div>
+  <div class="rhs">
+        <button type="button" class="iconbtn" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <p class="kick">Free screen &amp; webcam recorder</p>
+    <h1>Record it. <em>Frame it. Zoom in.</em></h1>
+    <p class="sub">Record your screen and webcam with studio framing and smooth click-zoom, right in your browser. No sign-up, no upload and no watermark. Your video and audio never leave your device.</p>
+  </section>
+
+  <div class="banner" id="nosupport" hidden role="alert"><b>This browser cannot record a screen.</b> That is common on phones and tablets. You can still <button type="button" class="lnk" id="demoFromBanner">try Demo Mode</button> to test the framing, webcam bubble and zoom with an animated sample page. To record for real, open this page in Chrome, Edge, Firefox or Safari on a computer.</div>
+
+  <div class="studio">
+    <div class="stagecol">
+      <div class="stagew" id="stagew">
+        <canvas id="cv" width="1920" height="1080" aria-label="Live preview of your recording"></canvas>
+        <div class="empty" id="empty">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.2" fill="currentColor" stroke="none"/></svg></div>
+          <b>Pick what to record</b>
+          <small>Share a screen, window or tab, or try the animated demo.</small>
+        </div>
+        <div class="count" id="count" hidden><span id="countn">3</span></div>
+        <div class="hud"><span class="badge" id="badgeRes">1920 x 1080 · 60 fps</span><span class="badge rec" id="badgeRec" hidden><i></i><span id="badgeT">00:00</span></span></div>
+        <div class="zhud" id="zhud" hidden>Zoom <span id="zlev">1.0x</span></div>
+      </div>
+      <div class="ctlwrap">
+        <div class="ctl" id="ctl">
+          <button type="button" class="btn pri" id="bShare">Share screen</button>
+          <button type="button" class="btn" id="bDemo">Try demo mode</button>
+          <button type="button" class="btn rec" id="bStart" hidden>Start recording</button>
+          <button type="button" class="btn" id="bPause" hidden>Pause</button>
+          <button type="button" class="btn" id="bStop" hidden>Stop</button>
+          <span class="timer mono" id="timer" hidden>00:00</span>
+          <button type="button" class="btn sm" id="bZoom" hidden title="Zoom in or out (Z)">Zoom</button>
+          <button type="button" class="btn sm" id="bReset" hidden title="Zoom back to 1.0x (Esc)">Reset zoom</button>
+          <button type="button" class="btn sm" id="bEnd" hidden>Stop sharing</button>
+        </div>
+        <button type="button" class="btn sm" id="bPop" hidden title="Opens a small always-on-top window with the controls">Pop out controls</button>
+      </div>
+      <p class="help" id="hint">Tip: click the preview to zoom into that spot, and click again to zoom out. Press <kbd>Z</kbd> or <kbd>Esc</kbd> to zoom out, and the arrow keys to pan while zoomed.</p>
+      <p class="help msgline" id="msg" role="status"></p>
+
+      <div class="box result" id="result" hidden>
+        <h3><span>Your recording</span><span class="optl mono" id="rInfo"></span></h3>
+        <video id="rVideo" controls playsinline></video>
+        <div class="trim">
+          <div class="trimrow"><label for="tStart">Start</label><input type="range" id="tStart" min="0" max="1" step="0.01" value="0"><output class="mono" id="tStartO">0:00.0</output><button type="button" class="btn sm" id="tSetS">Use playhead</button></div>
+          <div class="trimrow"><label for="tEnd">End</label><input type="range" id="tEnd" min="0" max="1" step="0.01" value="1"><output class="mono" id="tEndO">0:00.0</output><button type="button" class="btn sm" id="tSetE">Use playhead</button></div>
+          <p class="help" id="tInfo"></p>
+        </div>
+        <div class="pvbar"><button type="button" class="btn pri" id="bDl">Download video</button><button type="button" class="btn" id="bAgain">Record again</button><button type="button" class="btn" id="bDiscard">Discard</button></div>
+        <div class="prog" id="prog" hidden><div><i id="progBar"></i></div><span class="help" id="progTxt"></span><button type="button" class="btn sm" id="progCancel">Cancel</button></div>
+        <p class="help">Trimming saves a new file by playing the chosen part once at normal speed, so a 30-second clip takes about 30 seconds to save. With no trim, your original file downloads instantly and untouched.</p>
+      </div>
+    </div>
+
+    <div class="form">
+      <div class="box">
+        <h3><span>Sources</span></h3>
+        <div class="toggles" style="margin-top:0">
+          <label class="chk"><input type="checkbox" id="oSys"> Include tab or system audio <span class="help" style="margin-left:4px">(choose it when you share)</span></label>
+          <label class="chk"><input type="checkbox" id="oCam"> Webcam bubble</label>
+          <label class="chk"><input type="checkbox" id="oMic"> Microphone</label>
+        </div>
+        <div class="meter" id="meterw" hidden><span class="help">Mic level</span><div class="meterbar"><i id="meter"></i></div></div>
+        <p class="help" id="srcNote" style="margin-top:8px"></p>
+      </div>
+
+      <details class="box opt" id="dCam" open>
+        <summary>Webcam look <span class="optl">Optional</span></summary>
+        <div class="in">
+          <div class="lab2">Shape</div>
+          <div class="seg" id="gShape" role="group" aria-label="Webcam shape"><button type="button" data-v="circle" aria-pressed="true">Circle</button><button type="button" data-v="squircle" aria-pressed="false">Squircle</button><button type="button" data-v="pill" aria-pressed="false">Vertical pill</button></div>
+          <div class="lab2">Corner <span class="help">or drag the bubble on the preview</span></div>
+          <div class="seg" id="gCorner" role="group" aria-label="Webcam corner"><button type="button" data-v="tl" aria-pressed="false">Top left</button><button type="button" data-v="tr" aria-pressed="false">Top right</button><button type="button" data-v="bl" aria-pressed="true">Bottom left</button><button type="button" data-v="br" aria-pressed="false">Bottom right</button></div>
+          <div class="lab2">Size</div>
+          <div class="seg" id="gCamSize" role="group" aria-label="Webcam size"><button type="button" data-v="1" aria-pressed="false">Small</button><button type="button" data-v="2" aria-pressed="true">Medium</button><button type="button" data-v="3" aria-pressed="false">Large</button></div>
+          <div class="toggles"><label class="chk"><input type="checkbox" id="oRing" checked> Border ring</label><label class="chk"><input type="checkbox" id="oMirror" checked> Mirror the webcam</label></div>
+        </div>
+      </details>
+
+      <div class="box">
+        <h3><span>Frame</span></h3>
+        <div class="lab2" style="margin-top:0">Shape of the video</div>
+        <div class="seg" id="gAspect" role="group" aria-label="Aspect ratio"><button type="button" data-v="16:9" aria-pressed="true">16:9 YouTube</button><button type="button" data-v="9:16" aria-pressed="false">9:16 Reels</button><button type="button" data-v="1:1" aria-pressed="false">1:1 Social</button><button type="button" data-v="auto" aria-pressed="false">Match screen</button></div>
+        <div class="lab2">Quality</div>
+        <div class="seg" id="gQual" role="group" aria-label="Quality"><button type="button" data-v="1080" aria-pressed="true">1080p</button><button type="button" data-v="720" aria-pressed="false">720p</button></div>
+        <label class="fl">Padding <output class="mono" id="padO">48 px</output><input type="range" id="rPad" min="0" max="80" step="1" value="48"></label>
+        <label class="fl">Corner radius <output class="mono" id="radO">16 px</output><input type="range" id="rRad" min="0" max="24" step="1" value="16"></label>
+        <div class="lab2">Background</div>
+        <div class="sw bgs" id="gBg" role="group" aria-label="Background"></div>
+        <div class="toggles"><label class="chk"><input type="checkbox" id="oBar"> Browser window bar</label></div>
+        <label class="fl" id="urlw" hidden>Text in the address bar<input type="text" id="tUrl" maxlength="40" placeholder="tinywebapps.in" value="tinywebapps.in"></label>
+      </div>
+
+      <div class="box">
+        <h3><span>Zoom</span></h3>
+        <div class="lab2" style="margin-top:0">Zoom level</div>
+        <div class="seg" id="gZoom" role="group" aria-label="Zoom level"><button type="button" data-v="1.4" aria-pressed="false">1.4x</button><button type="button" data-v="1.75" aria-pressed="true">1.75x</button><button type="button" data-v="2.2" aria-pressed="false">2.2x</button></div>
+        <div class="toggles"><label class="chk"><input type="checkbox" id="oSpot"> Spotlight: dim the surroundings while zoomed</label></div>
+      </div>
+
+      <div class="box">
+        <h3><span>Recording</span></h3>
+        <div class="toggles" style="margin-top:0"><label class="chk"><input type="checkbox" id="oCount" checked> 3-2-1 countdown before recording</label></div>
+        <label class="fl">File format<select id="sFmt"></select></label>
+        <p class="help" id="fmtNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="faq" aria-label="How it works">
+    <h2>How it works</h2>
+    <h3>1. Pick a source</h3>
+    <p>Press Share screen and choose a screen, window or tab. Turn on the webcam bubble and the microphone if you want them. No screen to share? Try demo mode, which records an animated sample page so you can test everything.</p>
+    <h3>2. Frame it</h3>
+    <p>FrameDrop draws your screen onto a canvas with a background, padding, rounded corners, a soft shadow and an optional browser bar. Choose 16:9, 9:16 for Reels and Shorts (the screen and webcam stack together), 1:1 or match your screen. Drag the webcam bubble anywhere on the preview.</p>
+    <h3>3. Zoom while you record</h3>
+    <p>Click the preview to ease into 1.4x, 1.75x or 2.2x on that spot, and click again to ease out. A web page cannot see your mouse outside its own tab, so zoom is driven from this page: click the preview, press Z, or open the small floating controls window (Chrome and Edge) and zoom from there while you present.</p>
+    <h3>4. Record, trim and download</h3>
+    <p>Press Start recording. When you stop, you can play it back, trim the start and end, and download it as MP4 or WebM, with no watermark.</p>
+    <h3>Why does the recording freeze when I switch windows?</h3>
+    <p>Browsers slow down a tab that is hidden. FrameDrop keeps drawing from a background timer, which works in most cases, but the most reliable way to record is to share a different window or tab and use the floating controls window. Do a short test recording first.</p>
+  </section>
+
+</main>
+<footer class="legal">
+  <div class="legal-grid">
+    <section><h2>Privacy</h2><p>Your screen, webcam and microphone are used only inside this browser tab. Recordings are made and kept in memory on your device, are never uploaded, and are gone when you close or reload the page. The page sets no cookies, runs no ads and has no visitor tracking. The only thing stored on your device is your light or dark theme choice. The server that hosts the page may keep standard access logs, such as your IP address.</p></section>
+    <section><h2>Terms of use</h2><p>FrameDrop is provided as is, without warranty of any kind. You are responsible for what you record: make sure you have the right to capture the screen, people, voices and content in your video, and do not share passwords or private information by accident. Recordings can be lost if a browser tab crashes, so do a short test before an important take. The maker is not liable for lost recordings or for any use of the videos you make.</p></section>
+    <section><h2>Credits</h2><p>AI did the heavy lifting. Ashish Narayan turned the lights on. &copy; 2026 tinywebapps.in. Typefaces are Fraunces, Instrument Sans and JetBrains Mono (SIL Open Font License). Everything else is built on standard browser features.</p></section>
+  </div>
+  <div class="legal-base">
+    <div class="legal-text">
+      <p class="credit">AI did the heavy lifting. <a href="https://www.instagram.com/ashish.narayann/" target="_blank" rel="noopener noreferrer">Ashish Narayan</a> turned the lights on.</p>
+      <p>&copy; 2026 <a href="../">tinywebapps.in</a>. All rights reserved in the original design, text and code of this site. The typefaces remain the property of their respective authors and are used under their own licences, reproduced below under &ldquo;Open-source licences&rdquo;. Photos you process remain yours, and no claim is made over them. No part of this site may be copied or redistributed without permission, except as those licences allow.</p>
+      <div class="tiger" style="margin-top:4px"><a href="https://savethetiger.site/" target="_blank" rel="noopener" aria-label="I protect tigers — Save the Tigers" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:#0B130E;border:1px solid #1F3A2A;color:#EAF2EC;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1;text-decoration:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true" style="display:block;flex:none"><g fill="#FF9A1F"><ellipse cx="13" cy="27" rx="5.2" ry="7.2" transform="rotate(-24 13 27)"/><ellipse cx="25" cy="16" rx="5.4" ry="7.8" transform="rotate(-9 25 16)"/><ellipse cx="39" cy="16" rx="5.4" ry="7.8" transform="rotate(9 39 16)"/><ellipse cx="51" cy="27" rx="5.2" ry="7.2" transform="rotate(24 51 27)"/><path d="M32 29 C41 29 49 37 49 46 C49 53 43.5 56.5 38 54.5 C34.5 53.3 29.5 53.3 26 54.5 C20.5 56.5 15 53 15 46 C15 37 23 29 32 29 Z"/></g><path d="M17 41 Q24 43 28 50 M47 41 Q40 43 36 50" stroke="#0B130E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>I PROTECT TIGERS</span></a></div>
+    </div>
+    <span class="share" role="group" aria-label="Share FrameDrop"><span class="lbl">Share</span>
+    <a class="sb" id="shWa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.9 9.9 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.52 3.45A11.8 11.8 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.4z"/></svg></a>
+    <a class="sb" id="shX" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)" title="Share on X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zM17.61 20.65h2.04L6.49 3.24H4.3z"/></svg></a>
+    <button class="sb" id="shIg" type="button" aria-label="Share on Instagram" title="Share on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+    <span class="snote" id="shNote" role="status" aria-live="polite"></span>
+  </span>
+  </div>
+  
+<details class="licenses"><summary>Open-source licences</summary><div class="licenses-body">
+<div><h3>Fraunces: SIL Open Font License 1.1</h3><p class="src">https://github.com/undercasetype/Fraunces</p><pre>Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
+<div><h3>Instrument Sans: SIL Open Font License 1.1</h3><p class="src">https://github.com/Instrument/instrument-sans</p><pre>Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
+<div><h3>JetBrains Mono: SIL Open Font License 1.1</h3><p class="src">https://github.com/JetBrains/JetBrainsMono</p><pre>Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></div>
+  </div></details>
+</footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const vs=document.createElement('video'),vc=document.createElement('video');
+for(const v of[vs,vc]){v.muted=true;v.playsInline=true;v.autoplay=true}
+/* ---------- state ---------- */
+const S={aspect:'16:9',quality:'1080',bg:'paper',custom:'#6d5efc',shape:'circle',corner:'bl',camSize:2,camPos:null,zoomLv:1.75,
+  mode:'idle',screen:null,cam:null,mic:null,demo:false,rec:null,chunks:[],recMs:0,recT0:0,paused:false,blob:null,blobType:'',dur:0,
+  z:1,cx:.5,cy:.5,tz:1,tcx:.5,tcy:.5,L:null,ac:null,dest:null,analyser:null,counting:false,exporting:null,pip:null};
+const msgEl=$('msg');
+function msg(t,err){msgEl.textContent=t||'';msgEl.classList.toggle('err',!!err)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ev2=n=>Math.max(2,Math.round(n/2)*2);
+/* ---------- backgrounds ---------- */
+const BG={
+ paper:{css:'linear-gradient(135deg,#f6efe2,#e9dcc5)',dark:false,draw:(c,W,H)=>{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f6efe2');g.addColorStop(1,'#e6d8bf');c.fillStyle=g;c.fillRect(0,0,W,H)},n:'Warm Editorial Paper'},
+ slate:{css:'linear-gradient(135deg,#0f172a,#334155)',dark:true,draw:(c,W,H)=>{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f172a');g.addColorStop(1,'#334155');c.fillStyle=g;c.fillRect(0,0,W,H)},n:'Midnight Slate'},
+ mesh:{css:'radial-gradient(at 20% 20%,#7c6cff,transparent 55%),radial-gradient(at 80% 30%,#d946ef,transparent 50%),#1e1b4b',dark:true,draw:(c,W,H)=>{c.fillStyle='#1e1b4b';c.fillRect(0,0,W,H);for(const[x,y,r,col]of[[.15,.15,.75,'rgba(124,108,255,.9)'],[.85,.25,.65,'rgba(217,70,239,.65)'],[.5,.95,.8,'rgba(56,189,248,.5)']]){const g=c.createRadialGradient(W*x,H*y,0,W*x,H*y,Math.max(W,H)*r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}},n:'Mesh Indigo'},
+ peach:{css:'linear-gradient(135deg,#ffcfa0,#ff7e9d)',dark:false,draw:(c,W,H)=>{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd3a5');g.addColorStop(1,'#ff7e9d');c.fillStyle=g;c.fillRect(0,0,W,H)},n:'Sunset Peach'},
+ emerald:{css:'radial-gradient(at 25% 20%,#34d399,transparent 60%),#064e3b',dark:true,draw:(c,W,H)=>{c.fillStyle='#064e3b';c.fillRect(0,0,W,H);let g=c.createRadialGradient(W*.2,H*.15,0,W*.2,H*.15,Math.max(W,H)*.8);g.addColorStop(0,'rgba(52,211,153,.85)');g.addColorStop(1,'rgba(52,211,153,0)');c.fillStyle=g;c.fillRect(0,0,W,H);g=c.createRadialGradient(W*.9,H*.95,0,W*.9,H*.95,Math.max(W,H)*.6);g.addColorStop(0,'rgba(20,184,166,.5)');g.addColorStop(1,'rgba(20,184,166,0)');c.fillStyle=g;c.fillRect(0,0,W,H)},n:'Emerald Glass'},
+ white:{css:'#ffffff',dark:false,draw:(c,W,H)=>{c.fillStyle='#fff';c.fillRect(0,0,W,H)},n:'Pure White'},
+ black:{css:'#000000',dark:true,draw:(c,W,H)=>{c.fillStyle='#000';c.fillRect(0,0,W,H)},n:'Pure Black'},
+ custom:{css:'',dark:false,draw:(c,W,H)=>{c.fillStyle=S.custom;c.fillRect(0,0,W,H)},n:'Custom colour'}
+};
+const bgBox=$('gBg');
+for(const k of Object.keys(BG)){
+ if(k==='custom'){const l=document.createElement('label');l.className='cust';l.title='Custom colour';l.innerHTML='<input type="color" id="cBg" value="#6d5efc" aria-label="Custom background colour">';bgBox.appendChild(l);
+  l.querySelector('input').addEventListener('input',e=>{S.custom=e.target.value;setBg('custom')});continue}
+ const b=document.createElement('button');b.type='button';b.dataset.v=k;b.title=BG[k].n;b.setAttribute('aria-label',BG[k].n);b.style.background=BG[k].css;b.setAttribute('aria-pressed',k===S.bg);b.addEventListener('click',()=>setBg(k));bgBox.appendChild(b);
+}
+function setBg(k){S.bg=k;for(const b of bgBox.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===k);bgBox.querySelector('.cust').classList.toggle('on',k==='custom')}
+/* ---------- segmented controls ---------- */
+function seg(id,cb){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);cb(b.dataset.v)})}
+seg('gShape',v=>S.shape=v);
+seg('gCorner',v=>{S.corner=v;S.camPos=null});
+seg('gCamSize',v=>S.camSize=+v);
+seg('gAspect',v=>{S.aspect=v;sizeCanvas()});
+seg('gQual',v=>{S.quality=v;sizeCanvas()});
+seg('gZoom',v=>{S.zoomLv=+v;if(S.tz>1)S.tz=S.zoomLv});
+function sliders(){
+ $('rPad').addEventListener('input',e=>$('padO').textContent=e.target.value+' px');
+ $('rRad').addEventListener('input',e=>$('radO').textContent=e.target.value+' px');
+}
+sliders();
+$('oBar').addEventListener('change',e=>$('urlw').hidden=!e.target.checked);
+/* ---------- canvas size ---------- */
+function srcDims(){const s=srcEl();return s?{w:s.w,h:s.h}:{w:1920,h:1080}}
+function sizeCanvas(){
+ if(S.mode==='recording'||S.mode==='countdown')return;
+ const q=S.quality==='720'?720:1080;let W,H;
+ if(S.aspect==='16:9'){W=q*16/9;H=q}else if(S.aspect==='9:16'){W=q;H=q*16/9}else if(S.aspect==='1:1'){W=q;H=q}
+ else{const d=srcDims(),r=d.w/d.h;if(r>=1){W=q*r;H=q}else{W=q;H=q/r}const m=Math.max(W,H);if(m>2560){W*=2560/m;H*=2560/m}}
+ W=ev2(W);H=ev2(H);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ $('badgeRes').textContent=W+' x '+H+' · 60 fps';
+}
+/* ---------- sources ---------- */
+let demoCv=null,avCv=null;
+function srcEl(){
+ if(S.demo)return{el:demoCv,w:demoCv.width,h:demoCv.height,ok:true};
+ if(S.screen&&vs.videoWidth)return{el:vs,w:vs.videoWidth,h:vs.videoHeight,ok:vs.readyState>=2};
+ return null;
+}
+function camEl(){
+ if(!$('oCam').checked)return null;
+ if(S.cam&&vc.videoWidth)return{el:vc,w:vc.videoWidth,h:vc.videoHeight,mirror:$('oMirror').checked};
+ if(S.demo)return{el:avCv,w:avCv.width,h:avCv.height,mirror:false};
+ return null;
+}
+function demoInit(){
+ demoCv=document.createElement('canvas');demoCv.width=1600;demoCv.height=900;
+ avCv=document.createElement('canvas');avCv.width=400;avCv.height=400;
+}
+demoInit();
+function drawDemo(t){
+ const c=demoCv.getContext('2d'),W=1600,H=900;
+ c.fillStyle='#f4f5f8';c.fillRect(0,0,W,H);
+ c.fillStyle='#fff';c.fillRect(0,0,W,70);c.fillStyle='#e5e7ee';c.fillRect(0,70,W,2);
+ c.fillStyle='#6d5efc';c.beginPath();c.roundRect(30,18,36,36,10);c.fill();
+ c.fillStyle='#1a1b22';c.font='600 26px system-ui,sans-serif';c.fillText('Acme Dashboard',80,46);
+ for(let i=0;i<4;i++){c.fillStyle=i===0?'#1a1b22':'#7b7f8c';c.font='500 20px system-ui,sans-serif';c.fillText(['Overview','Reports','Customers','Settings'][i],820+i*150,44)}
+ c.fillStyle='#fff';c.fillRect(0,72,260,H-72);
+ for(let i=0;i<7;i++){c.fillStyle=i===1?'rgba(109,94,252,.14)':'#fff';c.beginPath();c.roundRect(20,100+i*58,220,44,10);c.fill();c.fillStyle=i===1?'#4c3fd6':'#6b6f7c';c.font='500 19px system-ui,sans-serif';c.fillText(['Home','Revenue','Orders','Products','Team','Billing','Help'][i],44,129+i*58)}
+ const cards=[['Revenue','$48,290','#6d5efc'],['Orders','1,284','#10b981'],['Visitors','32.4k','#f59e0b']];
+ cards.forEach((k,i)=>{const x=300+i*430;c.fillStyle='#fff';c.beginPath();c.roundRect(x,110,400,160,18);c.fill();c.fillStyle='#7b7f8c';c.font='500 20px system-ui,sans-serif';c.fillText(k[0],x+26,156);c.fillStyle='#1a1b22';c.font='600 48px system-ui,sans-serif';c.fillText(k[1],x+26,224);c.fillStyle=k[2];c.beginPath();c.roundRect(x+300,134,72,8,4);c.fill()});
+ c.fillStyle='#fff';c.beginPath();c.roundRect(300,300,880,560,18);c.fill();
+ c.strokeStyle='#e5e7ee';c.lineWidth=1;for(let i=0;i<6;i++){c.beginPath();c.moveTo(340,360+i*86);c.lineTo(1140,360+i*86);c.stroke()}
+ c.strokeStyle='#6d5efc';c.lineWidth=5;c.lineJoin='round';c.beginPath();
+ for(let i=0;i<=40;i++){const x=340+i*20,y=600-Math.sin(i*.35+t*1.2)*90-Math.sin(i*.9+t)*30-i*3;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+ c.strokeStyle='#10b981';c.beginPath();for(let i=0;i<=40;i++){const x=340+i*20,y=700-Math.cos(i*.3+t*.8)*60-i*2;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+ c.fillStyle='#fff';c.beginPath();c.roundRect(1210,300,290,560,18);c.fill();
+ for(let i=0;i<6;i++){c.fillStyle='#e9ebf3';c.beginPath();c.arc(1250,350+i*86,22,0,7);c.fill();c.fillStyle='#1a1b22';c.fillRect(1290,336+i*86,150-(i%3)*30,12);c.fillStyle='#c9cdd9';c.fillRect(1290,360+i*86,100,10)}
+ const mx=900+Math.cos(t*.7)*420,my=480+Math.sin(t*.9)*260;
+ c.fillStyle='#111';c.beginPath();c.moveTo(mx,my);c.lineTo(mx+4,my+34);c.lineTo(mx+13,my+25);c.lineTo(mx+25,my+30);c.closePath();c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+ const a=avCv.getContext('2d');const g=a.createLinearGradient(0,0,400,400);g.addColorStop(0,'#ffb88c');g.addColorStop(1,'#de6262');a.fillStyle=g;a.fillRect(0,0,400,400);
+ const bob=Math.sin(t*2)*6;a.fillStyle='#fde7d3';a.beginPath();a.ellipse(200,190+bob,92,108,0,0,7);a.fill();
+ a.fillStyle='#3b2a24';a.beginPath();a.ellipse(200,110+bob,100,58,0,Math.PI,0);a.fill();
+ const blink=(t%3.2)>3.05?1:9;a.fillStyle='#222';a.beginPath();a.ellipse(166,190+bob,8,blink,0,0,7);a.ellipse(234,190+bob,8,blink,0,0,7);a.fill();
+ a.strokeStyle='#a3473c';a.lineWidth=6;a.lineCap='round';a.beginPath();a.arc(200,226+bob,28,.2,Math.PI-.2);a.stroke();
+ a.fillStyle='#6d5efc';a.beginPath();a.ellipse(200,400,150,90,0,Math.PI,0);a.fill();
+}
+/* ---------- layout and draw ---------- */
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):(c.moveTo(x+r,y),c.arcTo(x+w,y,x+w,y+h,r),c.arcTo(x+w,y+h,x,y+h,r),c.arcTo(x,y+h,x,y,r),c.arcTo(x,y,x+w,y,r),c.closePath())}
+function camDims(base){
+ const d=[.17,.23,.31][S.camSize-1]*Math.min(cv.width,cv.height)*(cv.width<cv.height?1.25:1);
+ return S.shape==='pill'?{w:d*.72,h:d*1.2}:{w:d,h:d};
+}
+function layout(){
+ const W=cv.width,H=cv.height,base=Math.min(W,H)/1080;
+ const pad=+$('rPad').value*base,rad=+$('rRad').value*base;
+ const ce=camEl();const stacked=S.aspect==='9:16'&&!!ce;
+ const cd=ce?camDims(base):null;
+ let area={x:pad,y:pad,w:W-2*pad,h:H-2*pad};
+ let cam=null;
+ if(ce){
+  if(stacked){const d={w:Math.min(cd.w,W*.5),h:cd.h};const gap=Math.max(26*base,pad*.5);
+   area.h=H-2*pad-d.h-gap;cam={x:(W-d.w)/2,y:H-pad-d.h,w:d.w,h:d.h};if(area.h<H*.2){area.h=H*.2}}
+  else if(S.camPos){cam={x:clamp(S.camPos.x*W-cd.w/2,0,W-cd.w),y:clamp(S.camPos.y*H-cd.h/2,0,H-cd.h),w:cd.w,h:cd.h}}
+  else{const m=30*base;cam={x:S.corner[1]==='l'?m:W-m-cd.w,y:S.corner[0]==='t'?m:H-m-cd.h,w:cd.w,h:cd.h}}
+ }
+ const s=srcDims(),bar=$('oBar').checked?46*base:0;
+ const f=Math.max(.01,Math.min(area.w/s.w,(area.h-bar)/s.h));
+ const cw=s.w*f,ch=s.h*f,wh=ch+bar;
+ const wx=area.x+(area.w-cw)/2,wy=area.y+(area.h-wh)/2;
+ return{W,H,base,pad,rad,stacked,cam,ce,win:{x:wx,y:wy,w:cw,h:wh},content:{x:wx,y:wy+bar,w:cw,h:ch},bar};
+}
+const layer=document.createElement('canvas');let layerKey='';
+function camPath(c2,c){if(S.shape==='circle'){c2.beginPath();c2.ellipse(c.x+c.w/2,c.y+c.h/2,c.w/2,c.h/2,0,0,7)}else if(S.shape==='squircle')rr(c2,c.x,c.y,c.w,c.h,c.w*.3);else rr(c2,c.x,c.y,c.w,c.h,c.w/2)}
+function drawCam(L){
+ const c=L.cam,ce=L.ce;if(!c||!ce)return;
+ ctx.save();
+ const path=()=>camPath(ctx,c);
+ path();ctx.clip();
+ const k=Math.max(c.w/ce.w,c.h/ce.h),dw=ce.w*k,dh=ce.h*k;
+ if(ce.mirror){ctx.translate(c.x+c.w/2,0);ctx.scale(-1,1);ctx.translate(-(c.x+c.w/2),0)}
+ try{ctx.drawImage(ce.el,c.x+(c.w-dw)/2,c.y+(c.h-dh)/2,dw,dh)}catch(e){}
+ ctx.restore();
+ if($('oRing').checked){ctx.save();ctx.lineWidth=Math.max(3,5*L.base);ctx.strokeStyle='#fff';camPath(ctx,c);ctx.stroke();ctx.restore()}
+}
+function render(now){
+ const L=layout();S.L=L;const W=L.W,H=L.H;
+ const sr=srcEl();
+ const w=L.win,ct=L.content,dark=BG[S.bg].dark&&S.bg!=='black';
+ const key=[W,H,S.bg,S.bg==='custom'?S.custom:'',!!sr,w.x|0,w.y|0,w.w|0,w.h|0,L.rad|0,L.cam?[L.cam.x|0,L.cam.y|0,L.cam.w|0,L.cam.h|0,S.shape]:0].join();
+ if(key!==layerKey){layerKey=key;if(layer.width!==W||layer.height!==H){layer.width=W;layer.height=H}
+  const c=layer.getContext('2d');c.clearRect(0,0,W,H);BG[S.bg].draw(c,W,H);
+  if(sr){c.save();if(S.bg!=='black'){c.shadowColor='rgba(0,0,0,'+(dark?.55:.32)+')';c.shadowBlur=50*L.base;c.shadowOffsetY=18*L.base}rr(c,w.x,w.y,w.w,w.h,L.rad);c.fillStyle='#111';c.fill();c.restore()}
+  if(L.cam&&L.ce){const cm=L.cam;c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=26*L.base;c.shadowOffsetY=8*L.base;camPath(c,cm);c.fillStyle='#222';c.fill();c.restore()}
+ }
+ ctx.drawImage(layer,0,0);
+ if(sr){
+  ctx.save();rr(ctx,w.x,w.y,w.w,w.h,L.rad);ctx.clip();
+  if(L.bar){
+   ctx.fillStyle='#ececf0';ctx.fillRect(w.x,w.y,w.w,L.bar);ctx.fillStyle='#d2d3d9';ctx.fillRect(w.x,w.y+L.bar-1,w.w,1);
+   const b=L.base,cy=w.y+L.bar/2;[['#ff5f57',22],['#febc2e',44],['#28c840',66]].forEach(([col,dx])=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(w.x+dx*b,cy,7*b,0,7);ctx.fill()});
+   const uw=Math.min(w.w*.5,560*b),ux=w.x+(w.w-uw)/2;ctx.fillStyle='#fff';rr(ctx,ux,cy-14*b,uw,28*b,9*b);ctx.fill();
+   ctx.fillStyle='#55565e';ctx.font='500 '+Math.round(15*b)+'px "Instrument Sans",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText($('tUrl').value||'',w.x+w.w/2,cy+1);ctx.textAlign='left'}
+  ctx.beginPath();ctx.rect(ct.x,ct.y,ct.w,ct.h);ctx.clip();
+  if(sr.ok){const z=S.z,cx=clamp(S.cx,.5/z,1-.5/z),cy=clamp(S.cy,.5/z,1-.5/z);
+   try{ctx.drawImage(sr.el,(cx-.5/z)*sr.w,(cy-.5/z)*sr.h,sr.w/z,sr.h/z,ct.x,ct.y,ct.w,ct.h)}catch(e){}
+   if($('oSpot').checked&&z>1.02){const a=clamp((z-1)/(S.zoomLv-1),0,1);const tz=S.tz>1?S.tz:z;
+    const px=ct.x+((S.tcx-(cx-.5/z))*z)*ct.w,py=ct.y+((S.tcy-(cy-.5/z))*z)*ct.h;
+    const R=Math.max(ct.w,ct.h)*.55;const g=ctx.createRadialGradient(px,py,R*.12,px,py,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(.6*a)+')');ctx.fillStyle=g;ctx.fillRect(ct.x,ct.y,ct.w,ct.h)}
+  }else{ctx.fillStyle='#16181b';ctx.fillRect(ct.x,ct.y,ct.w,ct.h)}
+  ctx.restore();
+ }
+ drawCam(L);
+}
+/* ---------- zoom ---------- */
+function zoomAt(u,v){
+ if(!srcEl())return;
+ if(S.tz>1.001){S.tz=1;S.tcx=.5;S.tcy=.5;return updZ()}
+ const z=S.zoomLv;S.tz=z;S.tcx=clamp(u,.5/z,1-.5/z);S.tcy=clamp(v,.5/z,1-.5/z);updZ();
+}
+function zoomOut(){if(S.tz>1){S.tz=1;S.tcx=.5;S.tcy=.5;updZ()}}
+function updZ(){$('zhud').hidden=!(S.tz>1||S.z>1.02);}
+function stepZoom(dt){
+ const k=1-Math.exp(-dt*7.5);
+ S.z+=(S.tz-S.z)*k;S.cx+=(S.tcx-S.cx)*k;S.cy+=(S.tcy-S.cy)*k;
+ if(Math.abs(S.z-S.tz)<.001)S.z=S.tz;
+ $('zlev').textContent=S.z.toFixed(2)+'x';$('zhud').hidden=S.z<1.02&&S.tz<=1;
+}
+/* pointer: zoom click or drag the webcam bubble */
+let drag=null;
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*cv.width,y:(e.clientY-r.top)/r.height*cv.height}}
+cv.addEventListener('pointerdown',e=>{
+ if(!srcEl())return;const p=pt(e),L=S.L;
+ drag={p0:p,moved:false,cam:false};
+ if(L&&L.cam&&!L.stacked&&p.x>=L.cam.x&&p.x<=L.cam.x+L.cam.w&&p.y>=L.cam.y&&p.y<=L.cam.y+L.cam.h){drag.cam=true;drag.off={x:p.x-(L.cam.x+L.cam.w/2),y:p.y-(L.cam.y+L.cam.h/2)}}
+ cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove',e=>{
+ if(!drag){const L=S.L,p=pt(e);cv.style.cursor=L&&L.cam&&!L.stacked&&p.x>=L.cam.x&&p.x<=L.cam.x+L.cam.w&&p.y>=L.cam.y&&p.y<=L.cam.y+L.cam.h?'grab':(S.tz>1?'zoom-out':'zoom-in');return}
+ const p=pt(e);if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>6*(cv.width/cv.getBoundingClientRect().width))drag.moved=true;
+ if(drag.cam&&drag.moved){S.camPos={x:clamp((p.x-drag.off.x)/cv.width,.05,.95),y:clamp((p.y-drag.off.y)/cv.height,.05,.95)};cv.classList.add('drag')}
+});
+function endDrag(e){
+ if(!drag)return;const d=drag;drag=null;cv.classList.remove('drag');
+ if(d.moved&&d.cam)return;if(d.cam&&!d.moved)return;
+ const L=S.L,p=pt(e),c=L.content;
+ if(p.x<c.x||p.x>c.x+c.w||p.y<c.y||p.y>c.y+c.h){return}
+ const u=(p.x-c.x)/c.w,v=(p.y-c.y)/c.h,z=S.z,cx=clamp(S.cx,.5/z,1-.5/z),cy=clamp(S.cy,.5/z,1-.5/z);
+ zoomAt(cx-.5/z+u/z,cy-.5/z+v/z);
+}
+cv.addEventListener('pointerup',endDrag);
+cv.addEventListener('pointercancel',()=>{drag=null;cv.classList.remove('drag')});
+$('bZoom').addEventListener('click',()=>{if(S.tz>1)zoomOut();else zoomAt(.5,.5)});
+$('bReset').addEventListener('click',zoomOut);
+addEventListener('keydown',e=>{
+ const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='checkbox'&&t.type!=='range')return;
+ if(e.key==='Escape'){if(S.mode==='countdown')cancelCount();else zoomOut()}
+ else if((e.key==='z'||e.key==='Z')&&!e.ctrlKey&&!e.metaKey&&srcEl()){if(S.tz>1)zoomOut();else zoomAt(S.tcx,S.tcy)}
+ else if(S.tz>1&&/^Arrow/.test(e.key)){const z=S.tz,st=.06/z*2;if(e.key==='ArrowLeft')S.tcx-=st;if(e.key==='ArrowRight')S.tcx+=st;if(e.key==='ArrowUp')S.tcy-=st;if(e.key==='ArrowDown')S.tcy+=st;S.tcx=clamp(S.tcx,.5/z,1-.5/z);S.tcy=clamp(S.tcy,.5/z,1-.5/z);e.preventDefault()}
+});
+/* ---------- ticker (worker keeps it running in a background tab) ---------- */
+let cost=0,lastDemo=0,tickT=performance.now(),t0=tickT,ticker=null;
+function tick(){
+ const n=performance.now();if(n-tickT<Math.max(14,cost*1.3))return;const dt=Math.min(.1,(n-tickT)/1000);tickT=n;
+ try{if(S.demo&&n-lastDemo>30){lastDemo=n;drawDemo((n-t0)/1000)}stepZoom(dt);render(n);meterTick();timerTick()}catch(e){console.error(e)}
+ cost=cost*.8+(performance.now()-n)*.2;
+}
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000/60)'],{type:'text/javascript'})));w.onmessage=tick;ticker=w}catch(e){setInterval(tick,1000/60)}
+/* ---------- audio ---------- */
+function audio(){if(!S.ac){S.ac=new(window.AudioContext||window.webkitAudioContext)();S.dest=S.ac.createMediaStreamDestination()}if(S.ac.state==='suspended')S.ac.resume();return S.ac}
+let micNode=null,sysNode=null;
+async function micOn(){
+ try{const ac=audio();S.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
+  micNode=ac.createMediaStreamSource(S.mic);S.analyser=ac.createAnalyser();S.analyser.fftSize=512;micNode.connect(S.analyser);micNode.connect(S.dest);$('meterw').hidden=false;
+ }catch(e){$('oMic').checked=false;msg('Microphone is not available: '+(e&&e.name==='NotAllowedError'?'permission was denied.':'no microphone found.'),true)}
+}
+function micOff(){if(micNode){try{micNode.disconnect()}catch(e){}micNode=null}if(S.mic){S.mic.getTracks().forEach(t=>t.stop());S.mic=null}S.analyser=null;$('meterw').hidden=true;$('meter').style.width='0'}
+$('oMic').addEventListener('change',e=>e.target.checked?micOn():micOff());
+const mbuf=new Uint8Array(512);
+function meterTick(){if(!S.analyser)return;S.analyser.getByteTimeDomainData(mbuf);let m=0;for(const v of mbuf){const d=(v-128)/128;m+=d*d}m=Math.sqrt(m/mbuf.length);$('meter').style.width=Math.min(100,m*320)+'%'}
+async function camOn(){
+ try{S.cam=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:false});vc.srcObject=S.cam;await vc.play().catch(()=>{});
+ }catch(e){console.warn('camOn',e);$('oCam').checked=false;if(S.demo)$('oCam').checked=true;else msg('Webcam is not available: '+(e&&e.name==='NotAllowedError'?'permission was denied.':'no camera found.'),true)}
+}
+function camOff(){if(S.cam){S.cam.getTracks().forEach(t=>t.stop());S.cam=null;vc.srcObject=null}}
+$('oCam').addEventListener('change',e=>{if(e.target.checked){if(!S.demo||navigator.mediaDevices?.getUserMedia)camOn()}else camOff()});
+/* ---------- share / demo ---------- */
+const hasDisplay=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
+if(!hasDisplay){$('nosupport').hidden=false;$('bShare').disabled=true;$('oSys').disabled=true}
+$('demoFromBanner').addEventListener('click',startDemo);
+function setMode(m){
+ S.mode=m;const live=m==='ready'||m==='recording'||m==='countdown'||m==='paused';
+ const rec=m==='recording'||m==='paused';
+ $('empty').hidden=live;
+ $('bShare').hidden=live;$('bDemo').hidden=live;
+ $('bStart').hidden=m!=='ready';$('bPause').hidden=!rec;$('bStop').hidden=!rec;$('timer').hidden=!rec;
+ $('bZoom').hidden=!live;$('bReset').hidden=!live;$('bEnd').hidden=!(m==='ready');
+ $('bPop').hidden=!(live&&'documentPictureInPicture' in window);
+ $('badgeRec').hidden=!rec;
+ for(const id of['gAspect','gQual'])for(const b of $(id).querySelectorAll('button'))b.disabled=rec||m==='countdown';
+ $('sFmt').disabled=rec;
+ $('bPause').textContent=m==='paused'?'Resume':'Pause';
+}
+async function share(){
+ msg('');
+ try{
+  const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60},width:{ideal:3840},height:{ideal:2160}},audio:$('oSys').checked?{echoCancellation:false,noiseSuppression:false}:false,preferCurrentTab:false});
+  S.screen=st;S.demo=false;vs.srcObject=st;await vs.play().catch(()=>{});
+  await new Promise(r=>{if(vs.videoWidth)r();else vs.onloadedmetadata=()=>r();setTimeout(r,1500)});
+  const vt=st.getVideoTracks()[0];vt.addEventListener('ended',()=>onShareEnded());
+  if($('oSys').checked){if(st.getAudioTracks().length){const ac=audio();sysNode=ac.createMediaStreamSource(new MediaStream(st.getAudioTracks()));sysNode.connect(S.dest);$('srcNote').textContent='System audio is on.'}else $('srcNote').textContent='No system audio was shared. In the share dialog, tick "Share tab audio" or "Share system audio".'}
+  else $('srcNote').textContent='';
+  S.z=S.tz=1;S.cx=S.cy=S.tcx=S.tcy=.5;sizeCanvas();setMode('ready');
+  if($('oCam').checked&&!S.cam)camOn();
+  msg('Ready. Frame it how you like, then press Start recording.');
+ }catch(e){msg(e&&e.name==='NotAllowedError'?'Screen sharing was cancelled.':'Could not start screen sharing: '+(e&&e.message||e),true)}
+}
+function startDemo(){
+ stopSource();S.demo=true;S.z=S.tz=1;S.cx=S.cy=S.tcx=S.tcy=.5;sizeCanvas();setMode('ready');
+ if($('oCam').checked&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)camOn();
+ $('srcNote').textContent='Demo mode: an animated sample page, so you can try framing and zoom without sharing your screen.';
+ msg('Demo mode is on. Click the preview to zoom, then record to try the full flow.');
+}
+function stopSource(){
+ if(sysNode){try{sysNode.disconnect()}catch(e){}sysNode=null}
+ if(S.screen){S.screen.getTracks().forEach(t=>t.stop());S.screen=null;vs.srcObject=null}
+ S.demo=false;
+}
+function onShareEnded(){
+ if(S.mode==='recording'||S.mode==='paused')stopRec();
+ stopSource();S.z=S.tz=1;if(S.mode!=='result')setMode('idle');msg('Screen sharing ended.');
+}
+$('bShare').addEventListener('click',share);
+$('bDemo').addEventListener('click',startDemo);
+$('bEnd').addEventListener('click',()=>{stopSource();setMode('idle');msg('')});
+/* ---------- formats ---------- */
+const CANDS=[['MP4 (H.264)','video/mp4;codecs=avc1.640028,mp4a.40.2'],['MP4','video/mp4'],['WebM (VP9)','video/webm;codecs=vp9,opus'],['WebM (VP8)','video/webm;codecs=vp8,opus'],['WebM','video/webm']];
+const FMTS=[];
+(function(){
+ const sel=$('sFmt');let seenMp4=false,seenWebm=false;
+ if(typeof MediaRecorder==='undefined'){sel.innerHTML='<option>Recording not supported</option>';$('fmtNote').textContent='This browser has no MediaRecorder.';return}
+ for(const[n,m]of CANDS){if(!MediaRecorder.isTypeSupported(m))continue;const mp=m.startsWith('video/mp4');if(mp&&seenMp4)continue;if(!mp&&seenWebm)continue;if(mp)seenMp4=true;else seenWebm=true;FMTS.push({n,m})}
+ FMTS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.n;sel.appendChild(o)});
+ const hasMp4=FMTS.some(f=>f.m.startsWith('video/mp4'));
+ $('fmtNote').textContent=hasMp4?'MP4 plays almost everywhere and is the default here. WebM is smaller and good for the web.':'This browser can only record WebM. For an MP4, use Chrome, Edge or Safari, or convert the WebM after downloading.';
+})();
+/* ---------- recording ---------- */
+function fmtT(s){s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function fmtT1(s){s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+(s%60).toFixed(1).padStart(4,'0')}
+function elapsed(){return (S.recMs+(S.paused||!S.recT0?0:performance.now()-S.recT0))/1000}
+function timerTick(){if(S.mode!=='recording'&&S.mode!=='paused')return;const t=fmtT(elapsed());if($('timer').textContent!==t){$('timer').textContent=t;$('badgeT').textContent=t}}
+let cdTimer=null;
+function cancelCount(){clearInterval(cdTimer);$('count').hidden=true;if(S.mode==='countdown')setMode('ready');msg('Countdown cancelled.')}
+function beginRec(){
+ if(typeof MediaRecorder==='undefined'||!FMTS.length){msg('This browser cannot record video.',true);return}
+ if(S.ac&&S.ac.state==='suspended')S.ac.resume();
+ const vstream=cv.captureStream(60);const tracks=[...vstream.getVideoTracks()];
+ if(S.dest&&(S.mic||sysNode))tracks.push(...S.dest.stream.getAudioTracks());
+ const stream=new MediaStream(tracks);
+ const f=FMTS[+$('sFmt').value]||FMTS[0];
+ const bps=S.quality==='720'?5e6:9e6;
+ let mr;try{mr=new MediaRecorder(stream,{mimeType:f.m,videoBitsPerSecond:bps,audioBitsPerSecond:128000})}catch(e){try{mr=new MediaRecorder(stream)}catch(e2){msg('Could not start the recorder.',true);return}}
+ S.chunks=[];S.rec=mr;S.recMs=0;S.paused=false;
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)S.chunks.push(e.data)};
+ mr.onstop=()=>finish(mr.mimeType||f.m);
+ mr.onerror=e=>msg('Recording error: '+(e.error&&e.error.message||'unknown'),true);
+ mr.start(1000);S.recT0=performance.now();setMode('recording');$('timer').textContent='0:00';$('badgeT').textContent='0:00';msg('');
+}
+$('bStart').addEventListener('click',()=>{
+ if(!$('oCount').checked){beginRec();return}
+ setMode('countdown');$('count').hidden=false;let n=3;$('countn').textContent=n;
+ clearInterval(cdTimer);cdTimer=setInterval(()=>{n--;if(n<=0){clearInterval(cdTimer);$('count').hidden=true;beginRec()}else{$('countn').textContent=n;const s=$('countn');s.style.animation='none';void s.offsetWidth;s.style.animation=''}},1000);
+});
+$('bPause').addEventListener('click',()=>{
+ const mr=S.rec;if(!mr)return;
+ if(!S.paused){mr.pause();S.recMs+=performance.now()-S.recT0;S.paused=true;setMode('paused')}
+ else{mr.resume();S.recT0=performance.now();S.paused=false;setMode('recording')}
+});
+function stopRec(){
+ if(!S.rec||S.rec.state==='inactive')return;
+ if(!S.paused)S.recMs+=performance.now()-S.recT0;S.paused=true;S.dur=S.recMs/1000;
+ S.rec.stop();
+}
+$('bStop').addEventListener('click',stopRec);
+function finish(type){
+ S.blob=new Blob(S.chunks,{type:type.split(';')[0]});S.blobType=S.blob.type;S.rec=null;S.chunks=[];
+ if(S.pip)S.pip.close();
+ setMode(srcEl()?'ready':'idle');
+ showResult();
+}
+/* ---------- result, trim, download ---------- */
+const rV=$('rVideo');let rUrl=null,trim={s:0,e:0};
+function showResult(){
+ if(rUrl)URL.revokeObjectURL(rUrl);rUrl=URL.createObjectURL(S.blob);rV.src=rUrl;
+ $('result').hidden=false;
+ const ext=S.blobType.includes('mp4')?'MP4':'WebM';
+ $('rInfo').textContent=ext+' · '+(S.blob.size/1048576).toFixed(1)+' MB';
+ const D=S.dur||0;setTrimRange(D);
+ rV.onloadedmetadata=()=>{if(!isFinite(rV.duration)||rV.duration===0){rV.currentTime=1e7;rV.ontimeupdate=()=>{rV.ontimeupdate=null;if(isFinite(rV.duration)&&rV.duration>0)setTrimRange(rV.duration);rV.currentTime=0}}else setTrimRange(rV.duration)};
+ $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+ const canTrim=!!(rV.captureStream||rV.mozCaptureStream);
+ $('tStart').disabled=$('tEnd').disabled=$('tSetS').disabled=$('tSetE').disabled=!canTrim;
+ $('tInfo').textContent=canTrim?'':'Trimming needs a browser that supports capturing a playing video (Chrome, Edge or Firefox). Your full recording can still be downloaded.';
+ msg('Recording saved in this tab. Nothing was uploaded.');
+}
+function setTrimRange(D){
+ D=Math.max(.1,D);for(const id of['tStart','tEnd']){$(id).max=D}
+ $('tStart').value=0;$('tEnd').value=D;trim={s:0,e:D};trimUI();
+}
+function trimUI(){
+ trim.s=+$('tStart').value;trim.e=+$('tEnd').value;const D=+$('tEnd').max;
+ $('tStartO').textContent=fmtT1(trim.s);$('tEndO').textContent=fmtT1(trim.e);
+ const cut=trim.s>.05||trim.e<D-.05;
+ if(!$('tStart').disabled)$('tInfo').textContent=cut?'Keeping '+fmtT1(trim.e-trim.s)+' of '+fmtT1(D)+'. Downloading will save the trimmed clip.':'Whole recording: '+fmtT1(D)+'.';
+}
+$('tStart').addEventListener('input',()=>{if(+$('tStart').value>+$('tEnd').value-.2)$('tStart').value=Math.max(0,+$('tEnd').value-.2);trimUI();rV.currentTime=+$('tStart').value});
+$('tEnd').addEventListener('input',()=>{if(+$('tEnd').value<+$('tStart').value+.2)$('tEnd').value=Math.min(+$('tEnd').max,+$('tStart').value+.2);trimUI();rV.currentTime=Math.max(0,+$('tEnd').value-.5)});
+$('tSetS').addEventListener('click',()=>{$('tStart').value=Math.min(rV.currentTime,+$('tEnd').value-.2);trimUI()});
+$('tSetE').addEventListener('click',()=>{$('tEnd').value=Math.max(rV.currentTime,+$('tStart').value+.2);trimUI()});
+rV.addEventListener('timeupdate',()=>{if(!rV.paused&&rV.currentTime>=trim.e-.03&&trim.e<+$('tEnd').max-.05){rV.pause();rV.currentTime=trim.e}});
+function fname(ext){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'framedrop-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.'+ext}
+function save(blob){const ext=blob.type.includes('mp4')?'mp4':'webm';const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname(ext);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('bDl').addEventListener('click',async()=>{
+ const D=+$('tEnd').max,cut=trim.s>.05||trim.e<D-.05;
+ if(!cut||$('tStart').disabled){save(S.blob);return}
+ try{const b=await exportTrim(trim.s,trim.e);if(b)save(b)}catch(e){msg('Trimming failed: '+(e&&e.message||e)+'. You can still download the full recording.',true);$('prog').hidden=true}
+});
+$('bAgain').addEventListener('click',()=>{discard(false);if(!srcEl()){msg('Share your screen or try demo mode to record again.')}});
+$('bDiscard').addEventListener('click',()=>discard(true));
+function discard(){S.blob=null;rV.removeAttribute('src');rV.load();if(rUrl){URL.revokeObjectURL(rUrl);rUrl=null}$('result').hidden=true;msg('')}
+function exportTrim(s,e){
+ return new Promise(async(res,rej)=>{
+  const tv=document.createElement('video');tv.playsInline=true;tv.src=rUrl;tv.preload='auto';
+  const ac=audio();let node;
+  const cancel={x:false};S.exporting=cancel;$('prog').hidden=false;$('progBar').style.width='0';$('progTxt').textContent='Saving the trimmed clip…';
+  $('bDl').disabled=true;
+  const done=(v,err)=>{$('bDl').disabled=false;$('prog').hidden=true;S.exporting=null;try{node&&node.disconnect()}catch(x){}tv.pause();tv.removeAttribute('src');err?rej(err):res(v)};
+  try{
+   await new Promise((r,j)=>{tv.onloadedmetadata=r;tv.onerror=()=>j(new Error('cannot read the recording'))});
+   if(!isFinite(tv.duration)){tv.currentTime=1e7;await new Promise(r=>tv.ontimeupdate=()=>{tv.ontimeupdate=null;r()})}
+   tv.currentTime=s;await new Promise(r=>tv.onseeked=()=>{tv.onseeked=null;r()});
+   const cap=(tv.captureStream||tv.mozCaptureStream).call(tv);
+   const out=new MediaStream(cap.getVideoTracks());
+   const adest=ac.createMediaStreamDestination();
+   try{node=ac.createMediaElementSource(tv);node.connect(adest);out.addTrack(adest.stream.getAudioTracks()[0])}catch(x){}
+   const type=S.blobType;let mr;try{mr=new MediaRecorder(out,{mimeType:type,videoBitsPerSecond:S.quality==='720'?5e6:9e6})}catch(x){mr=new MediaRecorder(out)}
+   const ch=[];mr.ondataavailable=ev=>{if(ev.data.size)ch.push(ev.data)};
+   mr.onstop=()=>{if(cancel.x)return done(null);done(new Blob(ch,{type:type}))};
+   const finishUp=()=>{if(mr.state!=='inactive'){tv.pause();mr.stop()}};
+   tv.ontimeupdate=()=>{const p=clamp((tv.currentTime-s)/(e-s),0,1);$('progBar').style.width=(p*100)+'%';$('progTxt').textContent='Saving the trimmed clip… '+Math.round(p*100)+'%';if(cancel.x||tv.currentTime>=e-.03)finishUp()};
+   tv.onended=finishUp;
+   mr.start(500);await tv.play();
+  }catch(x){done(null,x)}
+ });
+}
+$('progCancel').addEventListener('click',()=>{if(S.exporting)S.exporting.x=true;});
+/* ---------- pop-out controls (Document Picture-in-Picture) ---------- */
+$('bPop').addEventListener('click',async()=>{
+ try{
+  if(S.pip){S.pip.close();return}
+  const w=await documentPictureInPicture.requestWindow({width:420,height:150});S.pip=w;
+  w.document.documentElement.dataset.theme=document.documentElement.dataset.theme;
+  for(const st of document.querySelectorAll('style'))w.document.head.appendChild(st.cloneNode(true));
+  const wrap=document.createElement('div');wrap.style.cssText='padding:12px;background:var(--bg);min-height:100vh;display:flex;align-items:center';w.document.body.style.margin='0';w.document.body.appendChild(wrap);
+  const ctl=$('ctl');wrap.appendChild(ctl);
+  w.addEventListener('keydown',e=>{if(e.key==='Escape')zoomOut();if((e.key==='z'||e.key==='Z'))$('bZoom').click()});
+  w.addEventListener('pagehide',()=>{$('ctlwrap').insertBefore($('ctl'),$('bPop'));S.pip=null});
+ }catch(e){msg('Could not open the floating controls window.',true)}
+});
+/* ---------- theme ---------- */
+$('theme').addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=n==='light'?'#f6f3ec':'#0b0c0e';try{localStorage.setItem('framedrop-theme',n)}catch(e){}window.dispatchEvent(new Event('rk-theme'))});
+/* ---------- init ---------- */
+setMode('idle');sizeCanvas();setBg('paper');
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('oCam').disabled=true;$('oMic').disabled=true}
+window.__fd={S,startDemo,render,tick,layout,zoomAt,FMTS,BG};
+})();
+
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body>
+</html>
