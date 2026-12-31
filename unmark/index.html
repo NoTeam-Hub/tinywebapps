@@ -5,8 +5,8 @@
 <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unmark: free watermark remover and AI object remover for photos</title>
-<meta name="keywords" content="free watermark remover online, AI object remover from photo free, remove date stamp from photo in browser">
+<title>Unmark: free AI object remover and date stamp remover for your photos</title>
+<meta name="keywords" content="AI object remover from photo free, remove date stamp from photo in browser">
 <meta name="description" content="Free object remover online: paint over your own date stamp, stray object or draft watermark and AI removes it in your browser. No sign-up, and nothing is uploaded.">
 <link rel="canonical" href="https://tinywebapps.in/unmark/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,14 +16,14 @@
 <meta name="theme-color" content="#0b0c0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiny Web Apps">
-<meta property="og:title" content="Unmark: free watermark remover and AI object remover for photos">
+<meta property="og:title" content="Unmark: free AI object remover and date stamp remover for your photos">
 <meta property="og:description" content="Free object remover online: paint over your own date stamp, stray object or draft watermark and AI removes it in your browser. No sign-up, and nothing is uploaded.">
 <meta property="og:url" content="https://tinywebapps.in/unmark/">
 <meta property="og:image" content="https://tinywebapps.in/og/unmark.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tinywebapps.in/og/unmark.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"Unmark","url":"https://tinywebapps.in/unmark/","description":"Remove watermarks, logos, date stamps and unwanted objects from photos with AI that runs in your browser.","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","availability":"https://schema.org/InStock"},"browserRequirements":"Requires a current browser with JavaScript and WebAssembly","isAccessibleForFree":true,"inLanguage":"en","featureList":["Watermark and object removal","Automatic text finding","Brush and box tools","Before and after comparison"],"image":"https://tinywebapps.in/og/unmark.png","isPartOf":{"@type":"WebSite","name":"Tiny Web Apps","url":"https://tinywebapps.in/"},"publisher":{"@type":"Organization","name":"Tiny Web Apps","url":"https://tinywebapps.in/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"Unmark","url":"https://tinywebapps.in/unmark/","description":"Remove your own date stamps, stray objects and draft watermarks from photos with AI that runs in your browser.","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR","availability":"https://schema.org/InStock"},"browserRequirements":"Requires a current browser with JavaScript and WebAssembly","isAccessibleForFree":true,"inLanguage":"en","featureList":["Date stamp and object removal","Automatic text finding","Brush and box tools","Before and after comparison"],"image":"https://tinywebapps.in/og/unmark.png","isPartOf":{"@type":"WebSite","name":"Tiny Web Apps","url":"https://tinywebapps.in/"},"publisher":{"@type":"Organization","name":"Tiny Web Apps","url":"https://tinywebapps.in/"}}</script>
 <style>
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
 @font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-i.woff2) format("woff2")}
@@ -267,7 +267,7 @@ $('dtlCheck').addEventListener('click',async function(){var b=this;b.disabled=tr
 
 <main>
   <section id="start" class="hero">
-    <p class="kick">Remove watermarks &amp; objects</p>
+    <p class="kick">Remove date stamps &amp; objects</p>
     <h1>Paint it. <em>Gone.</em></h1>
     <p class="sub">Drop a photo, brush over your own date stamp, stray object or draft watermark, and AI fills the gap with what should be there. Use it only on images you own or may legally edit. It runs on your device, so your photo never leaves it.</p>
     <label class="drop" id="drop">
@@ -280,7 +280,7 @@ $('dtlCheck').addEventListener('click',async function(){var b=this;b.disabled=tr
     <div class="alt"><span>No photo handy?</span><button type="button" id="sample">Try the example</button></div>
     <p class="msg" id="msg" role="status"></p>
     <div class="facts">
-      <div><h2>Paint, or let it find text</h2><p>Brush over the mark, or press Find text to mark watermark words for you.</p></div>
+      <div><h2>Paint, or let it find text</h2><p>Brush over the mark, or press Find text to mark text such as a date stamp for you.</p></div>
       <div><h2>Fills, doesn't blur</h2><p>The AI rebuilds textures, edges and patterns behind the mark.</p></div>
       <div><h2>Stays on your device</h2><p>No upload, no account, no watermark of ours on the result.</p></div>
     </div>
@@ -731,7 +731,7 @@ $('dtlCheck').addEventListener('click',async function(){var b=this;b.disabled=tr
   /* ---------- share ---------- */
   (function () {
     const SITE = 'https://tinywebapps.in/unmark/', web = /^https?:$/.test(location.protocol), url = web ? location.origin + location.pathname : SITE;
-    const text = 'Unmark: paint over a watermark or object and AI removes it on your device. Free, no sign-up.';
+    const text = 'Unmark: paint over a date stamp or object and AI removes it on your device. Free, no sign-up.';
     $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
     $('#shX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
     const note = $('#shNote'); let t; const flash = (m) => { note.textContent = m; clearTimeout(t); t = setTimeout(() => { note.textContent = ''; }, 4500); };
