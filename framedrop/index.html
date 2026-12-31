@@ -282,15 +282,16 @@ details.opt>.in{padding:0 18px 18px}
   </div>
 </header>
 <style id="dtl-css">
-.dtlb{font:500 12.5px/1 inherit;font-family:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 26%,transparent);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
-.dtlb:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
-.dtlb:disabled{opacity:.5;cursor:default}
-#dtl{max-width:1240px;width:calc(100% - 2*clamp(16px,4vw,44px));margin:0 auto 18px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;padding:14px 16px;background:color-mix(in srgb,currentColor 5%,transparent);display:grid;gap:10px}
+.dtlb{border:1px solid var(--line);color:var(--ink);background:transparent;font:400 12px var(--mono,ui-monospace,Consolas,monospace);padding:5px 11px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.dtlb:hover:not(:disabled){border-color:var(--ink)}
+.dtlb:disabled{opacity:.5;cursor:wait}
+#dtl{max-width:1240px;width:calc(100% - 2*clamp(16px,4vw,44px));margin:0 auto 18px;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--panel);color:var(--ink);display:grid;gap:10px}
 #dtl[hidden]{display:none}
 #dtl .rh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 #dtl .rh div{display:flex;gap:8px;flex-wrap:wrap}
-#dtl textarea{width:100%;min-height:220px;resize:vertical;font:400 12px/1.5 ui-monospace,"JetBrains Mono",Consolas,monospace;color:inherit;background:color-mix(in srgb,currentColor 4%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;padding:10px;box-sizing:border-box}
-#dtl .hint{font-size:12.5px;opacity:.7;margin:0}
+#dtl .rh strong{font-weight:600;font-size:15px}
+#dtl textarea{width:100%;min-height:220px;resize:vertical;font:400 12px/1.5 var(--mono,ui-monospace,Consolas,monospace);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;box-sizing:border-box}
+#dtl .hint{font-size:12.5px;color:var(--dim,var(--mut,inherit));margin:0}
 </style>
 <section id="dtl" hidden aria-label="FrameDrop report"><div class="rh"><strong>FrameDrop report</strong><div><button type="button" class="dtlb" id="dtlCheck">Check files</button><button type="button" class="dtlb" id="dtlCopy">Copy</button><button type="button" class="dtlb" id="dtlClose">Close</button></div></div><textarea id="dtlText" readonly rows="14" spellcheck="false" aria-label="FrameDrop report text"></textarea><p class="hint">The report lists your browser, what it can do for FrameDrop, the files this page needs and any error. It contains no video, audio or screen content.</p></section>
 <script>
