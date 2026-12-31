@@ -221,6 +221,15 @@ footer.legal .snote,footer.legal .share-note{flex-basis:100%;min-height:0;margin
 footer.legal .snote:empty,footer.legal .share-note:empty{display:none}
 footer.legal .lic-sum{margin:0;font-size:12px;line-height:1.65;max-width:none;text-align:left}
 footer.legal .legal-grid a,footer.legal .lgl-more a,footer.legal .copyright a,footer.legal .rights a,footer.legal .lic-sum a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer.legal .ft-nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0;font-size:12.5px;line-height:1.7}
+footer.legal .ft-nav strong{margin-right:6px;font-weight:600;color:var(--ink,inherit)}
+footer.legal .ft-nav a{color:inherit;text-decoration:none;white-space:nowrap}
+footer.legal .ft-nav a:hover,footer.legal .ft-nav a[aria-current]{color:var(--ink,inherit);text-decoration:underline;text-underline-offset:3px}
+footer.legal .lgl-tag{margin:0;font-size:13px}
+footer.legal .lgl-tag a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer.legal .visits{margin:0;font-size:12px;white-space:nowrap}
+footer.legal .visits[hidden]{display:none}
+footer.legal .keep{margin:0}
 @media(max-width:860px){
  footer.legal .legal-grid{grid-template-columns:minmax(0,1fr);gap:20px}
  footer.legal .legal-base{grid-template-columns:minmax(0,1fr)}
@@ -319,6 +328,7 @@ footer.legal .legal-grid a,footer.legal .lgl-more a,footer.legal .copyright a,fo
     <section><h2>Credits</h2><p>Detail rebuilding uses the Real-ESRGAN general model (realesr-general-x4v3) and, in Better quality mode, the Real-ESRGAN x4plus model (RRDBNet), both BSD-3-Clause, by Xintao Wang and colleagues, converted to ONNX for this site, and ONNX Runtime Web (MIT). Typefaces are Fraunces, Instrument Sans and JetBrains Mono (SIL Open Font License). The example image was created for this site. Polish is an independent project and is not affiliated with or endorsed by any other photo-enhancement service.</p></section>
   </div>
   <p class="lgl-more">The full <a href="../terms/">Terms of Use</a>, <a href="../privacy/">Privacy Policy</a> and <a href="../disclaimer/">Disclaimers</a> also apply, including the acceptable-use rules, indemnity, governing law (India, courts at New Delhi) and the Grievance Officer&rsquo;s contact details.</p>
+  <nav class="ft-nav" aria-label="All tools"><strong>Free tools:</strong> <a href="../upright/">Upright</a> <a href="../clearcut/">Clearcut</a> <a href="../verbatim/">Verbatim</a> <a href="../stillreel/">Stillreel</a> <a href="../tailorly/">The Tailorly</a> <a href="../enhance/" aria-current="page">Polish</a> <a href="../docsmith/">Docsmith</a> <a href="../unmark/">Unmark</a> <a href="../redactly/">Redactly</a> <a href="../rupeekit/">RupeeKit</a> <a href="../framedrop/">FrameDrop</a></nav>
   <div class="legal-base">
     <div class="legal-text">
       <p class="credit">AI did the heavy lifting. <a href="https://www.instagram.com/ashish.narayann/" target="_blank" rel="noopener noreferrer">Ashish Narayan</a> turned the lights on.</p>
