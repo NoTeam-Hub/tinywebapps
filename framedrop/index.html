@@ -262,6 +262,10 @@ details.opt>.in{padding:0 18px 18px}
 .pvbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .pvbar .btn{width:auto;flex:1 1 140px}
 .bgs label.cust{display:block;flex:none}
+.empty b{color:#1d1f1c}
+.empty small{color:#55534d}
+.empty .ic{background:rgba(5,36,43,.12);color:#0a6a80}
+.hud{z-index:2}
 
 </style>
 </head>
@@ -294,7 +298,7 @@ details.opt>.in{padding:0 18px 18px}
           <small>Share a screen, window or tab, or try the animated demo.</small>
         </div>
         <div class="count" id="count" hidden><span id="countn">3</span></div>
-        <div class="hud"><span class="badge" id="badgeRes">1920 x 1080 · 60 fps</span><span class="badge rec" id="badgeRec" hidden><i></i><span id="badgeT">00:00</span></span></div>
+        <div class="hud"><span class="badge" id="badgeRes" hidden>1920 x 1080 · 60 fps</span><span class="badge rec" id="badgeRec" hidden><i></i><span id="badgeT">00:00</span></span></div>
         <div class="zhud" id="zhud" hidden>Zoom <span id="zlev">1.0x</span></div>
       </div>
       <div class="ctlwrap">
@@ -948,7 +952,7 @@ $('demoFromBanner').addEventListener('click',startDemo);
 function setMode(m){
  S.mode=m;const live=m==='ready'||m==='recording'||m==='countdown'||m==='paused';
  const rec=m==='recording'||m==='paused';
- $('empty').hidden=live;
+ $('empty').hidden=live;$('badgeRes').hidden=!live;
  $('bShare').hidden=live;$('bDemo').hidden=live;
  $('bStart').hidden=m!=='ready';$('bPause').hidden=!rec;$('bStop').hidden=!rec;$('timer').hidden=!rec;
  $('bZoom').hidden=!live;$('bReset').hidden=!live;$('bEnd').hidden=!(m==='ready');
