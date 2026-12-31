@@ -271,6 +271,8 @@ input.bad{border-color:var(--err)}
 }
 .exbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px auto 18px;max-width:1180px}
 .exbar .help{margin:0;flex:1 1 280px}
+.exbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.exbtns .btn{width:auto;flex:none;height:40px;padding:0 16px;display:inline-flex;align-items:center}
+@media(max-width:560px){.exbar .help{flex:none}.exbtns .btn{min-height:40px}}
 .exbtns{display:flex;gap:8px;align-items:center}
 .exbtns .btn{width:auto;padding:8px 14px}
 .req,.optl{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:6px;white-space:nowrap}
@@ -314,6 +316,7 @@ details.in-opt>summary{font-size:13.5px;color:var(--mut)}
   </div>
 </header>
 <style id="dtl-css">
+header.top .rhs,header.top .modelbar,header.top .top-r{margin-left:auto}
 .dtlb{border:1px solid var(--line);color:var(--ink);background:transparent;font:400 12px var(--mono,ui-monospace,Consolas,monospace);padding:5px 11px;border-radius:99px;cursor:pointer;white-space:nowrap}
 .dtlb:hover:not(:disabled){border-color:var(--ink)}
 .dtlb:disabled{opacity:.5;cursor:wait}
