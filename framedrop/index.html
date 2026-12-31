@@ -217,11 +217,6 @@ footer.legal{padding:26px clamp(16px,4vw,44px) 30px;max-width:1320px;width:100%;
 .lnk{color:var(--acc);text-decoration:underline;font:inherit;padding:0}
 .seg{flex-wrap:wrap}
 .seg button{flex:1 1 auto;white-space:nowrap}
-.bgs button{width:38px;height:38px;border-radius:12px;position:relative;overflow:hidden}
-.bgs label.cust{width:38px;height:38px;border-radius:12px;box-shadow:0 0 0 1px var(--line);background:conic-gradient(#f66,#fd6,#6d8,#6bf,#c6f,#f66);position:relative;cursor:pointer;border:3px solid transparent}
-.bgs label.cust.on{border-color:var(--bg);box-shadow:0 0 0 2px var(--ink)}
-.bgs label.cust input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.bgs button[aria-pressed=true]{border-radius:12px}
 .fl output{float:right;font-size:12px;color:var(--mut)}
 .fl{display:block}
 input[type=range]{width:100%;accent-color:var(--acc);margin-top:6px}
@@ -261,11 +256,18 @@ details.opt>.in{padding:0 18px 18px}
 .toggles{display:grid;gap:8px;margin-top:12px}
 .pvbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .pvbar .btn{width:auto;flex:1 1 140px}
-.bgs label.cust{display:block;flex:none}
 .empty b{color:#1d1f1c}
 .empty small{color:#55534d}
 .empty .ic{background:rgba(5,36,43,.12);color:#0a6a80}
 .hud{z-index:2}
+.bgs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bgs .tile{all:unset;box-sizing:border-box;display:grid;gap:6px;justify-items:center;padding:8px 4px 7px;border-radius:14px;border:1px solid var(--line);background:var(--soft);cursor:pointer;position:relative;font:500 11.5px var(--sans);color:var(--mut);transition:border-color .15s,background .15s,transform .15s}
+.bgs .tile:hover{border-color:var(--dim);transform:translateY(-1px)}
+.bgs .tile .sw2{display:block;width:100%;height:42px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}
+.bgs .tile[aria-pressed=true],.bgs .tile.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.12);color:var(--ink);box-shadow:0 0 0 1px var(--acc)}
+.bgs .tile:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bgs .tile input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+@media(max-width:420px){.bgs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
 
 </style>
 </head>
@@ -731,11 +733,13 @@ const BG={
  custom:{css:'',dark:false,draw:(c,W,H)=>{c.fillStyle=S.custom;c.fillRect(0,0,W,H)},n:'Custom colour'}
 };
 const bgBox=$('gBg');
+const BGN={paper:'Paper',slate:'Slate',mesh:'Mesh',peach:'Peach',emerald:'Emerald',white:'White',black:'Black',custom:'Custom'};
 for(const k of Object.keys(BG)){
- if(k==='custom'){const l=document.createElement('label');l.className='cust';l.title='Custom colour';l.innerHTML='<input type="color" id="cBg" value="#6d5efc" aria-label="Custom background colour">';bgBox.appendChild(l);
-  l.querySelector('input').addEventListener('input',e=>{S.custom=e.target.value;setBg('custom')});continue}
- const b=document.createElement('button');b.type='button';b.dataset.v=k;b.title=BG[k].n;b.setAttribute('aria-label',BG[k].n);b.style.background=BG[k].css;b.setAttribute('aria-pressed',k===S.bg);b.addEventListener('click',()=>setBg(k));bgBox.appendChild(b);
+ if(k==='custom'){const l=document.createElement('label');l.className='tile cust';l.title='Custom colour';l.innerHTML='<i class="sw2" id="custSw"></i><span>Custom</span><input type="color" id="cBg" value="#6d5efc" aria-label="Custom background colour">';bgBox.appendChild(l);
+  l.querySelector('input').addEventListener('input',e=>{S.custom=e.target.value;$('custSw').style.background=S.custom;setBg('custom')});continue}
+ const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.v=k;b.title=BG[k].n;b.setAttribute('aria-label',BG[k].n);b.innerHTML='<i class="sw2" style="background:'+BG[k].css+'"></i><span>'+BGN[k]+'</span>';b.setAttribute('aria-pressed',k===S.bg);b.addEventListener('click',()=>setBg(k));bgBox.appendChild(b);
 }
+$('custSw').style.background='conic-gradient(#f66,#fd6,#6d8,#6bf,#c6f,#f66)';
 function setBg(k){S.bg=k;for(const b of bgBox.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===k);bgBox.querySelector('.cust').classList.toggle('on',k==='custom')}
 /* ---------- segmented controls ---------- */
 function seg(id,cb){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);cb(b.dataset.v)})}
