@@ -59,6 +59,7 @@ unmark/         Unmark
 redactly/       Redactly
 rupeekit/       RupeeKit
 framedrop/      FrameDrop
+terms/ privacy/ disclaimer/ licenses/   Legal pages
 docsmith/       Docsmith
 upright/        Upright
 CNAME           the custom domain (tinywebapps.in)
