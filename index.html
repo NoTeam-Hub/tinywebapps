@@ -268,7 +268,7 @@ dialog li[aria-selected=true] button{background:rgba(236,232,223,.09)}
 :root[data-theme=light] .dock{background:rgba(255,255,255,.92)}
 
 .legalline{font-size:12.5px;line-height:1.7;color:var(--mut,inherit);margin:0}.legalline a{text-decoration:underline}
-.tipnote{font-size:12.5px;line-height:1.6;color:var(--mut,inherit);margin:10px 0 0;max-width:62ch}
+.tipnote{font-size:11.5px;line-height:1.55;color:var(--dim,var(--mut));margin:10px 0 0;max-width:62ch}.tipnote summary{cursor:pointer;width:fit-content;font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--mut)}.tipnote summary:hover{color:var(--ink)}.tipnote p{margin:6px 0 0!important;font-size:11.5px!important;max-width:62ch}.tipbtn{margin-right:8px}.tipbtn.bmc{border-color:rgba(255,221,0,.6)}
 .visits{font:500 12px var(--mono,monospace);color:var(--mut,#888);letter-spacing:.04em}
 .visits[hidden]{display:none}
 </style>
@@ -356,8 +356,8 @@ aside.keep{width:min(1240px,calc(100% - 2*clamp(16px,4vw,44px)));margin:32px aut
       <div>
         <p>These tools are free, with no ads and no sign-up. If one saved you time, a small tip towards the domain and upkeep helps keep them that way. Totally optional.</p>
         <small>SCAN WITH ANY UPI APP, OR TAP THE BUTTON ON A PHONE</small>
-        <p class="tipnote" data-nosnippet><strong>Note on Voluntary Tips:</strong> Contributions made via UPI are voluntary, non-refundable personal gratuities to support independent software hosting and maintenance. tinywebapps.in is not a registered charitable trust or society, and tips do not qualify for tax deductions under Section 80G of the Income-tax Act, 1961.</p>
-        <a class="tipbtn upi" id="tipUpi" href="upi://pay?pa=ashish.narayan%40superyes&amp;pn=ASHISH%20NARAYAN&amp;cu=INR&amp;tn=Tip%20for%20tinywebapps.in" rel="nofollow"><span aria-hidden="true">&#8599;</span> Pay with UPI app</a><button class="tipbtn" id="tipDone" type="button"><span aria-hidden="true">♥</span> I've sent a tip</button>
+        <details class="tipnote" data-nosnippet><summary>Note on Voluntary Tips</summary><p>Contributions made via UPI or Buy Me a Coffee are voluntary, non-refundable personal gratuities to support independent software hosting and maintenance. tinywebapps.in is not a registered charitable trust or society, and tips do not qualify for tax deductions under Section 80G of the Income-tax Act, 1961.</p></details>
+        <a class="tipbtn upi" id="tipUpi" href="upi://pay?pa=ashish.narayan%40superyes&amp;pn=ASHISH%20NARAYAN&amp;cu=INR&amp;tn=Tip%20for%20tinywebapps.in" rel="nofollow"><span aria-hidden="true">&#8599;</span> Pay with UPI app</a><a class="tipbtn bmc" id="tipBmc" href="https://buymeacoffee.com/ashish.narayan" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&#9749;</span> Buy me a coffee</a><button class="tipbtn" id="tipDone" type="button"><span aria-hidden="true">♥</span> I've sent a tip</button>
       </div>
     </div>
   </aside>
