@@ -1,6 +1,6 @@
 {
-  "name": "The Tailorly",
-  "short_name": "The Tailorly",
+  "name": "Tailorly",
+  "short_name": "Tailorly",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F4F0E6",

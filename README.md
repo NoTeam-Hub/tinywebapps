@@ -12,7 +12,7 @@ Tiny Web Apps is one small website that hosts six tools, plus a hub page that li
 | **Clearcut** | [/clearcut/](https://tinywebapps.in/clearcut/) | Removes the background from a photo and exports a transparent PNG. A precision brush lets you refine the edges. |
 | **Verbatim** | [/verbatim/](https://tinywebapps.in/verbatim/) | Turns speech into text. Add an audio or video file, or record with the microphone, and copy the transcript. |
 | **Stillreel** | [/stillreel/](https://tinywebapps.in/stillreel/) | Builds a video from photos and words: text scenes, a 3D depth effect on photos, music, and export to MP4 or WebM. |
-| **The Tailorly** | [/tailorly/](https://tinywebapps.in/tailorly/) | Tailors a resume to a job post. Shows a match score, the missing keywords and stronger bullet points beside your text. |
+| **Tailorly** | [/tailorly/](https://tinywebapps.in/tailorly/) | Tailors a resume to a job post. Shows a match score, the missing keywords and stronger bullet points beside your text. |
 | **Polish** | [/enhance/](https://tinywebapps.in/enhance/) | Drop a photo and it is enhanced automatically: light, colour, noise and detail are fixed with no prompts. Then pick one of 12 filters, compare before and after, and download as JPG or PNG. |
 | **Unmark** | [/unmark/](https://tinywebapps.in/unmark/) | Brush or box over a watermark, logo, date stamp or object and it is filled in by the LaMa inpainting model (ONNX Runtime Web, 512 px windows around the marked area, half-precision weights in six parts). Runs on your device; PNG or JPG out. |
 | **Redactly** | [/redactly/](https://tinywebapps.in/redactly/) | Finds phone numbers, emails, card and bank numbers, Aadhaar, PAN, SSN and custom words (text layer of a PDF, or Tesseract OCR on scans and photos), or lets you draw boxes and brush strokes. Export burns the black boxes into the pixels and rebuilds the PDF from flat images, so no text layer survives. pdf.js, Tesseract.js and jsPDF are bundled locally. |
@@ -29,7 +29,7 @@ Tiny Web Apps is one small website that hosts six tools, plus a hub page that li
 
 **Stillreel.** A depth model (MiDaS, about 34 MB) gives photos a 3D camera move. If the model cannot load, the editor still works with a flat camera move. Exporting needs a browser with WebCodecs: Chrome, Edge, Safari 16.4 or newer, or Firefox 130 or newer on a computer.
 
-**The Tailorly.** Matching, scoring and rewriting use plain text analysis written for this site. There are no model files. Resumes can be pasted or dropped in as PDF, Word (.docx) or text; scanned PDFs (images of text) cannot be read. An optional "AI boost" lets a visitor add their own Anthropic API key, and the request then goes straight from their browser to Anthropic. It is off until a key is added. The Tailorly checks wording and keywords only. It cannot judge how good someone's experience is, and every suggestion should be checked for accuracy before it is used.
+**Tailorly.** Matching, scoring and rewriting use plain text analysis written for this site. There are no model files. Resumes can be pasted or dropped in as PDF, Word (.docx) or text; scanned PDFs (images of text) cannot be read. An optional "AI boost" lets a visitor add their own Anthropic API key, and the request then goes straight from their browser to Anthropic. It is off until a key is added. Tailorly checks wording and keywords only. It cannot judge how good someone's experience is, and every suggestion should be checked for accuracy before it is used.
 
 **Polish.** Real-ESRGAN's small general model (`realesr-general-x4v3`, about 4.7 MB, converted to ONNX) rebuilds detail in small photos and removes noise, running in the browser through ONNX Runtime Web. Polish first measures each photo (brightness, colour cast, contrast, noise, sharpness) and then applies only the fixes it needs: automatic levels and exposure, colour-cast correction, smart saturation, noise reduction and sharpening. Small photos get the AI upscale (2 to 4 times larger); larger photos get the light, colour and sharpness fixes without upscaling. On a processor the AI step handles photos up to about 320,000 pixels; browsers with WebGPU (recent Chrome or Edge) use the graphics card, check it against a known answer first, and handle photos up to about 2.2 million pixels. The model chip at the top right shows the engine state, and "Details" opens a report with a file check. AI upscaling can invent plausible detail that was not in the original, so it should not be used for evidence or identification. An optional Better quality mode uses Real-ESRGAN x4plus (about 33 MB, fp16 weights) on browsers with WebGPU.
 
@@ -41,7 +41,7 @@ Tiny Web Apps is one small website that hosts six tools, plus a hub page that li
 - There are no accounts, no tracking scripts and no ads.
 - Polish processes photos entirely on the device, like the other tools.
 - Upright edits and exports video entirely on the device; nothing is uploaded.
-- The one exception is The Tailorly's optional AI boost, which sends the text to Anthropic only when the visitor adds a key and presses an AI button.
+- The one exception is Tailorly's optional AI boost, which sends the text to Anthropic only when the visitor adds a key and presses an AI button.
 - Each tool stores its cached model and settings in the visitor's own browser.
 
 ## About this repository
@@ -53,7 +53,7 @@ index.html      the hub page
 clearcut/       Clearcut
 verbatim/       Verbatim
 stillreel/      Stillreel
-tailorly/       The Tailorly
+tailorly/       Tailorly
 enhance/        Polish
 unmark/         Unmark
 redactly/       Redactly
@@ -90,8 +90,8 @@ The tools use these open-source parts. The full licence texts are in each tool's
 - Whisper by OpenAI, MIT; ONNX versions from sherpa-onnx, Apache-2.0
 - MiDaS depth model, MIT
 - ONNX Runtime Web, MIT
-- PDF.js, Apache-2.0, and fflate, MIT (The Tailorly)
-- Fraunces, Instrument Sans and JetBrains Mono typefaces, SIL Open Font License (Polish, Upright and The Tailorly)
+- PDF.js, Apache-2.0, and fflate, MIT (Tailorly)
+- Fraunces, Instrument Sans and JetBrains Mono typefaces, SIL Open Font License (Polish, Upright and Tailorly)
 
 Images, recordings, videos and resumes that visitors process remain theirs, and no claim is made over them.
 
