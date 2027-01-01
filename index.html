@@ -315,6 +315,26 @@ footer.legal .ft3 .copyright,footer.legal .ft3 .rights,footer.legal .ft3 .lic-su
  footer.legal .snote,footer.legal .share-note{text-align:left}
 }
 /* support card and tip dialog */
+.keep .kgrid{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}
+.keep .kleft{min-width:0}
+.bmc-card{margin:18px 22px 22px 0;padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--acc-rgb),.06);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px;justify-content:center}
+:root[data-theme=light] .bmc-card{background:#F3EFE6;box-shadow:0 1px 0 #fff inset,0 10px 26px -18px rgba(60,40,10,.35)}
+:root[data-theme=light] .keep{background:#FAF8F2}
+.bmc-eye{margin:0!important;font:500 11px var(--mono)!important;letter-spacing:.1em;color:var(--dim)!important}
+.bmc-head{display:flex;gap:14px;align-items:flex-start}
+.bmc-emb{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(var(--acc-rgb),.18);border:1px solid rgba(var(--acc-rgb),.45)}
+.bmc-head h3{margin:0 0 4px;font:400 20px/1.2 var(--serif);color:var(--ink);letter-spacing:-.01em}
+.bmc-head p{font-size:13.5px!important;max-width:none!important}
+.bmc-tiers{display:flex;gap:8px}
+.bmc-tiers button{flex:1;padding:10px 0;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.bmc-tiers button:hover{border-color:rgba(var(--acc-rgb),.6)}
+.bmc-tiers button.on{background:rgba(var(--acc-rgb),.2);border-color:rgba(var(--acc-rgb),.85)}
+.bmc-cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font:600 14px var(--sans);text-decoration:none;box-shadow:0 6px 18px -8px rgba(0,0,0,.6);transition:transform .15s,box-shadow .2s}
+.bmc-cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(0,0,0,.6)}
+.bmc-tiers button:focus-visible,.bmc-cta:focus-visible{outline:2px solid rgb(var(--acc-rgb));outline-offset:3px}
+.keep small.bmc-note{margin:0;font-size:11px;line-height:1.5}
+@media(max-width:768px){.keep .kgrid{grid-template-columns:minmax(0,1fr)}.bmc-card{margin:0 22px 22px}}
+
 aside.keep{width:min(1240px,calc(100% - 2*clamp(16px,4vw,44px)));margin:32px auto 0!important;box-sizing:border-box}
 #faq{width:100%;box-sizing:border-box;padding-top:0;padding-bottom:30px;text-align:left}#faq details{border-bottom:1px solid var(--line,rgba(128,128,128,.28));padding:12px 0}#faq summary h3{margin:0}
 #faq summary{cursor:pointer;font-weight:600;list-style-position:outside}
@@ -350,6 +370,8 @@ aside.keep{width:min(1240px,calc(100% - 2*clamp(16px,4vw,44px)));margin:32px aut
 </section>
 <section class="about" id="faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Common questions</h2><details><summary><h3>Are these tools really free?</h3></summary><p>Yes. There is no trial, no paywall and no watermark added by the tools. A tip is optional and never required.</p></details><details><summary><h3>Are my files uploaded anywhere?</h3></summary><p>No. Photos, audio, video, PDFs and resumes are processed by your own browser. The AI tools download their model once and run it on your device, so your files are not sent to a server.</p></details><details><summary><h3>Do I need an account?</h3></summary><p>No. Open a tool and start. There is no sign-up, no email and no ads.</p></details><details><summary><h3>Which browsers and devices work?</h3></summary><p>Current Chrome, Edge, Safari and Firefox on a laptop or phone. The larger AI tools work best on a recent device with some free memory.</p></details><details><summary><h3>Who makes Tiny Web Apps?</h3></summary><p>Tiny Web Apps at tinywebapps.in is an independent project that builds small browser tools. It is not connected to any other company that uses a similar name.</p></details></section>
 <aside class="keep" id="support" data-nosnippet aria-labelledby="support-heading">
+  <div class="kgrid">
+  <div class="kleft">
     <h2 class="kh" id="support-heading"><span aria-hidden="true">☕</span> Keep tinywebapps.in alive</h2>
     <div class="kb">
       <img src="support-upi.png" width="112" height="112" alt="UPI QR code to support tinywebapps.in" loading="lazy">
@@ -357,9 +379,22 @@ aside.keep{width:min(1240px,calc(100% - 2*clamp(16px,4vw,44px)));margin:32px aut
         <p>These tools are free, with no ads and no sign-up. If one saved you time, a small tip towards the domain and upkeep helps keep them that way. Totally optional.</p>
         <small>SCAN WITH ANY UPI APP, OR TAP THE BUTTON ON A PHONE</small>
         <details class="tipnote" data-nosnippet><summary>Note on Voluntary Tips</summary><p>Contributions made via UPI or Buy Me a Coffee are voluntary, non-refundable personal gratuities to support independent software hosting and maintenance. tinywebapps.in is not a registered charitable trust or society, and tips do not qualify for tax deductions under Section 80G of the Income-tax Act, 1961.</p></details>
-        <a class="tipbtn upi" id="tipUpi" href="upi://pay?pa=ashish.narayan%40superyes&amp;pn=ASHISH%20NARAYAN&amp;cu=INR&amp;tn=Tip%20for%20tinywebapps.in" rel="nofollow"><span aria-hidden="true">&#8599;</span> Pay with UPI app</a><a class="tipbtn bmc" id="tipBmc" href="https://buymeacoffee.com/ashish.narayan" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&#9749;</span> Buy me a coffee</a><button class="tipbtn" id="tipDone" type="button"><span aria-hidden="true">♥</span> I've sent a tip</button>
+        <a class="tipbtn upi" id="tipUpi" href="upi://pay?pa=ashish.narayan%40superyes&amp;pn=ASHISH%20NARAYAN&amp;cu=INR&amp;tn=Tip%20for%20tinywebapps.in" rel="nofollow"><span aria-hidden="true">&#8599;</span> Pay with UPI app</a><button class="tipbtn" id="tipDone" type="button"><span aria-hidden="true">♥</span> I've sent a tip</button>
       </div>
     </div>
+  </div>
+    <section class="bmc-card" aria-labelledby="bmcH">
+      <p class="bmc-eye">INTERNATIONAL &amp; CARD SUPPORT</p>
+      <div class="bmc-head"><span class="bmc-emb" aria-hidden="true">&#9749;</span><div><h3 id="bmcH">Buy Ashish Narayan a coffee</h3><p>Prefer cards, Apple Pay, or PayPal? Support the servers from anywhere in the world.</p></div></div>
+      <div class="bmc-tiers" role="radiogroup" aria-label="Number of coffees">
+        <button type="button" role="radio" aria-checked="true" data-n="1" class="on">1 <span aria-hidden="true">&#9749;</span></button>
+        <button type="button" role="radio" aria-checked="false" data-n="3">3 <span aria-hidden="true">&#9749;</span></button>
+        <button type="button" role="radio" aria-checked="false" data-n="5">5 <span aria-hidden="true">&#9749;</span></button>
+      </div>
+      <a class="bmc-cta" id="bmcCta" href="https://buymeacoffee.com/ashish.narayan" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&#9749;</span> <span id="bmcTxt">Buy me a coffee</span> <span aria-hidden="true">&rarr;</span></a>
+      <small class="bmc-note">Opens buymeacoffee.com, where you choose the final amount. Nothing is loaded from them on this page.</small>
+    </section>
+  </div>
   </aside>
 <footer class="legal" role="contentinfo"><div class="ft1"><div class="ft-brand"><a class="ft-mark" href="./">tinywebapps.in</a><p>Free tools. No sign-up. Your files stay on your device.</p><p class="ft-sub">Page views are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>, which uses no cookies.</p></div><div class="ft-ctl"><span class="visits" id="visit-counter" data-gc="tinywebapps" title="Privacy-friendly view counter. No cookies." hidden><span id="visit-count"></span> views</span><span class="share" role="group" aria-label="Share tinywebapps.in"><span class="lbl">Share</span>
     <a class="sb" id="shWa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.9 9.9 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.52 3.45A11.8 11.8 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.4z"/></svg></a>
@@ -718,6 +753,9 @@ render();
 
 /* thank-you after a tip (self-reported: UPI gives a static page no payment signal) */
 (function(){
+  (function(){const g=document.querySelector(".bmc-tiers");if(!g)return;const t=document.getElementById("bmcTxt"),bs=[...g.querySelectorAll("button")];
+  function pick(b){bs.forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on);x.tabIndex=on?0:-1});const n=b.dataset.n;t.textContent=n==="1"?"Buy me a coffee":"Buy me "+n+" coffees"}
+  bs.forEach((b,i)=>{b.tabIndex=i?-1:0;b.addEventListener("click",()=>pick(b));b.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const nb=bs[(i+k+bs.length)%bs.length];pick(nb);nb.focus()})});})();
   const btn=document.getElementById("tipDone"), dlg=document.getElementById("tip-modal"), tpl=document.getElementById("thanksTpl");
   if(!btn||!dlg||!tpl||!dlg.showModal) return;
   let close=null;const build=()=>{if(close)return;dlg.appendChild(tpl.content.cloneNode(true));close=document.getElementById("thxClose");close.addEventListener("click",()=>dlg.close())};
