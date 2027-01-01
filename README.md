@@ -4,7 +4,7 @@
 
 Live at **https://tinywebapps.in**
 
-Tiny Web Apps is one small website that hosts six tools, plus a hub page that links them together. Every tool does its work on the visitor's own device, so photos, recordings, videos and resumes are never sent to a server.
+Tiny Web Apps is one small website that hosts twelve tools, plus a hub page that links them together. Every tool does its work on the visitor's own device, so photos, recordings, videos and resumes are never sent to a server.
 
 | Tool | Address | What it does |
 |---|---|---|
@@ -18,6 +18,7 @@ Tiny Web Apps is one small website that hosts six tools, plus a hub page that li
 | **Redactly** | [/redactly/](https://tinywebapps.in/redactly/) | Finds phone numbers, emails, card and bank numbers, Aadhaar, PAN, SSN and custom words (text layer of a PDF, or Tesseract OCR on scans and photos), or lets you draw boxes and brush strokes. Export burns the black boxes into the pixels and rebuilds the PDF from flat images, so no text layer survives. pdf.js, Tesseract.js and jsPDF are bundled locally. |
 | **RupeeKit** | [/rupeekit/](https://tinywebapps.in/rupeekit/) | Printable UPI QR cards (three templates, standard `upi://pay` links) and GST invoices with automatic CGST/SGST or IGST, rupees in words and a pay QR for the exact total. qrcode-generator, jsPDF and html2canvas are bundled locally; business profile is optional and stored only in localStorage. |
 | **FrameDrop** | [/framedrop/](https://tinywebapps.in/framedrop/) | Screen and webcam recorder with framed backgrounds, a webcam bubble, click-to-zoom, trim and MP4/WebM download. Runs in the browser, nothing is uploaded. |
+| **SliceGrid** | [/slicegrid/](https://tinywebapps.in/slicegrid/) | Splits one wide image into seamless carousel slides (4:5, 1:1, 3:4, 16:9) or a 3-column Instagram profile grid with the posting order shown. Pan, zoom, padding, PNG or JPG, a ZIP made without any library. Runs in the browser. |
 
 ## How each tool works
 
@@ -59,6 +60,7 @@ unmark/         Unmark
 redactly/       Redactly
 rupeekit/       RupeeKit
 framedrop/      FrameDrop
+slicegrid/      SliceGrid
 terms/ privacy/ disclaimer/ licenses/   Legal pages
 docsmith/       Docsmith
 upright/        Upright

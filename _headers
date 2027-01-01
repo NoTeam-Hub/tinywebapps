@@ -83,6 +83,12 @@
   Cache-Control: no-cache
 /framedrop/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/slicegrid/
+  Cache-Control: no-cache
+/slicegrid/index.html
+  Cache-Control: no-cache
+/slicegrid/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /terms/
   Cache-Control: no-cache
