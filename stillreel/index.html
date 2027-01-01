@@ -76,6 +76,7 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .empty h2 { margin: 0; font-size: clamp(20px, 3vw, 30px); font-weight: 700; letter-spacing: -0.01em; }
 .empty p { margin: 0; color: var(--muted); max-width: 44ch; font-size: 14px; }
 .empty .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+@media(max-width:640px){.empty{gap:8px;padding:10px}.empty h2{font-size:17px;line-height:1.2}.empty p{font-size:12px;line-height:1.4}.empty .row{gap:8px;flex-wrap:nowrap}.empty .row .btn,.empty .row button,.empty .row label{padding:9px 12px;font-size:13px;white-space:nowrap}}
 .btn { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); padding: 10px 18px; cursor: pointer; font-weight: 600; border-radius: 2px; }
 .btn:hover:not(:disabled) { border-color: var(--ink); }
 .btn.pri { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
