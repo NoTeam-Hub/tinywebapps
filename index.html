@@ -315,6 +315,15 @@ footer.legal .ft3 .copyright,footer.legal .ft3 .rights,footer.legal .ft3 .lic-su
  footer.legal .snote,footer.legal .share-note{text-align:left}
 }
 /* support card and tip dialog */
+.keep .kleft{display:flex;flex-direction:column}
+.keep .kleft .kb{flex:1;flex-direction:row;align-items:center;gap:28px;padding-top:8px}
+.keep .kleft .kb>img{width:184px;height:184px;padding:10px;border-radius:14px;box-shadow:0 10px 26px -16px rgba(0,0,0,.5)}
+.keep .kleft .kb p{font-size:15.5px;line-height:1.6}
+.keep .kleft .kb small{font-size:11.5px;margin-top:12px}
+.keep .kleft .tipnote summary{font-size:12px}
+.keep .kleft .tipbtn{margin-top:16px;padding:11px 18px;font-size:14px}
+@media(max-width:768px){.keep .kleft .kb{flex-direction:column;align-items:flex-start}.keep .kleft .kb>img{width:160px;height:160px}}
+
 .keep .kgrid{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}
 .keep .kleft{min-width:0}
 .bmc-card{margin:18px 22px 22px 0;padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--acc-rgb),.06);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -18px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px;justify-content:center}
