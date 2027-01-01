@@ -1293,6 +1293,7 @@ aside.keep{width:min(1240px,calc(100% - 2*clamp(16px,4vw,44px)));margin:32px aut
 })();
 </script>
 <script>(function(){var b=document.getElementById('theme');if(!b)return;var K='clearcut-theme',C={dark:'#111416',light:'#E8EBED'};function mc(t){var m=document.querySelectorAll('meta[name=theme-color]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].setAttribute('content',C[t]);}}mc(document.documentElement.dataset.theme);b.addEventListener('click',function(){var t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;mc(t);try{localStorage.setItem(K,t)}catch(e){}window.dispatchEvent(new Event('rk-theme'))});})();</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script data-goatcounter="https://tinywebapps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
